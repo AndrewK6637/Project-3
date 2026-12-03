@@ -16,7 +16,7 @@ Local capstone [brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/mai
 | Video 2, technical overview, ≤10:00 | YouTube URL to be entered in manifest | Student recording, transcript and access pending. |
 | Video 3, live-app committee opening, ≤8:00 | YouTube URL to be entered in manifest | Student recording, transcript and access pending. |
 | Genuine transcripts | `docs/transcript-video-1.txt`, `-2.txt`, `-3.txt` | Do not create before recordings; student captures/corrects. |
-| Repository and frozen commit | Student GitHub URL in manifest | Local Git repo has no commit/remote; student push pending. |
+| Repository and frozen commit | Student GitHub URL in manifest | Initial repository pushed; student checks instructor access and later final freeze. |
 | Brightspace attachments/receipt | External submission | Student action pending. |
 | Partner/cold reviewer evidence | [validation](../docs/validation-and-ai-use.md) | Optional reviewer evidence pending; do not invent. |
 
