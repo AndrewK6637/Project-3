@@ -12,7 +12,7 @@ Requires Python 3.13, Node.js 20+, internet for installation only. No key is nee
 PowerShell:
 
 ```powershell
-git clone <STUDENT_CAPSTONE_REPO_URL>
+git clone https://github.com/AndrewK6637/Project-3.git
 cd <CLONED_FOLDER>
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
@@ -23,7 +23,7 @@ python -m venv .venv
 macOS/Linux (commands supplied, not yet platform tested):
 
 ```bash
-git clone <STUDENT_CAPSTONE_REPO_URL>
+git clone https://github.com/AndrewK6637/Project-3.git
 cd <CLONED_FOLDER>
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
