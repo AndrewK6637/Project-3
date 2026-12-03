@@ -18,7 +18,7 @@
 
 ## Testing and reproducibility
 - [x] Current local tests: 10 passed on 2026-12-03.
-- [ ] Fresh clone with exact README commands and reviewer evidence after repository push.
+- [x] Automated fresh clone reproduced baseline and passed 10 tests; independent human reviewer evidence remains pending.
 - [ ] Check pushed tree for source files, data, baseline, secrets, links and manifest.
 
 ## Documentation and student actions

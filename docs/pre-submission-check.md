@@ -2,7 +2,7 @@
 
 | Item | Current state | Required student verification |
 |---|---|---|
-| Runnable repository, dependency file, visible output | **Local draft complete; no remote/commit** | Set own Git identity, inspect initial commit, create/push own repo, verify instructional-team access. |
+| Runnable repository, dependency file, visible output | **Initial repository pushed; final evidence pending** | Set own Git identity, inspect initial commit, create/push own repo, verify instructional-team access. |
 | Decision memo / validation / launch Markdown | **Drafts exist** | Choose both committee decisions and conditions; insert real AI challenge, locked record and any reviewer evidence; attach same `.md` files in Brightspace. |
 | Real Purdue component | **Code and engineering guard tested; runtime evidence missing** | Capture actual prompt, raw output, model/date, independent challenge, disposition and before/after screen. |
 | Locked Changed-Input Record | **Empty by design** | Complete prediction and push before AI-off run; preserve both outputs and own reconciliation. |
