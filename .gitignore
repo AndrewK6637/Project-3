@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.env
+.env.local
+evidence/private/
+engineering_p1_recovered/
+outputs/cold-readme-baseline.json
+outputs/local-baseline.json
+tests/tmp_*/
+
+HANDOFF.md

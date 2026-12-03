@@ -1,0 +1,51 @@
+OpenAI Codex assisted development; Purdue GenAI Studio is the planned in-app filing-risk interpreter, with real use pending.
+The finance analysis and final decisions are the student's. This is educational work, not investment advice.
+
+# Cedar × NVIDIA | FIN 439 capstone
+
+The Cedar committee is considering a **hypothetical** 2% NVDA sleeve funded from BIL. This integrates the student's NVIDIA DCF with Cedar's investment workflow. NVDA is outside Cedar's documented four-fund universe, so the system blocks authorization. The two research dates differ: NVIDIA valuation and close are September 1, 2026; Cedar's research decision is November 2, 2026. This is a historical scenario comparison, not a current executable trade.
+
+## Clone to app
+
+Requires Python 3.13, Node.js 20+, internet for installation only. No key is needed for deterministic analysis.
+
+PowerShell:
+
+```powershell
+git clone <STUDENT_CAPSTONE_REPO_URL>
+cd <CLONED_FOLDER>
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe runner.py --output outputs/local-baseline.json
+.\.venv\Scripts\python.exe -m streamlit run app.py
+```
+
+macOS/Linux (commands supplied, not yet platform tested):
+
+```bash
+git clone <STUDENT_CAPSTONE_REPO_URL>
+cd <CLONED_FOLDER>
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python runner.py --output outputs/local-baseline.json
+.venv/bin/python -m streamlit run app.py
+```
+
+For this local checkout, omit clone and `cd`. App opens at Streamlit's printed localhost URL. Baseline needs no API key. It selects **base**: $133.97/share and −0.77 percentage-point overlay effect with BIL at 0%. The **low preview** is $54.05/share and −1.50 percentage points; it becomes the selected case only after a guarded proposal and human acceptance/correction. Authorization stays **BLOCKED**. [Visible executed baseline and worked example](outputs/baseline.md), [baseline JSON](outputs/baseline.json), and [engineering low preview](outputs/engineering-low-preview.json) are included.
+
+## Code and provenance
+
+- `corporate/model.mjs`, `inputs.json`, and `bridge.mjs`: Project 1 DCF, executed via Node from Python. Project 1 public commit `9156ffa230c7578cd0555a5f0baf5e61abfabbec`; `sources/register.json` recovered from preserved local Project 1 because absent from public tree. `src/integrated.py` validates the typed USD/share/date interface and calculates the one-time sleeve effect.
+- `src/{data,engine,signal,workflow}.py`, `config/mandate.json`, `data/`: Project 2 Cedar logic and snapshots from commit `17e4551ab66b618ecaec89239494e8fbe42d7205`. The candidate remains 77.04% BIL / 22.96% VT before the illustrative sleeve. Original adjusted-price download occurred October 20; September 2026 is the last price month. The historical holdout in Cedar is a later-download diagnostic, not a point-in-time backtest.
+- `src/ai_review.py`, `corporate/filing_excerpt.json`: Purdue API prompt, call, exact-quote/source/fingerprint/date guard, and human disposition. An accepted or corrected relevant mapping selects the existing low case in the **actual portfolio calculation**; rejection, no mapping, invalid output or unavailable API leaves base selected. The Q2 FY2027 filing language cannot set shocks or approve trades. `tests/engineering_ai_fixture.json` is labeled development evidence only and cannot be downloaded from the app as a live response.
+- `runner.py`: AI-free single-input runner; `app.py`: committee interface. `tests/`: integration/guard engineering tests. `docs/`: memo, validation, video outlines, manifest and locked-record instructions.
+
+The source register names NVIDIA [SEC annual filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm), [quarterly filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm), [management guidance](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/), September 1 close and Treasury yield. The $217.44 unadjusted close is preserved in Project 1 `inputs.json` and `sources/register.json` and independently corroborated in [Yahoo's historical row](https://finance.yahoo.com/quote/NVDA/history/) and [FinanceCharts](https://www.financecharts.com/stocks/NVDA/stock/price). Yahoo's adjusted close is $217.20 and is excluded. Cedar's source URLs and retrieval timestamps remain in `data/raw`. Assumed policy settings are labeled in `config/mandate.json`; none is a newly approved Cedar mandate. The 62 days between September 1 and November 2 equal Cedar's analyst price-age limit; a historical comparison remains informative but does not establish a live November trade price.
+
+## AI and manual route
+
+Purdue [API documentation](https://docs.rcac.purdue.edu/services/genai/api/) specifies an OpenAI-compatible chat endpoint, bearer key and account-specific model ID. Set `GENAI_API_KEY` and `GENAI_MODEL_ID` privately in the process environment; `.env.example` has blank names only. The app does **not** automatically load `.env.local`. Do not put a key into the app or evidence. Follow the click-by-click [Purdue walkthrough](docs/purdue-review-walkthrough.md): export the exact prompt, call Purdue or paste its raw output, record model/date, challenge its semantic relevance, and save your review. Guard failures or no human review leave base selected. The checked-in test fixture is not a live call.
+
+## Limits and decision
+
+No verified NVDA holdings look-through in VT, current Cedar holdings, issuer approval, numeric risk limit, approved reserve proxy, approved CPI signal, current aligned NVDA price, or verified trading costs. **Direct NVDA contribution** is `sleeve weight × NVDA scenario return`; **overlay minus keeping BIL** is `sleeve weight × (NVDA return − BIL scenario return)`. These are equal only under the explicit BIL 0% assumption. The one-time stress cannot be combined with annual return/volatility or interpreted as total NVDA exposure. The mechanical result is research-only; a valuation input cannot override Cedar's fund-universe or missing-approval gates. The student must supply the final action and system-use judgment in [the memo](docs/decision-memo.md). The independent locked input exercise remains for the student alone; see [instructions](docs/locked-record-instructions.md).
