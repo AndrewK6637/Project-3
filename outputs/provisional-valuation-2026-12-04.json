@@ -7,6 +7,7 @@
     "q4_full_fcff": 59681.0579168537,
     "fiscal_2027_revenue": 419781,
     "wacc": 0.15993445459862624,
+    "beta": 1.8,
     "terminal_growth": 0.025,
     "nwc_sales": 0.2,
     "rows": [
@@ -74,6 +75,7 @@
     "q4_full_fcff": 62127.63414108629,
     "fiscal_2027_revenue": 423681,
     "wacc": 0.13993445459862625,
+    "beta": 1.8,
     "terminal_growth": 0.03,
     "nwc_sales": 0.165,
     "rows": [
@@ -141,6 +143,7 @@
     "q4_full_fcff": 65060.140365318875,
     "fiscal_2027_revenue": 427581,
     "wacc": 0.12993445459862624,
+    "beta": 1.8,
     "terminal_growth": 0.03,
     "nwc_sales": 0.12,
     "rows": [
@@ -208,6 +211,7 @@
     "q4_full_fcff": 62127.63414108629,
     "fiscal_2027_revenue": 423681,
     "wacc": 0.13993445459862625,
+    "beta": 1.8,
     "terminal_growth": 0.009,
     "nwc_sales": 0.165,
     "rows": [
@@ -275,6 +279,7 @@
     "q4_full_fcff": 62127.63414108629,
     "fiscal_2027_revenue": 423681,
     "wacc": 0.13993445459862625,
+    "beta": 1.8,
     "terminal_growth": 0.03,
     "nwc_sales": 0.165,
     "rows": [
@@ -333,5 +338,73 @@
     "diluted_shares_proxy": 24186,
     "per_share": 144.26203312638978,
     "terminal_pv_fraction": 0.6169643886927335
+  },
+  "student_adopted_provisional_beta2": {
+    "case": "student_adopted_provisional_beta2",
+    "as_of": "2026-12-04",
+    "units": "USD millions except USD/share",
+    "first_interval_fraction": 0.5918367346938775,
+    "q4_full_fcff": 62127.63414108629,
+    "fiscal_2027_revenue": 423681,
+    "wacc": 0.14983864059298352,
+    "beta": 2.0,
+    "terminal_growth": 0.03,
+    "nwc_sales": 0.165,
+    "rows": [
+      {
+        "period": "remaining Q4 FY27",
+        "revenue": 130000,
+        "ebit": 81950.0,
+        "fcff": 36769.416124316376,
+        "time_years": 0.1589041095890411,
+        "pv": 35962.61644574033
+      },
+      {
+        "period": "FY2028",
+        "revenue": 635521.5,
+        "ebit": 400378.545,
+        "fcff": 279980.8258611874,
+        "time_years": 1.158904109589041,
+        "pv": 238152.93528873846
+      },
+      {
+        "period": "FY2029",
+        "revenue": 794401.875,
+        "ebit": 492529.1625,
+        "fcff": 360859.3380139842,
+        "time_years": 2.158904109589041,
+        "pv": 266949.2452943058
+      },
+      {
+        "period": "FY2030",
+        "revenue": 913562.1562499999,
+        "ebit": 548137.29375,
+        "fcff": 410309.2116723319,
+        "time_years": 3.158904109589041,
+        "pv": 263976.40946019656
+      },
+      {
+        "period": "FY2031",
+        "revenue": 1004918.371875,
+        "ebit": 582852.6556874999,
+        "fcff": 441212.30333519,
+        "time_years": 4.1589041095890416,
+        "pv": 246867.86743778584
+      },
+      {
+        "period": "FY2032",
+        "revenue": 1055164.29046875,
+        "ebit": 590892.0026625001,
+        "fcff": 453294.079069231,
+        "time_years": 5.1589041095890416,
+        "pv": 220576.93526678008
+      }
+    ],
+    "explicit_pv": 1272486.009193547,
+    "terminal_pv": 1846074.0463922739,
+    "bridge": 78495.0,
+    "diluted_shares_proxy": 24186,
+    "per_share": 132.18618438707605,
+    "terminal_pv_fraction": 0.5919636029088717
   }
 }

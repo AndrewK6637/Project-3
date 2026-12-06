@@ -64,10 +64,20 @@ CASES["student_adopted_provisional"] = {
     "growth": [.50, .25, .15, .10, .05],
 }
 
+# Student-selected rounded company-specific beta, December 6. Keep the earlier
+# beta-1.8 growth case for a clean before/after comparison.
+CASES["student_adopted_provisional_beta2"] = {
+    **CASES["student_adopted_provisional"],
+    "beta_override": 2.0,
+}
+
 
 def calculate(name: str) -> dict:
     s = CASES[name]
-    wacc = BASE_WACC + s["wacc_add"]
+    beta = s.get("beta_override", 1.8)
+    wacc = ((RISK_FREE + beta * .05) * (1 - DEBT_WEIGHT)
+            + (RISK_FREE + .01) * (1 - TAX) * DEBT_WEIGHT
+            + s["wacc_add"])
     assert wacc > s["terminal_growth"] >= 0
     # Q3 filing amounts are not a December balance sheet. Carry forward as a proxy.
     b = Q3_BALANCE
@@ -110,7 +120,7 @@ def calculate(name: str) -> dict:
     return {"case": name, "as_of": AS_OF.isoformat(), "units": "USD millions except USD/share",
             "first_interval_fraction": REMAINING, "q4_full_fcff": q4_fcff,
             "fiscal_2027_revenue": NINE_MONTH_REVENUE + q4_rev,
-            "wacc": wacc, "terminal_growth": s["terminal_growth"],
+            "wacc": wacc, "beta": beta, "terminal_growth": s["terminal_growth"],
             "nwc_sales": s["nwc_sales"], "rows": rows,
             "explicit_pv": explicit_pv, "terminal_pv": terminal_pv,
             "bridge": bridge, "diluted_shares_proxy": SHARES,

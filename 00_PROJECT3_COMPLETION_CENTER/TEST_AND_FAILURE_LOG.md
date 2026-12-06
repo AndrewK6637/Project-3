@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 6 student-selected beta 2.00 sensitivity
+
+Executed a read-only in-memory September DCF beta change: beta **2.00** gave WACC **14.7268303%**, base value **$122.246094/share**; original beta **1.80** remained **13.7331572%/$133.972736**. Updated the separate December provisional script with a new `student_adopted_provisional_beta2` case while retaining every previous case. Executed `python scripts/provisional_valuation_2026_12_04.py`: previous student growth case **$144.26**, beta-2.00 case **$132.19**; other cases unchanged. Ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 9.01s**. No failure occurred. The graded student changed-input experiment remains untouched.
+
 ## December 6 company-specific beta calculation
 
 Executed `python scripts/company_beta_2026_09_01.py` successfully. It retrieved public NVDA and SPY adjusted closes through the September 1 cutoff and saved 105 paired two-year weekly returns plus longer windows to [the output](../outputs/company-beta-2026-09-01.json). Hand-coded two-year OLS slope **1.9753218498104685**; an independent `numpy.polyfit` on saved return pairs gave **1.9753218498104692**. Weighted two-/five-year estimate **2.006214291912643**. Read-only in-memory DCF sensitivity gave WACC **14.7577052%** and **$121.913750/share**, while the original beta 1.8 reproduced **13.7331572%/$133.972736**. Then ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 8.63s**. No failure or correction occurred in this calculation. The graded locked student experiment remains untouched.
