@@ -1,0 +1,34 @@
+# NVIDIA revenue growth evidence review | researched December 6, 2026
+
+OpenAI Codex researched the primary sources linked below. The student has not yet independently checked these sources or adopted a forecast. USD billions unless stated. This note supports source review; it does not change either DCF or the graded locked experiment.
+
+## Evidence available by the September 1 historical valuation
+
+| Source and release date | Relevant fact | What it can and cannot establish |
+|---|---|---|
+| [NVIDIA Q2 FY2027 earnings release](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000073/q2fy27pr.htm), Aug. 26 | Q2 revenue $96.221, +106% year over year; data-center revenue $89.023, +117%; Q3 revenue guidance $108 ±2%. | Establishes strong near-term sales and next-quarter company guidance. Does not validate four annual growth rates. |
+| [NVIDIA Q2 FY2027 earnings call transcript, p. 7](https://investor.nvidia.com/files/content_files/TRANSCRIPT_-NVIDIA-Corp-NVDA-US-Q2-2027-Earnings-Call-26-August-2026-5_00-PM-ET.pdf#page=7), Aug. 26 | Management's **preliminary** expectation was about **70% FY2028 revenue growth**; management described supply as the limiting factor. | Direct company evidence that the historical model's FY2028 40% assumption was conservative relative to management. It remains a forward-looking company claim, not independently verified demand or achieved revenue. |
+| [Alphabet Q2 2026 earnings call](https://abc.xyz/investor/events/event-details/2026/2026-Q2-Earnings-Call-2026-GgTAq7Is0z/), July 22 | Alphabet raised calendar 2026 capex guidance to $195–205, up from $180–190, and expected significant growth in 2027. | Independent customer-side evidence of AI infrastructure spending. Capex includes facilities and non-NVIDIA equipment; no conversion to NVIDIA sales is given. |
+| [Meta Q2 2026 results](https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Second-Quarter-2026-Results/default.aspx), July 2026 | Calendar 2026 capex outlook $130–145, including finance-lease principal. | Another customer-side spending signal; not an NVDA purchase commitment or market-share estimate. |
+| [Microsoft FY2026 Q4 earnings call](https://www.microsoft.com/en-us/investor/events/FY-2026/earnings-fy-2026-q4), July 2026 | Fiscal Q4 capex $41; about two-thirds short-lived assets including CPUs and GPUs; management expected FY2027 capex to grow. | Corroborates continuing compute investment, but CPU/GPU mix and vendor allocation are unknown. |
+| [NVIDIA Q2 FY2027 Form 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm), filed Aug. 2026 | Revenue growth tied to data-center products; filing also warns supply constraints, customer infrastructure needs and inaccurate demand forecasts can make revenue volatile. | Gives a documented counterweight to extrapolating current growth. |
+
+**Historical model arithmetic:** FY2027 revenue assumption = first-half actual **177.837** + Q3 guide **108** + analyst Q4 **120** = **405.837**. FY2028 at the frozen 40% base growth is **568.1718**. Applying management's preliminary 70% to the same FY2027 starting point would imply **689.9229**; that is a comparison, *not* a proposed model replacement. The 30-percentage-point difference requires an explicit analyst judgment about execution, supply, customer spending and forecast reliability. The later 25/15/10% rates have no corresponding company guidance and need their own fade rationale. Avoid calling the 40% rate “independently validated” merely because customer capex is rising.
+
+## Evidence available for the separate December 4 provisional valuation
+
+| Source and release date | Relevant fact | Forecast implication and limit |
+|---|---|---|
+| [NVIDIA Q3 FY2027 release](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/), Nov. 17 | Q3 revenue $115.844, +103% year over year; Q4 guide $130 ±3%. | Stronger near-term sales evidence; Q3 figures were furnished as unaudited supplemental information. |
+| [NVIDIA December 4 NT 10-Q](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm), Dec. 4 | Delayed filing, material internal-control weaknesses and ongoing investigation. It says the weaknesses did **not** cause a misstatement of previously issued historical consolidated statements. | Reduces confidence in forecasting and motivates stress analysis; does not quantify a revenue haircut or establish that reported sales are false. |
+
+**Provisional model arithmetic:** FY2027 = nine-month revenue **293.681** + Q4 guide **130** = **423.681**. The separate provisional FY2028 base growth of **30%** implies **550.7853**. The earlier preliminary 70% management expectation would imply **720.2577** on the same starting point. The provisional base is therefore a skeptical analyst scenario, but neither 30% nor the student's separate 9% governance stress has been empirically estimated. The December controls issue gives a reason for wider uncertainty, not evidence for a particular cut. The FY2029–32 20/12/8/5% sequence also remains analyst judgment.
+
+## How to use this in the memo
+
+1. Cite the dated Q2 results and management's preliminary FY2028 expectation when explaining the historical 40% growth assumption. State that 40% is **below** management's 70% claim, then explain why you discounted that claim; do not imply it was company guidance for the full forecast path.
+2. Cite Alphabet, Meta and Microsoft as independent evidence that large customers planned major infrastructure spending. State clearly that their total capex cannot be mapped one-for-one into NVIDIA revenue.
+3. Explain the fading growth path with concrete constraints: larger revenue base, supply and power capacity, customer returns on investment, vendor mix, competition and export restrictions. Mark the exact annual rates as analyst estimates.
+4. For the December research vintage, discuss the NT 10-Q and uncertainty separately. Retain the 70% reduction only as a sensitivity until you can identify evidence for that magnitude.
+
+**Student verification pending:** Open each linked filing/call yourself; confirm dates, definitions and wording. Then write your own reason for selecting the historical and provisional growth paths. Codex has not written that judgment on your behalf.

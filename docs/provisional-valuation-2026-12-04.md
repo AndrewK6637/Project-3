@@ -29,7 +29,7 @@ Q4 and future FCFF = EBIT × (1 − 17%) + D&A − capex − incremental operati
 
 | Forecast judgment | Low | Base | High | Basis / limitation |
 |---|---:|---:|---:|---|
-| FY2028–FY2032 revenue growth | 15/10/7/5/3% | 30/20/12/8/5% | 40/25/15/10/6% | Deliberate deceleration from Q3's 103% year-over-year growth; **not** company guidance. Customer demand, export restrictions and competition can change it. |
+| FY2028–FY2032 revenue growth | 15/10/7/5/3% | 30/20/12/8/5% | 40/25/15/10/6% | Analyst scenarios. NVIDIA gave a **preliminary** approximately 70% FY2028 growth expectation on August 26; all three FY2028 scenarios are below that statement. The December control concerns reduce confidence in management's outlook, but no source measures a specific reduction. Later years are not company guidance. See [growth evidence review](growth-forecast-evidence-2026-12-06.md). |
 | FY2028–FY2032 EBIT margin | 60/58/55/53/50% | 63/62/60/58/56% | 65/64/62/60/58% | Q3 GAAP EBIT/revenue 77,520/115,844 ≈ 66.9%; Q4 guide implies about 63.0% base. Later margins are analyst judgments. |
 | WACC | 15.993% | 13.993% | 12.993% | Base: 5.08% Treasury + inherited beta×ERP = 14.08% equity cost; after-tax debt cost 6.08% × 83% = 5.0464%; debt weight ≈0.958% using $138.81 close and Q3 basic shares proxy. Low/high add +2/−1 percentage points as sensitivity, not measured governance premia. |
 | Terminal growth / ROIC | 2.5% / 30% | 3% / 30% | 3% / 30% | Inherited terminal ROIC, growth scenario judgment; long-horizon sensitivity is material. |
