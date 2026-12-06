@@ -33,6 +33,8 @@ OpenAI Codex researched the primary sources linked below. The student has not ye
 
 **Student verification pending:** Open each linked filing/call yourself; confirm dates, definitions and wording. Then write your own reason for selecting the historical and provisional growth paths. Codex has not written that judgment on your behalf.
 
+**December governance and export-control context:** The [December 4 late-filing notice](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/q3fy27nt10-q.htm) identifies material ICFR weaknesses and an ongoing board investigation. It also says NVIDIA is reviewing certain controlled-product shipments in Taiwan for compliance and possible reporting implications. A [December 2 Senate Finance letter](https://www.finance.senate.gov/ranking-members-news/wyden-warren-question-nvidia-over-financial-reporting-changes-that-obscured-sales-to-singapore-and-china/) alleges possible diversion of restricted chips through Singapore to China and questions disclosures. These documents justify scrutiny of the growth outlook but do not establish an illegal NVIDIA shipment, a historical revenue misstatement, or a numerical growth haircut. See the dated event analysis in the [decision memo](decision-memo.md).
+
 ## Student-requested 50% FY2028 research sensitivity
 
 The student asked whether 50% FY2028 growth could be defended instead of management's preliminary 70%. **50% is a proposed analyst judgment, not a reported forecast or independently estimated figure.** It is 20 percentage points below management's expectation, while still requiring a very large absolute sales increase. Size alone does not prove 70% impossible; the dollar bridge makes the scale of the assumption visible.
