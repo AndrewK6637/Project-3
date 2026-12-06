@@ -45,3 +45,20 @@ The student asked whether 50% FY2028 growth could be defended instead of managem
 Both values change **only FY2028 growth**; FY2029 onward growth percentages, margins, WACC, working capital, share count and bridge remain at their respective base assumptions. The historical result comes from a read-only in-memory copy of `corporate/inputs.json` with first growth rate set to 0.50 and `corporate/model.mjs` called directly. The December result comes from an in-memory copy of `scripts/provisional_valuation_2026_12_04.py` base case with first growth rate 0.50. Neither source input nor output baseline was overwritten. This sensitivity is separate from the graded locked experiment.
 
 **Possible defensible reasoning to assess, not a fact to claim:** 50% discounts management's supply-constrained 70% preliminary outlook to allow for customer buildout timing, power and memory constraints, export restrictions, competing accelerators and the enormous absolute dollar increase. Strong Q2/Q3 sales and customer capex plans argue against an arbitrary collapse to near-zero growth. None of the cited sources independently identifies 50% as the most likely outcome or quantifies the 20-point discount. The December internal-control findings add uncertainty to management projections; they do not prove any particular growth haircut. A final memo should say what evidence would make the student raise or lower the rate and should retain the original September base for reproducibility.
+
+## Illustrative December path: 50%, then 25% / 15% / 10% / 5%
+
+Following the student's further request, Codex calculated a **separate, unadopted December research scenario** that starts at 50% FY2028 growth and fades to 25%, 15%, 10% and 5% in FY2029–32. This five-year path is a transparent analyst assumption, **not** management guidance, an observed AI-buildout slowdown or an estimated effect of the investigation. It is a useful challenge case precisely because the results are not selected to reach a preferred share price.
+
+| Fiscal year | Assumed growth | Implied revenue, USD bn |
+|---|---:|---:|
+| FY2027 starting point | Nine-month actual plus Q4 guidance | 423.681 |
+| FY2028 | 50% | 635.522 |
+| FY2029 | 25% | 794.402 |
+| FY2030 | 15% | 913.562 |
+| FY2031 | 10% | 1,004.918 |
+| FY2032 | 5% | 1,055.164 |
+
+With December provisional base margins, WACC **13.993%**, terminal growth **3%**, working capital, balance-sheet bridge and diluted-share proxy unchanged, the script calculates **$144.26/share** versus the December 4 reference close **$138.81** and unchanged provisional base **$117.60/share**. Terminal value is **61.7%** of operating enterprise value. Despite the governance concern, this path is **more optimistic than the existing provisional base** of 30/20/12/8/5% and raises the valuation. That direction must be stated clearly in any memo. The result does not justify a Cedar allocation or override the mandate gate.
+
+Reproduction used an in-memory copy of the `base` case from `scripts/provisional_valuation_2026_12_04.py`, changing only its five growth rates to `[.50,.25,.15,.10,.05]` before calling `calculate()`. Neither the provisional base output nor the historical September model was edited. The student's graded locked experiment remains unrun.
