@@ -47,6 +47,15 @@ CASES = {
              "wacc_add": -.01, "terminal_growth": .03, "nwc_sales": .12},
 }
 
+# Student-requested non-graded research stress (2026-12-06): reduce every
+# post-guidance base growth assumption, including terminal growth, BY 70%.
+# No empirical causal estimate links the investigation to this magnitude.
+CASES["governance_growth_stress"] = {
+    **CASES["base"],
+    "growth": [rate * .30 for rate in CASES["base"]["growth"]],
+    "terminal_growth": CASES["base"]["terminal_growth"] * .30,
+}
+
 
 def calculate(name: str) -> dict:
     s = CASES[name]

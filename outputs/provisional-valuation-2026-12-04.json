@@ -199,5 +199,72 @@
     "diluted_shares_proxy": 24186,
     "per_share": 157.2320448808455,
     "terminal_pv_fraction": 0.6405895852083452
+  },
+  "governance_growth_stress": {
+    "case": "governance_growth_stress",
+    "as_of": "2026-12-04",
+    "units": "USD millions except USD/share",
+    "first_interval_fraction": 0.5918367346938775,
+    "q4_full_fcff": 62127.63414108629,
+    "fiscal_2027_revenue": 423681,
+    "wacc": 0.13993445459862625,
+    "terminal_growth": 0.009,
+    "nwc_sales": 0.165,
+    "rows": [
+      {
+        "period": "remaining Q4 FY27",
+        "revenue": 130000,
+        "ebit": 81950.0,
+        "fcff": 36769.416124316376,
+        "time_years": 0.1589041095890411,
+        "pv": 36012.086682722285
+      },
+      {
+        "period": "FY2028",
+        "revenue": 461812.29000000004,
+        "ebit": 290941.7427,
+        "fcff": 222560.74655912956,
+        "time_years": 1.158904109589041,
+        "pv": 191218.64757867652
+      },
+      {
+        "period": "FY2029",
+        "revenue": 489521.0274000001,
+        "ebit": 303503.03698800004,
+        "fcff": 233948.58777525733,
+        "time_years": 2.158904109589041,
+        "pv": 176328.38113941828
+      },
+      {
+        "period": "FY2030",
+        "revenue": 507143.7843864001,
+        "ebit": 304286.27063184005,
+        "fcff": 235780.9267827524,
+        "time_years": 3.158904109589041,
+        "pv": 155894.42423948887
+      },
+      {
+        "period": "FY2031",
+        "revenue": 519315.2352116737,
+        "ebit": 301202.83642277075,
+        "fcff": 233788.28775527666,
+        "time_years": 4.1589041095890416,
+        "pv": 135601.58994950322
+      },
+      {
+        "period": "FY2032",
+        "revenue": 527104.9637398488,
+        "ebit": 295178.77969431534,
+        "fcff": 229298.27819333813,
+        "time_years": 5.1589041095890416,
+        "pv": 116671.00655530827
+      }
+    ],
+    "explicit_pv": 811726.1361451175,
+    "terminal_pv": 931824.9472521202,
+    "bridge": 78495.0,
+    "diluted_shares_proxy": 24186,
+    "per_share": 75.33474255342915,
+    "terminal_pv_fraction": 0.534440863892842
   }
 }
