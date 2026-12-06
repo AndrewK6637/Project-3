@@ -32,3 +32,16 @@ OpenAI Codex researched the primary sources linked below. The student has not ye
 4. For the December research vintage, discuss the NT 10-Q and uncertainty separately. Retain the 70% reduction only as a sensitivity until you can identify evidence for that magnitude.
 
 **Student verification pending:** Open each linked filing/call yourself; confirm dates, definitions and wording. Then write your own reason for selecting the historical and provisional growth paths. Codex has not written that judgment on your behalf.
+
+## Student-requested 50% FY2028 research sensitivity
+
+The student asked whether 50% FY2028 growth could be defended instead of management's preliminary 70%. **50% is a proposed analyst judgment, not a reported forecast or independently estimated figure.** It is 20 percentage points below management's expectation, while still requiring a very large absolute sales increase. Size alone does not prove 70% impossible; the dollar bridge makes the scale of the assumption visible.
+
+| Valuation vintage | FY2027 starting revenue | FY2028 at existing base | FY2028 at 50% | Incremental FY2028 sales required at 50% | Other assumptions held fixed: value/share |
+|---|---:|---:|---:|---:|---:|
+| Sep. 1 historical | $405.837bn | $568.172bn at 40% | **$608.756bn** | **$202.919bn** | **$142.89**, versus original $133.97 |
+| Dec. 4 provisional | $423.681bn | $550.785bn at 30% | **$635.522bn** | **$211.841bn** | **$134.58**, versus original $117.60 |
+
+Both values change **only FY2028 growth**; FY2029 onward growth percentages, margins, WACC, working capital, share count and bridge remain at their respective base assumptions. The historical result comes from a read-only in-memory copy of `corporate/inputs.json` with first growth rate set to 0.50 and `corporate/model.mjs` called directly. The December result comes from an in-memory copy of `scripts/provisional_valuation_2026_12_04.py` base case with first growth rate 0.50. Neither source input nor output baseline was overwritten. This sensitivity is separate from the graded locked experiment.
+
+**Possible defensible reasoning to assess, not a fact to claim:** 50% discounts management's supply-constrained 70% preliminary outlook to allow for customer buildout timing, power and memory constraints, export restrictions, competing accelerators and the enormous absolute dollar increase. Strong Q2/Q3 sales and customer capex plans argue against an arbitrary collapse to near-zero growth. None of the cited sources independently identifies 50% as the most likely outcome or quantifies the 20-point discount. The December internal-control findings add uncertainty to management projections; they do not prove any particular growth haircut. A final memo should say what evidence would make the student raise or lower the rate and should retain the original September base for reproducibility.
