@@ -1,6 +1,6 @@
 # Student actions only
 
-**December 6 update:** Codex checked the public assignment and course guidance on GitHub, completed a [source and claim review](../docs/source-verification-2026-12-06.md), and drafted the remaining memo rationale. The student confirmed the beta reasoning only. **Brightspace deadline/rubric fields, independent student source challenge, growth rationale approval, and final memo approval remain personal actions.** The December 4 $138.81 price is a **pre-filing** close, so use the corrected [memo](../docs/decision-memo.md) when preparing videos.
+**December 6 update:** Codex checked the public assignment and course guidance on GitHub, completed a [source and claim review](../docs/source-verification-2026-12-06.md), and drafted the remaining memo rationale. The student confirmed the beta reasoning and authorized source-backed wording for the selected growth path and committee ask. **Brightspace deadline/rubric fields, independent student source challenge, and final memo approval remain personal actions.** The December 4 $138.81 price is a **pre-filing** close, so use the corrected [memo](../docs/decision-memo.md) when preparing videos.
 
 These require your judgment, account, voice or independent AI-off work. Time estimates are planning ranges, not deadlines.
 
