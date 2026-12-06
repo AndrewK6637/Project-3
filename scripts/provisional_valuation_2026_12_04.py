@@ -56,6 +56,14 @@ CASES["governance_growth_stress"] = {
     "terminal_growth": CASES["base"]["terminal_growth"] * .30,
 }
 
+# Student-adopted provisional December research path, 2026-12-06.
+# This is an analyst judgment, not management guidance or an empirical
+# estimate of the investigation's effect. Preserve the earlier base for audit.
+CASES["student_adopted_provisional"] = {
+    **CASES["base"],
+    "growth": [.50, .25, .15, .10, .05],
+}
+
 
 def calculate(name: str) -> dict:
     s = CASES[name]

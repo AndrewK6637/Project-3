@@ -266,5 +266,72 @@
     "diluted_shares_proxy": 24186,
     "per_share": 75.33474255342915,
     "terminal_pv_fraction": 0.534440863892842
+  },
+  "student_adopted_provisional": {
+    "case": "student_adopted_provisional",
+    "as_of": "2026-12-04",
+    "units": "USD millions except USD/share",
+    "first_interval_fraction": 0.5918367346938775,
+    "q4_full_fcff": 62127.63414108629,
+    "fiscal_2027_revenue": 423681,
+    "wacc": 0.13993445459862625,
+    "terminal_growth": 0.03,
+    "nwc_sales": 0.165,
+    "rows": [
+      {
+        "period": "remaining Q4 FY27",
+        "revenue": 130000,
+        "ebit": 81950.0,
+        "fcff": 36769.416124316376,
+        "time_years": 0.1589041095890411,
+        "pv": 36012.086682722285
+      },
+      {
+        "period": "FY2028",
+        "revenue": 635521.5,
+        "ebit": 400378.545,
+        "fcff": 279980.8258611874,
+        "time_years": 1.158904109589041,
+        "pv": 240552.5488966377
+      },
+      {
+        "period": "FY2029",
+        "revenue": 794401.875,
+        "ebit": 492529.1625,
+        "fcff": 360859.3380139842,
+        "time_years": 2.158904109589041,
+        "pv": 271981.7353724481
+      },
+      {
+        "period": "FY2030",
+        "revenue": 913562.1562499999,
+        "ebit": 548137.29375,
+        "fcff": 410309.2116723319,
+        "time_years": 3.158904109589041,
+        "pv": 271289.62120313395
+      },
+      {
+        "period": "FY2031",
+        "revenue": 1004918.371875,
+        "ebit": 582852.6556874999,
+        "fcff": 441212.30333519,
+        "time_years": 4.1589041095890416,
+        "pv": 255911.40776120382
+      },
+      {
+        "period": "FY2032",
+        "revenue": 1055164.29046875,
+        "ebit": 590892.0026625001,
+        "fcff": 453294.079069231,
+        "time_years": 5.1589041095890416,
+        "pv": 230644.0191669315
+      }
+    ],
+    "explicit_pv": 1306391.4190830775,
+    "terminal_pv": 2104235.114111786,
+    "bridge": 78495.0,
+    "diluted_shares_proxy": 24186,
+    "per_share": 144.26203312638978,
+    "terminal_pv_fraction": 0.6169643886927335
   }
 }

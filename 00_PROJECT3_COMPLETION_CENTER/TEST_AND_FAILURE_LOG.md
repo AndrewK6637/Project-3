@@ -19,3 +19,9 @@ The prior [validation record](../docs/validation-and-ai-use.md) reports a Stream
 ## Fresh-clone failure and repair, 2026-12-03
 
 Expected: cloned CPI snapshot checksum matches its metadata and Cedar baseline reproduces. Actual first clone: Git CRLF checkout changed the CSV bytes; SHA-256 differed, the signal failed validation, and Cedar status changed from `Not Known` to `Fail`. Diagnosis compared original, clone and recorded hashes. Added `.gitattributes` rule `data/raw/signals/*.csv -text` to preserve bytes. A second fresh clone matched the checksum, reproduced the checked-in baseline exactly as parsed JSON, and passed 10/10 tests. The clone used the existing clean Python environment, so dependency installation was not repeated. This matters because a reviewer otherwise sees a different committee status despite passing tests.
+
+## December 6 adopted provisional growth path
+
+Ran `python scripts/provisional_valuation_2026_12_04.py`: original low/base/high and governance stress remain $69.24/$117.60/$157.23/$75.33; new student-adopted 50/25/15/10/5% case is $144.26/share. Its explicit PV $1,306,391.419m + terminal PV $2,104,235.114m + bridge $78,495m, divided by 24,186m shares, reconciles to $144.262033. Historical app inputs and outputs were not changed.
+
+First attempted `python -m pytest tests -q -p no:cacheprovider` with the workspace `.venv`; it failed before test collection because that environment lacks `pytest` (`No module named pytest`). Used the documented existing `capstone_clean_venv` instead: `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider` → **10 passed in 8.71 seconds**. This was an environment-selection issue, not a test or financial calculation failure. The student graded changed-input exercise remains untouched.
