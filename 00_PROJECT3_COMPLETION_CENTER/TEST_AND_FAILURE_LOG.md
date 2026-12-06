@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 6 company-specific beta calculation
+
+Executed `python scripts/company_beta_2026_09_01.py` successfully. It retrieved public NVDA and SPY adjusted closes through the September 1 cutoff and saved 105 paired two-year weekly returns plus longer windows to [the output](../outputs/company-beta-2026-09-01.json). Hand-coded two-year OLS slope **1.9753218498104685**; an independent `numpy.polyfit` on saved return pairs gave **1.9753218498104692**. Weighted two-/five-year estimate **2.006214291912643**. Read-only in-memory DCF sensitivity gave WACC **14.7577052%** and **$121.913750/share**, while the original beta 1.8 reproduced **13.7331572%/$133.972736**. Then ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 8.63s**. No failure or correction occurred in this calculation. The graded locked student experiment remains untouched.
+
 ## Executed this session (2026-12-03)
 
 From workspace root: `./capstone_clean_venv/Scripts/python.exe -m pytest fin439_capstone/tests -q -p no:cacheprovider` → **10 passed in 11.39 seconds**. This uses the already existing clean-environment venv, not a newly cloned repository. No test failed in this run. Earlier [validation](../docs/validation-and-ai-use.md) records a 2026-11-30 fresh-environment install, 10 passes, baseline reproduction and Streamlit health check; that historical report was not repeated as a fresh clone today.

@@ -1,5 +1,7 @@
 # Financial verification (historical scenario)
 
+**December 6 company-specific beta follow-up:** [Pre-cutoff NVDA/SPY adjusted-return regression](../docs/company-specific-beta-2026-09-01.md) gives 2-year beta **1.9753** (105 weekly pairs), 5-year beta **2.0680** (261 pairs), and a two-thirds/two-year plus one-third/five-year research estimate **2.0062**. At otherwise frozen inputs, the composite implies WACC **14.7577%** and base DCF **$121.91/share**. The inherited 1.8 is statistically plausible but below the point estimate. This is a separate rate sensitivity, not a changed historical baseline or a student-selected final WACC. The older WACC text below predates this calculation.
+
 **Boundary:** NVIDIA valuation/close 2026-09-01; Cedar research decision 2026-11-02; last fund-price month 2026-09-30. This is no live trade recommendation. Original inputs are [preserved](../corporate/inputs.json); independent code is [here](../tests/independent_finance.py), with [intermediate FCFF/PV output](../outputs/engineering-finance-audit.json). It independently implements the DCF arithmetic and does not import the production JS model. Numerical agreement verifies implementation, not forecast plausibility.
 
 | Assumption (value; effective date) | Source/support and limitation | Independent status / decision sensitivity |
