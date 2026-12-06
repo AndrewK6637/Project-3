@@ -14,6 +14,8 @@ The student must review the analysis and owns any final financial decision. This
 | **Student-adopted provisional December growth path** | **$144.26** | **+3.93%** | **13.993%** | **61.7%** |
 | **Student-selected growth path and beta 2.00** | **$132.19** | **-4.77%** | **14.984%** | **59.2%** |
 
+**Timing correction:** The $138.81 December 4 close preceded the [SEC late-filing notice accepted at 16:45:13 Eastern](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000095/0001045810-26-000095-index-headers.html). It is a **pre-filing reference**, not a post-disclosure executable price. The percentage comparisons are arithmetic only and cannot establish a current investment margin.
+
 The **base is a provisional scenario, not a certified fair value or a trade target**. The wide range, delayed 10-Q, unaudited Q3 balance sheet, and substantial terminal value make a precise “right price” indefensible. The last available [unadjusted close](https://finance.yahoo.com/quote/NVDA/history/) used for comparison and WACC weights is $138.81 on December 4; it is *not* an input used to force the DCF result. Market data should be verified again before any presentation or trade.
 
 ## Dated evidence and what it supports

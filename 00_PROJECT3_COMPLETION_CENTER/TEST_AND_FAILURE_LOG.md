@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 6 memo and source review
+
+Executed `..\capstone_clean_venv\Scripts\python.exe runner.py --output outputs/local-baseline.json`: frozen low/base/high remained **$54.054478/$133.972736/$220.576526 per share**, base scenario selected, authorization **BLOCKED**. Executed `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 7.81s**. No engineering failure occurred. Source review discovered a **documentation/date failure mode**: the $138.81 December 4 close was earlier than the SEC late-filing notice accepted at 16:45:13, so calling it a post-filing price would introduce look-ahead. Updated memo and provisional report to label it pre-filing; the arithmetic comparison is unchanged. Removed a fixed Yahoo adjusted-close figure that had drifted after later dividends. These were source-interpretation corrections, not production calculation changes or the student's graded locked experiment.
+
 ## December 6 student-selected beta 2.00 sensitivity
 
 Executed a read-only in-memory September DCF beta change: beta **2.00** gave WACC **14.7268303%**, base value **$122.246094/share**; original beta **1.80** remained **13.7331572%/$133.972736**. Updated the separate December provisional script with a new `student_adopted_provisional_beta2` case while retaining every previous case. Executed `python scripts/provisional_valuation_2026_12_04.py`: previous student growth case **$144.26**, beta-2.00 case **$132.19**; other cases unchanged. Ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 9.01s**. No failure occurred. The graded student changed-input experiment remains untouched.
