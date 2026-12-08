@@ -76,6 +76,7 @@ def test_streamlit_ai_scenario_and_fail_closed():
     fixture=(root/'tests/engineering_ai_fixture.json').read_text()
     a=AppTest.from_file(str(root/'app.py'),default_timeout=30).run()
     assert not a.exception
+    assert [tab.label for tab in a.tabs]==['Overview','Valuation','Portfolio impact','AI review','Sources & methods']
     assert a.metric[1].value=='$133.97/share'
     a.sidebar.selectbox[0].set_value('Engineering fixture')
     a.sidebar.text_area[0].set_value(fixture)

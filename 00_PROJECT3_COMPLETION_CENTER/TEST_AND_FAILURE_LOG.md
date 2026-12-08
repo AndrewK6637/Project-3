@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 8 section navigation
+
+Added Overview, Valuation, Portfolio impact, AI review, and Sources & methods tabs without changing finance or AI logic. Updated the UI integration test to assert all five labels. A local headless browser screenshot showed the tab row and readable controls. Executed `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 14.78s**. No failures in this change.
+
 ## December 8 dashboard redesign
 
 Replaced the default red/blue alert boxes and unfinished decision placeholders in `app.py` with a dark committee dashboard, an amber allocation block, valuation cards, a direct DCF-to-portfolio bridge, and a funded-allocation chart. Added `.streamlit/config.toml` for readable dark controls. Kept the AI provenance, quote validation, human disposition, selected-case logic, and fail-safe investment block. The first `pytest tests -q -p no:cacheprovider` run returned **9 passed, 1 failed**: the UI test still expected the old `st.warning` fixture banner after the banner became a caption. Updated that test to assert the new visible status/caption text, then reran the suite: **10 passed in 24.39s**. This was a presentation assertion failure, not a financial-calculation failure. A headless screenshot before the theme file exposed unreadable sidebar labels; the dark theme file addresses that contrast issue. A fully rendered post-theme screenshot was not captured reliably, so a live browser visual check remains useful.
