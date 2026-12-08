@@ -33,6 +33,8 @@ python3 -m venv .venv
 
 For this local checkout, omit clone and `cd`. App opens at Streamlit's printed localhost URL. Baseline needs no API key. It selects **base**: $133.97/share and −0.77 percentage-point overlay effect with BIL at 0%. The **low preview** is $54.05/share and −1.50 percentage points; it becomes the selected case only after a guarded proposal and human acceptance/correction. Authorization stays **BLOCKED**. [Visible executed baseline and worked example](outputs/baseline.md), [baseline JSON](outputs/baseline.json), and [engineering low preview](outputs/engineering-low-preview.json) are included.
 
+Use the app tabs in order: **Overview** for the two committee decisions and dated snapshot; **Valuation** for low/base/high DCF; **Portfolio impact** for the BIL-funded sleeve math; **AI review** for the guarded Purdue interpretation; and **Sources & methods** for dates, units and provenance. The sidebar controls change only hypothetical research inputs. See the [app requirement review](docs/app-requirements-review-2026-12-08.md) for the public course brief mapped to the interface and its remaining evidence gaps.
+
 ## Code and provenance
 
 - `corporate/model.mjs`, `inputs.json`, and `bridge.mjs`: Project 1 DCF, executed via Node from Python. Project 1 public commit `9156ffa230c7578cd0555a5f0baf5e61abfabbec`; `sources/register.json` recovered from preserved local Project 1 because absent from public tree. `src/integrated.py` validates the typed USD/share/date interface and calculates the one-time sleeve effect.

@@ -77,6 +77,9 @@ def test_streamlit_ai_scenario_and_fail_closed():
     a=AppTest.from_file(str(root/'app.py'),default_timeout=30).run()
     assert not a.exception
     assert [tab.label for tab in a.tabs]==['Overview','Valuation','Portfolio impact','AI review','Sources & methods']
+    assert any('Cedar fund universe excludes NVDA' in x.value for x in a.markdown)
+    assert any('Use for research' in x.value for x in a.markdown)
+    assert any('Defer the NVDA sleeve' in x.value for x in a.markdown)
     assert a.metric[1].value=='$133.97/share'
     a.sidebar.selectbox[0].set_value('Engineering fixture')
     a.sidebar.text_area[0].set_value(fixture)

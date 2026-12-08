@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 8 public requirement pass
+
+Reopened the public capstone brief/checklist and strengthened app decision usefulness and operation guidance. Added the production mandate/date text, proposed two-part committee direction, AI review steps, allocation-weight table, and source/date/unit table. Ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 14.88s** after updating the UI test to require the displayed mandate and both decisions. Headless browser screenshot showed the Overview at 1440px with readable cards and no red/blue disclaimer boxes. No financial formulas changed and no graded student experiment was performed.
+
 ## December 8 section navigation
 
 Added Overview, Valuation, Portfolio impact, AI review, and Sources & methods tabs without changing finance or AI logic. Updated the UI integration test to assert all five labels. A local headless browser screenshot showed the tab row and readable controls. Executed `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 14.78s**. No failures in this change.

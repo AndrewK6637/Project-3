@@ -26,6 +26,10 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em}
 .case{border:1px solid #3c4b3f;border-radius:13px;padding:.85rem 1rem;background:#1c2820;min-height:105px}
 .case.sel{border-color:#a8c677;background:#263723}.case .name{color:#a9b9a7;font-size:.77rem;text-transform:uppercase;letter-spacing:.1em}
 .case .value{color:#f3f6e9;font-family:'Space Grotesk';font-size:1.6rem;font-weight:700}.case .sub{color:#adbaac;font-size:.78rem}
+.decision{border:1px solid #3c4b3f;border-radius:13px;padding:1rem 1.1rem;background:#1c2820;min-height:135px}
+.decision .name{color:#a9c8a5;font-size:.75rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.decision .action{color:#f3f6e9;font-family:'Space Grotesk';font-size:1.25rem;font-weight:700;margin:.35rem 0}
+.decision .why{color:#b8c6b8;font-size:.86rem;line-height:1.45}
 [data-testid="stMetric"]{background:#1c2820;border:1px solid #3b4c3e;border-radius:15px;padding:1rem 1.1rem}
 [data-testid="stMetricLabel"]{color:#bdcbbb}[data-testid="stMetricValue"]{color:#f3f6e9;font-family:'Space Grotesk'}
 [data-testid="stExpander"]{border-color:#3b4c3e;background:#18221b}
@@ -81,7 +85,7 @@ except Exception as exc:
 
 st.markdown('''<div class="hero"><div class="eyebrow">FIN 439 · Integrated research desk</div>
 <h1>Cedar × NVIDIA</h1><p>From corporate value to portfolio consequence — with the decision gate in view.</p></div>''',unsafe_allow_html=True)
-st.markdown('<div class="status"><strong>ALLOCATION BLOCKED</strong><span>NVDA is outside Cedar’s documented fund universe; required approvals are missing. Research use remains available.</span></div>',unsafe_allow_html=True)
+st.markdown(f'<div class="status"><strong>ALLOCATION BLOCKED</strong><span>{html.escape(r["authorization"].removeprefix("BLOCKED: "))}. Research use remains available.</span></div>',unsafe_allow_html=True)
 st.markdown('<div class="sectionlabel">Explore the analysis</div>',unsafe_allow_html=True)
 overview_tab,valuation_tab,portfolio_tab,ai_tab,sources_tab=st.tabs(['Overview','Valuation','Portfolio impact','AI review','Sources & methods'])
 with overview_tab:
@@ -91,7 +95,13 @@ with overview_tab:
     b.metric(f'{active.title()} DCF | 2026-09-01',f"${r['signal']['value_usd_share']:.2f}/share")
     c.metric('Overlay minus no overlay | one-time',f"{r['overlay_minus_no_overlay']:.2%}")
     st.caption(f"Selected {active.upper()} case · NVIDIA valuation and close: 2026-09-01 · Cedar research: {r['cedar_as_of']}. No live execution price is implied.")
-    st.markdown('### Committee direction')
+    st.markdown('### Proposed committee direction')
+    system_col,allocation_col=st.columns(2)
+    system_col.markdown('<div class="decision"><div class="name">System decision</div><div class="action">Use for research · revise for live decisions</div><div class="why">The bridge supports discussion, but dates, approvals, and a real reviewed Purdue response need closure before decision use.</div></div>',unsafe_allow_html=True)
+    allocation_col.markdown('<div class="decision"><div class="name">Capital decision</div><div class="action">Defer the NVDA sleeve</div><div class="why">The research valuation does not establish a current margin of safety, and Cedar has not approved NVDA eligibility or the required risk and cost evidence.</div></div>',unsafe_allow_html=True)
+    st.caption('Student-stated direction, prepared with Codex assistance; final student review remains pending. Neither card is a trade instruction.')
+    st.markdown('**How to use this app:** review the value range → inspect the funded portfolio impact → challenge a real Purdue filing interpretation → review dates and approval gates.')
+    st.caption(r['date_limit'])
     with st.expander('Decision logic and reversal conditions'):
         st.write('Use the system for research and committee discussion; defer actual NVDA allocation. A reviewed relevant filing-risk mapping can select the existing low case but never changes issuer eligibility. Reconsider only after a refreshed date-aligned valuation, updated filings and controls, verified holdings and indirect exposure, funding/risk/cost review, and explicit Cedar issuer and committee approvals.')
         st.write('The low DCF assumes lower revenue and margins, slower receivable/inventory conversion, +2 percentage points WACC and $15bn added claims. These are modeled assumptions, not measured losses from the filing.')
@@ -105,6 +115,7 @@ with valuation_tab:
         label='Selected for stress' if name==active else 'Sensitivity · not selected'
         col.markdown(f'<div class="case{selected}"><div class="name">{name} case</div><div class="value">${value:,.2f}</div><div class="sub">{label}</div></div>',unsafe_allow_html=True)
     st.markdown(f"Selected {active.upper()} case implies **{r['nvda_scenario_return']:.2%}** versus the frozen **${r['corporate_price']:.2f}** close. Case values are scenarios, not probabilities.")
+    st.caption('The selected value flows into the Portfolio impact tab. The December provisional valuation is a separate research vintage and does not change this frozen calculation.')
 with portfolio_tab:
     st.markdown('### Portfolio consequence')
     left,right=st.columns([1.2,1],gap='large')
@@ -117,10 +128,15 @@ with portfolio_tab:
         st.markdown('### Allocation · research weights')
         weights=pd.DataFrame({'Fund-only':r['cedar_candidate_weights'],'Illustrative overlay':r['overlay_weights']}).fillna(0)
         st.bar_chart(weights.T,stack=True,height=205)
+        st.table(weights.map(lambda weight:f'{weight:.2%}'))
         st.caption(f"Overlay weights total {sum(r['overlay_weights'].values()):.2%}. The NVDA sleeve is funded from BIL, not added capital.")
 with ai_tab:
     st.markdown('### Human-reviewed filing interpretation')
-    st.caption('Use the sidebar to export the Purdue prompt, add the actual model response, record your challenge, and choose a disposition. No AI response can authorize NVDA.')
+    st.markdown('''1. Export the exact prompt from the sidebar and submit it through Purdue GenAI Studio.
+2. Paste the actual JSON response and enter its model ID and date.
+3. Check the quote against the filing, write your own challenge, then accept, correct, or reject the mapping.
+4. Save the review record and compare the selected valuation and portfolio effect with the starting BASE case.''')
+    st.caption('A valid, human accepted or corrected relevant mapping selects the existing LOW scenario. Rejection, invalid output, or service failure retains BASE. AI never changes the mandate block or calculates a new shock.')
     st.markdown('### Filing-risk evidence')
     st.caption(f"Source {EVIDENCE['source_id']} · published {EVIDENCE['published']} · {EVIDENCE['url']}")
     with st.expander('Read the exact filed passage before judging the AI response'):
@@ -135,6 +151,14 @@ with ai_tab:
     else:st.caption('No reviewed AI response yet. BASE remains selected; no trade authorization follows from the model.')
 with sources_tab:
     st.markdown('### Dates, sources, and model boundaries')
+    st.table(pd.DataFrame([
+        {'Interface':'Corporate value and reference close','Value / boundary':'USD per share; September 1, 2026; unadjusted close'},
+        {'Interface':'Cedar research decision','Value / boundary':f"November 2, 2026; last fund-price month {r['cedar_price_end']}"},
+        {'Interface':'Portfolio weight and stress','Value / boundary':'Weights sum to 100%; one-time percentage-point effect'},
+        {'Interface':'AI authority','Value / boundary':'Maps a filing quote to an existing scenario after human review; cannot authorize'},
+    ]))
+    st.caption(r['date_limit'])
+    st.markdown('[Corporate source register](https://github.com/AndrewK6637/Project-3/blob/main/corporate/sources/register.json) · [Financial verification](https://github.com/AndrewK6637/Project-3/blob/main/00_PROJECT3_COMPLETION_CENTER/FINANCIAL_VERIFICATION.md) · [Decision memo](https://github.com/AndrewK6637/Project-3/blob/main/docs/decision-memo.md)')
     with st.expander('Data vintage, calculation detail, and AI disclosure'):
         st.json(r['signal'])
         st.write(f"NVIDIA Q2 FY2027 filing {EVIDENCE['url']} published {EVIDENCE['published']}; excerpt period {EVIDENCE['period']}. September 1 unadjusted close and Treasury yield are in corporate/sources/register.json. Cedar adjusted prices/CPI retain original vintages in data/raw.")
