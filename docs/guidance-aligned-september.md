@@ -29,6 +29,8 @@ USD millions except shares (millions) and USD/share. Formula: `equity/share = [P
 
 The revised case is **$16.52/share lower** than the frozen BASE. It does not move toward the $217.44 September close. The discount-rate change is material; the opposing near-term gross-margin and expense changes should be evaluated separately rather than assumed to cancel reliably. Terminal PV is still **65.4% of operating value**, so this is not a precise fair-value estimate.
 
+The 30% perpetual incremental ROIC is **not externally established**. Holding every other revised input fixed gives **$109.13/share at 15% ROIC**, **$113.29 at 20%**, **$117.45 at 30%**, and **$119.53 at 40%**. This is a sensitivity range, not evidence that any one perpetual return is most likely. It demonstrates the remaining model risk without tuning to market price.
+
 `corporate/model.mjs` now accepts optional annual R&D and SG&A ratio paths for a separate input copy. With the original `corporate/inputs.json`, it uses the original constant ratios and reproduces every Project 1 valuation unchanged. [Machine-readable bridge](../outputs/guidance-aligned-september.json), [calculation](../scripts/guidance_aligned_september.mjs), and [independent Python verification](../scripts/verify_guidance_aligned.py) permit review without modifying the frozen inputs.
 
 ## Investment interpretation

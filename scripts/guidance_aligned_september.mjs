@@ -19,11 +19,16 @@ d.capital.basic_shares=24190; // Q2 weighted-average basic, proxy rather than sp
 d.capital.existing_awards=95; // Q2 dilutive impact; 24,285m reported diluted total.
 const original=value(input,'base');
 const revised=value(d,'base');
+const roicSensitivity=Object.fromEntries([.15,.20,.30,.40].map(roic=>{
+  const copy=clone(d);copy.operating.terminal_roic=roic;
+  return [String(roic),value(copy,'base').per_share];
+}));
 const result={as_of:'2026-09-01',kind:'separate guidance-aligned research sensitivity',units:'USD millions except USD/share',
   original:{per_share:original.per_share,wacc:original.wacc,shares:original.shares},
   revised:{per_share:revised.per_share,wacc:revised.wacc,shares:revised.shares,
     explicit_pv:revised.pv_explicit,terminal_pv:revised.pv_terminal,bridge:revised.bridge,
     terminal_share:revised.terminal_share,fcff:revised.flows.map(x=>x.fcff)},
+  terminal_roic_sensitivity_usd_share:roicSensitivity,
   changes:{h2_gross_margin:{old:input.cases.base.margins[0],new:h2Gross,q3:q3Gross,q4:q4Gross},
     h2_opex_ratio:{old:input.operating.rd_ratio+input.operating.sga_ratio,new:h2Opex,q3_guided_usd_m:q3Opex,q4_analyst_usd_m:q4Opex},
     opex_ratio_path:opexPath,risk_free_20y:{old:input.capital.rf,new:d.capital.rf},
