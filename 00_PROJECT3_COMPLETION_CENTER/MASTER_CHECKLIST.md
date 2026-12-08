@@ -1,9 +1,12 @@
 # Master checklist
 
+**December 8 update:** Student-reported Purdue use and downloaded signed app review are preserved in a [redacted copy](../evidence/ai-review-record-redacted-2026-12-08.json). The [DCF audit](../docs/dcf-audit-2026-12-08.md) leaves all frozen valuations unchanged. Retain independent Studio session proof privately.
+
 ## Mandatory course evidence
 - [x] Local brief and checklist located; detailed Brightspace analytic rubric still unavailable.
 - [x] Running integrated DCF-to-portfolio calculation and cross-component tests.
-- [ ] Real Purdue output, guard, student challenge and disposition documented.
+- [x] Student-reported Purdue output, guard, challenge of shock magnitude and disposition documented.
+- [ ] Independent Studio session proof retained privately.
 - [ ] Student AI-off locked prediction committed and pushed before changed run; actual result reconciled.
 - [ ] Student-owned two-part recommendation with limitations, conditions and reversal triggers.
 - [ ] Truthful opening disclosures in all written and recorded artifacts.

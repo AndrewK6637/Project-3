@@ -1,4 +1,4 @@
-OpenAI Codex assisted development; Purdue GenAI Studio is the planned in-app filing-risk interpreter, with real use pending.
+OpenAI Codex assisted development; the student reports using Purdue GenAI Studio on 2026-12-08 via the documented manual-paste route; the signed app review is preserved in redacted form.
 The finance analysis and final decisions are the student's. This is educational work, not investment advice.
 
 # Cedar × NVIDIA | FIN 439 capstone

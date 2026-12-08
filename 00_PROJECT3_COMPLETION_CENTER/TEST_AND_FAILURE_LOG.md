@@ -1,5 +1,11 @@
 # Test and failure log
 
+## December 8 checks
+
+`./.venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider` returned **10 passed in 13.68 seconds**. `python tests/independent_finance.py` separately reproduced LOW/BASE/HIGH at $54.054478/$133.972736/$220.576526. The student-supplied downloaded AI proposal passed `src.ai_review.validate`; its accepted disposition selected LOW. These checks verify arithmetic and guarded flow, not economic probability or Purdue account provenance.
+
+The first generic `python -m pytest` command used a parent Python environment without pytest and returned `No module named pytest`; rerunning with the repository's `.venv` resolved the environment selection. A public redacted evidence write initially failed because the `evidence/` folder did not exist; creating that folder and rerunning succeeded. Neither failure reflects a finance calculation or the student's graded locked experiment.
+
 ## December 8 app content follow-up
 
 Added read-only December provisional cases and student-selected growth/beta rationale to the Valuation tab, while leaving the frozen DCF-to-Cedar stress unchanged. Clarified sidebar controls: sleeve weight and BIL one-time return recalculate; different comparison price/date fail closed. Updated the Streamlit test to require the 50/25/15/10/5% path and $132.19/share display. Executed `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 15.89s**. No test failure or graded changed-input execution occurred.
