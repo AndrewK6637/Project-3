@@ -35,6 +35,8 @@ For this local checkout, omit clone and `cd`. App opens at Streamlit's printed l
 
 Use the app tabs in order: **Overview** for the two committee decisions and dated snapshot; **Valuation** for low/base/high DCF; **Portfolio impact** for the BIL-funded sleeve math; **AI review** for the guarded Purdue interpretation; and **Sources & methods** for dates, units and provenance. The sidebar controls change only hypothetical research inputs. See the [app requirement review](docs/app-requirements-review-2026-12-08.md) for the public course brief mapped to the interface and its remaining evidence gaps.
 
+The Valuation tab also displays the **separate December provisional research cases**, including the student's selected 50/25/15/10/5% growth path and beta 2.00. Those dated cases are read-only and do not flow into the frozen September/November portfolio comparison. The sidebar can change the illustrative NVDA sleeve and BIL one-time return; the price/date fields deliberately block mismatches. A material corporate-input change is available through the AI-free `runner.py` procedure, but the student's graded changed-input prediction must be committed before its selected run. See the [locked guide](00_PROJECT3_COMPLETION_CENTER/LOCKED_EXPERIMENT_GUIDE.md).
+
 ## Code and provenance
 
 - `corporate/model.mjs`, `inputs.json`, and `bridge.mjs`: Project 1 DCF, executed via Node from Python. Project 1 public commit `9156ffa230c7578cd0555a5f0baf5e61abfabbec`; `sources/register.json` recovered from preserved local Project 1 because absent from public tree. `src/integrated.py` validates the typed USD/share/date interface and calculates the one-time sleeve effect.

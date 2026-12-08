@@ -12,3 +12,5 @@ Checked December 8, 2026 against the [capstone brief](https://github.com/CinderZ
 | Reproducibility and visible output | Checked-in baseline output and exact README commands; engineering tests cover the bridge and fail-closed paths. | Student/classmate cold run, video demo, and graded AI-off record still pending. |
 
 The December provisional growth/beta research case remains separate from the frozen app baseline. No graded changed-input experiment or live Purdue AI review was run during this app improvement.
+
+**December 8 follow-up:** The Valuation tab now shows the separate provisional low/base/high cases and the student's chosen 50/25/15/10/5% growth path at beta 1.80 and 2.00, with its rationale and source links. It is explicitly read-only and is not inserted into the historical Cedar stress. The sidebar's genuine adjustable financial inputs are sleeve weight and one-time BIL return; price/date are consistency guards. This distinction is important when explaining the app in the videos.

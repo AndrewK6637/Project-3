@@ -39,8 +39,9 @@ with st.sidebar:
     st.header('Scenario controls')
     sleeve=st.number_input('Illustrative NVDA sleeve (%)',0.0,5.0,2.0,.5)/100
     bil_return=st.number_input('BIL one-time scenario return (%)',-100.0,100.0,0.0,.5)/100
-    bad_price=st.text_input('Comparison price override (USD/share; blank = frozen)','')
-    bad_date=st.text_input('Comparison price date (YYYY-MM-DD)','2026-09-01')
+    bad_price=st.text_input('Price consistency check (USD/share; blank = frozen)','')
+    bad_date=st.text_input('Frozen price date (YYYY-MM-DD)','2026-09-01')
+    st.caption('A different price or date blocks the historical stress; it does not create a current valuation.')
     st.caption('The 5% control maximum is an engineering bound, not Cedar issuer approval.')
     st.header('Filing-risk review')
     st.download_button('1. Export exact Purdue prompt',prompt(),'filing-risk-prompt.txt')
@@ -101,6 +102,8 @@ with overview_tab:
     allocation_col.markdown('<div class="decision"><div class="name">Capital decision</div><div class="action">Defer the NVDA sleeve</div><div class="why">The research valuation does not establish a current margin of safety, and Cedar has not approved NVDA eligibility or the required risk and cost evidence.</div></div>',unsafe_allow_html=True)
     st.caption('Student-stated direction, prepared with Codex assistance; final student review remains pending. Neither card is a trade instruction.')
     st.markdown('**How to use this app:** review the value range → inspect the funded portfolio impact → challenge a real Purdue filing interpretation → review dates and approval gates.')
+    with st.expander('What you can change here'):
+        st.write('The sidebar changes the hypothetical NVDA sleeve (0–5%) and the one-time BIL funding return. Both recalculate the portfolio impact. A valid, human-reviewed Purdue filing mapping can select the existing LOW DCF case instead of BASE. The price/date fields check the frozen September input and block mismatches. The December growth and beta judgments are displayed separately in Valuation; this screen does not silently mix them with the November Cedar portfolio.')
     st.caption(r['date_limit'])
     with st.expander('Decision logic and reversal conditions'):
         st.write('Use the system for research and committee discussion; defer actual NVDA allocation. A reviewed relevant filing-risk mapping can select the existing low case but never changes issuer eligibility. Reconsider only after a refreshed date-aligned valuation, updated filings and controls, verified holdings and indirect exposure, funding/risk/cost review, and explicit Cedar issuer and committee approvals.')
@@ -115,7 +118,25 @@ with valuation_tab:
         label='Selected for stress' if name==active else 'Sensitivity · not selected'
         col.markdown(f'<div class="case{selected}"><div class="name">{name} case</div><div class="value">${value:,.2f}</div><div class="sub">{label}</div></div>',unsafe_allow_html=True)
     st.markdown(f"Selected {active.upper()} case implies **{r['nvda_scenario_return']:.2%}** versus the frozen **${r['corporate_price']:.2f}** close. Case values are scenarios, not probabilities.")
-    st.caption('The selected value flows into the Portfolio impact tab. The December provisional valuation is a separate research vintage and does not change this frozen calculation.')
+    st.caption('The selected September value flows into the Portfolio impact tab. The December provisional valuation below is a separate research vintage.')
+    st.divider()
+    st.markdown('### Separate December provisional research')
+    provisional=json.loads((Path(__file__).parent/'outputs/provisional-valuation-2026-12-04.json').read_text(encoding='utf-8'))
+    preferred=provisional['student_adopted_provisional_beta2']
+    prior_beta=provisional['student_adopted_provisional']
+    st.markdown(f"**Student-selected research inputs:** FY2028–FY2032 revenue growth **50/25/15/10/5%** and company-specific beta **{preferred['beta']:.2f}**. The resulting provisional value is **${preferred['per_share']:.2f}/share** at **{preferred['wacc']:.2%} WACC**. The same growth path at inherited beta **{prior_beta['beta']:.2f}** gives **${prior_beta['per_share']:.2f}/share**. These rates are analyst judgments, not measured effects of the investigation.")
+    with st.expander('Why these growth and beta judgments?'):
+        st.write('The student chose 50% FY2028 growth below management’s earlier preliminary 70% expectation. Customer AI capital spending supports demand but is not an NVIDIA revenue commitment. The 25/15/10/5% fade reflects a larger revenue base, a maturing initial buildout, and possible U.S. and China competition. The December reporting and control review reduce forecast confidence; they do not measure the exact growth haircut. The rounded 2.00 beta follows pre-September NVDA/SPY return estimates near 2, while later company-specific news remains a separate risk question.')
+        st.markdown('[Management and customer evidence](https://github.com/AndrewK6637/Project-3/blob/main/docs/growth-forecast-evidence-2026-12-06.md) · [December filing and source checks](https://github.com/AndrewK6637/Project-3/blob/main/docs/source-verification-2026-12-06.md)')
+    st.table(pd.DataFrame([
+        {'December research case':'Low','Value (USD/share)':f"${provisional['low']['per_share']:.2f}"},
+        {'December research case':'Original provisional base','Value (USD/share)':f"${provisional['base']['per_share']:.2f}"},
+        {'December research case':'High','Value (USD/share)':f"${provisional['high']['per_share']:.2f}"},
+        {'December research case':'Chosen growth, beta 1.80','Value (USD/share)':f"${prior_beta['per_share']:.2f}"},
+        {'December research case':'Chosen growth, beta 2.00','Value (USD/share)':f"${preferred['per_share']:.2f}"},
+    ]))
+    st.caption('December 4 reference close $138.81 occurred before the 4:45 p.m. SEC late-filing notice; it is not a post-disclosure execution price. The October 25 balance-sheet and share figures are unaudited proxies. This research value does not feed the frozen September/November portfolio stress or authorize NVDA.')
+    st.markdown('[Provisional calculation and assumptions](https://github.com/AndrewK6637/Project-3/blob/main/docs/provisional-valuation-2026-12-04.md) · [Growth evidence and limits](https://github.com/AndrewK6637/Project-3/blob/main/docs/growth-forecast-evidence-2026-12-06.md) · [Beta regression](https://github.com/AndrewK6637/Project-3/blob/main/docs/company-specific-beta-2026-09-01.md)')
 with portfolio_tab:
     st.markdown('### Portfolio consequence')
     left,right=st.columns([1.2,1],gap='large')

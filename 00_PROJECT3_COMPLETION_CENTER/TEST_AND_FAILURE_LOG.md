@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 8 app content follow-up
+
+Added read-only December provisional cases and student-selected growth/beta rationale to the Valuation tab, while leaving the frozen DCF-to-Cedar stress unchanged. Clarified sidebar controls: sleeve weight and BIL one-time return recalculate; different comparison price/date fail closed. Updated the Streamlit test to require the 50/25/15/10/5% path and $132.19/share display. Executed `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 15.89s**. No test failure or graded changed-input execution occurred.
+
 ## December 8 public requirement pass
 
 Reopened the public capstone brief/checklist and strengthened app decision usefulness and operation guidance. Added the production mandate/date text, proposed two-part committee direction, AI review steps, allocation-weight table, and source/date/unit table. Ran `..\capstone_clean_venv\Scripts\python.exe -m pytest tests -q -p no:cacheprovider`: **10 passed in 14.88s** after updating the UI test to require the displayed mandate and both decisions. Headless browser screenshot showed the Overview at 1440px with readable cards and no red/blue disclaimer boxes. No financial formulas changed and no graded student experiment was performed.

@@ -80,6 +80,8 @@ def test_streamlit_ai_scenario_and_fail_closed():
     assert any('Cedar fund universe excludes NVDA' in x.value for x in a.markdown)
     assert any('Use for research' in x.value for x in a.markdown)
     assert any('Defer the NVDA sleeve' in x.value for x in a.markdown)
+    assert any('50/25/15/10/5%' in x.value and '$132.19/share' in x.value for x in a.markdown)
+    assert not a.error
     assert a.metric[1].value=='$133.97/share'
     a.sidebar.selectbox[0].set_value('Engineering fixture')
     a.sidebar.text_area[0].set_value(fixture)
