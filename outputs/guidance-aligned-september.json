@@ -1,0 +1,76 @@
+{
+  "as_of": "2026-09-01",
+  "kind": "separate guidance-aligned research sensitivity",
+  "units": "USD millions except USD/share",
+  "original": {
+    "per_share": 133.97273639515174,
+    "wacc": 0.1373315720289666,
+    "shares": 24268
+  },
+  "revised": {
+    "per_share": 117.44982143229677,
+    "wacc": 0.15206549477299308,
+    "shares": 24285,
+    "explicit_pv": 963625.1669095508,
+    "terminal_pv": 1818386.696573777,
+    "bridge": 70257.05,
+    "terminal_share": 0.6536229124116654,
+    "fcff": [
+      77614.33202000434,
+      255252.56378559477,
+      322672.814518815,
+      374441.5757808316,
+      413925.3222842008
+    ]
+  },
+  "changes": {
+    "h2_gross_margin": {
+      "old": 0.74,
+      "new": 0.7268421052631578,
+      "q3": 0.74,
+      "q4": 0.715
+    },
+    "h2_opex_ratio": {
+      "old": 0.1,
+      "new": 0.08508771929824561,
+      "q3_guided_usd_m": 9200,
+      "q4_analyst_usd_m": 10200
+    },
+    "opex_ratio_path": [
+      0.08508771929824561,
+      0.09,
+      0.095,
+      0.1,
+      0.1
+    ],
+    "risk_free_20y": {
+      "old": 0.0479,
+      "new": 0.0527
+    },
+    "beta": {
+      "old": 1.8,
+      "new": 2
+    },
+    "shares": {
+      "old": 24268,
+      "new": 24285
+    }
+  },
+  "held_constant": [
+    "FY27 Q3/Q4 revenue",
+    "FY28-31 revenue growth",
+    "FY28-31 gross margins",
+    "working capital",
+    "capex",
+    "tax",
+    "terminal growth",
+    "terminal ROIC",
+    "equity bridge haircuts/claims"
+  ],
+  "limitations": [
+    "Q4 operating expense is analyst estimate",
+    "later annual expense fade is analyst estimate",
+    "FY28-31 revenue growth remains analyst estimate",
+    "1% debt spread and bridge haircuts/claims remain inherited judgments"
+  ]
+}

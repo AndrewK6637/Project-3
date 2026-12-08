@@ -1,5 +1,9 @@
 # Test and failure log
 
+## December 8 guidance-aligned revision checks
+
+`node scripts/guidance_aligned_september.mjs` produced a separate **$117.449821/share** research case while recalculating the unchanged original BASE **$133.972736/share**. `./.venv/Scripts/python.exe scripts/verify_guidance_aligned.py` independently reconstructed the revised DCF and matched to less than $0.00000001/share. After the final app copy and research panel, `./.venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider` returned **10 passed in 8.09 seconds on the final rerun**. The student graded locked experiment was not selected, predicted or run.
+
 ## December 8 checks
 
 `./.venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider` returned **10 passed in 13.68 seconds**. `python tests/independent_finance.py` separately reproduced LOW/BASE/HIGH at $54.054478/$133.972736/$220.576526. The student-supplied downloaded AI proposal passed `src.ai_review.validate`; its accepted disposition selected LOW. These checks verify arithmetic and guarded flow, not economic probability or Purdue account provenance.

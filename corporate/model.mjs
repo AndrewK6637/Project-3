@@ -26,6 +26,7 @@ export function capital(d){const c=d.capital,eq=d.price*c.basic_shares,wd=d.open
 export function forecast(d=input,name='base'){
  historical(d);const a=d.operating,c=d.capital,s=d.cases[name];if(!s)throw Error('Unknown case');
  finiteFields(a,['q3_revenue','q4_revenue','rd_ratio','sga_ratio','ar_days','inventory_days','ap_days','prepaid_ratio','accrued_ratio','capex_ratio','dep_rate','terminal_roic','terminal_growth','interest_rate'],'operating');
+ for(const key of ['rd_ratio_path','sga_ratio_path'])if(a[key]!==undefined&&(!Array.isArray(a[key])||a[key].length!==5||a[key].some(x=>!Number.isFinite(x)||x<0)))throw Error(`Invalid ${key}`);
  if(!Array.isArray(a.amort_schedule)||a.amort_schedule.length!==6||a.amort_schedule.some(x=>!Number.isFinite(x)||x<0))throw Error('Invalid amortization schedule');
  near(a.amort_schedule.reduce((total,x)=>total+x,0),d.opening.intangible,'Amortization schedule ties to existing intangibles');
  finiteFields(s,['q3_factor','q4_factor','wacc_add','ar_add','inventory_add','claim'],'case');
@@ -38,7 +39,7 @@ export function forecast(d=input,name='base'){
   if(i)annual*=1+s.growth[i-1];
   const duration=i===0?189/365:1, revenue=i===0?annual-d.h1.revenue:annual;
   const r={...p,year:2027+i,interval:i===0?'H2 FY2027':'FY'+(2027+i),duration,annual_revenue:annual,revenue};
-  r.cogs=revenue*(1-s.margins[i]);r.gp=revenue-r.cogs;r.rd=revenue*a.rd_ratio;r.sga=revenue*a.sga_ratio;r.ebit=r.gp-r.rd-r.sga;
+  r.cogs=revenue*(1-s.margins[i]);r.gp=revenue-r.cogs;r.rd=revenue*(a.rd_ratio_path?.[i]??a.rd_ratio);r.sga=revenue*(a.sga_ratio_path?.[i]??a.sga_ratio);r.ebit=r.gp-r.rd-r.sga;
   r.interest=p.debt*a.interest_rate*duration;r.tax=Math.max(0,r.ebit-r.interest)*c.tax;r.ni=r.ebit-r.interest-r.tax;
   r.dep=p.ppe*a.dep_rate*duration;r.amort=Math.min(p.intangible,a.amort_schedule[i]);r.da=r.dep+r.amort;
   r.capex=revenue*a.capex_ratio;r.ppe=p.ppe+r.capex-r.dep;r.intangible=p.intangible-r.amort;

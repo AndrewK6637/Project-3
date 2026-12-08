@@ -5,8 +5,9 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 data=json.loads((ROOT/'corporate/inputs.json').read_text())
 
-def calculate(case):
-    d=data; o=d['opening']; a=d['operating']; c=d['capital']; s=d['cases'][case]
+def calculate(case, d=None):
+    d=data if d is None else d
+    o=d['opening']; a=d['operating']; c=d['capital']; s=d['cases'][case]
     market_equity=d['price']*c['basic_shares']
     debt_fraction=o['debt']/(market_equity+o['debt'])
     cost_equity=c['rf']+c['beta']*c['erp']
@@ -19,7 +20,9 @@ def calculate(case):
         if year:annual*=1+s['growth'][year-1]
         sales=annual-d['h1']['revenue'] if year==0 else annual
         cogs=sales*(1-s['margins'][year])
-        ebit=sales-cogs-sales*a['rd_ratio']-sales*a['sga_ratio']
+        rd_ratio=a.get('rd_ratio_path',[a['rd_ratio']]*5)[year]
+        sga_ratio=a.get('sga_ratio_path',[a['sga_ratio']]*5)[year]
+        ebit=sales-cogs-sales*rd_ratio-sales*sga_ratio
         depreciation=ppe*a['dep_rate']*(189/365 if year==0 else 1)
         amortization=min(intangibles,a['amort_schedule'][year])
         capital_spending=sales*a['capex_ratio']

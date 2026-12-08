@@ -98,7 +98,7 @@ with overview_tab:
     st.caption(f"Selected {active.upper()} case · NVIDIA valuation and close: 2026-09-01 · Cedar research: {r['cedar_as_of']}. No live execution price is implied.")
     st.markdown('### Proposed committee direction')
     system_col,allocation_col=st.columns(2)
-    system_col.markdown('<div class="decision"><div class="name">System decision</div><div class="action">Use for research · revise for live decisions</div><div class="why">The bridge supports discussion, but dates, approvals, and a real reviewed Purdue response need closure before decision use.</div></div>',unsafe_allow_html=True)
+    system_col.markdown('<div class="decision"><div class="name">System decision</div><div class="action">Use for research · revise for live decisions</div><div class="why">The bridge supports discussion, but dates, approvals, and independent Purdue-session evidence need closure before decision use.</div></div>',unsafe_allow_html=True)
     allocation_col.markdown('<div class="decision"><div class="name">Capital decision</div><div class="action">Defer the NVDA sleeve</div><div class="why">The research valuation does not establish a current margin of safety, and Cedar has not approved NVDA eligibility or the required risk and cost evidence.</div></div>',unsafe_allow_html=True)
     st.caption('Student-stated direction, prepared with Codex assistance; final student review remains pending. Neither card is a trade instruction.')
     st.markdown('**How to use this app:** review the value range → inspect the funded portfolio impact → challenge a real Purdue filing interpretation → review dates and approval gates.')
@@ -119,6 +119,12 @@ with valuation_tab:
         col.markdown(f'<div class="case{selected}"><div class="name">{name} case</div><div class="value">${value:,.2f}</div><div class="sub">{label}</div></div>',unsafe_allow_html=True)
     st.markdown(f"Selected {active.upper()} case implies **{r['nvda_scenario_return']:.2%}** versus the frozen **${r['corporate_price']:.2f}** close. Case values are scenarios, not probabilities.")
     st.caption('The selected September value flows into the Portfolio impact tab. The December provisional valuation below is a separate research vintage.')
+    st.divider()
+    st.markdown('### September guidance-aligned research sensitivity')
+    aligned=json.loads((Path(__file__).parent/'outputs/guidance-aligned-september.json').read_text(encoding='utf-8'))
+    st.markdown(f"**${aligned['revised']['per_share']:.2f}/share** at **{aligned['revised']['wacc']:.2%} WACC**, versus the preserved Project 1 BASE **${aligned['original']['per_share']:.2f}/share**. This separate September-as-of calculation uses the August Q4 gross-margin outlook, a consistent 20-year Treasury/ERP pairing, the student-selected pre-cutoff beta 2.00, and a reported diluted-share proxy.")
+    st.caption('Q4 operating expense, later annual expense fade, growth, terminal ROIC and bridge haircuts remain analyst estimates. This research sensitivity does not replace the frozen DCF or flow into Cedar stress.')
+    st.markdown('[Inputs, sources, and before/after bridge](https://github.com/AndrewK6637/Project-3/blob/main/docs/guidance-aligned-september.md)')
     st.divider()
     st.markdown('### Separate December provisional research')
     provisional=json.loads((Path(__file__).parent/'outputs/provisional-valuation-2026-12-04.json').read_text(encoding='utf-8'))
@@ -157,7 +163,7 @@ with ai_tab:
 2. Paste the actual JSON response and enter its model ID and date.
 3. Check the quote against the filing, write your own challenge, then accept, correct, or reject the mapping.
 4. Save the review record and compare the selected valuation and portfolio effect with the starting BASE case.''')
-    st.caption('A valid, human accepted or corrected relevant mapping selects the existing LOW scenario. Rejection, invalid output, or service failure retains BASE. AI never changes the mandate block or calculates a new shock.')
+    st.caption('A valid, human accepted or corrected relevant mapping activates the existing LOW case as a severe stress for review. The filing validates the risk channel, not its numerical shock size; the Q3 guidance already excluded China data-center compute sales. Rejection, invalid output, or service failure retains BASE. AI never changes the mandate block or calculates a new shock.')
     st.markdown('### Filing-risk evidence')
     st.caption(f"Source {EVIDENCE['source_id']} · published {EVIDENCE['published']} · {EVIDENCE['url']}")
     with st.expander('Read the exact filed passage before judging the AI response'):
@@ -184,4 +190,4 @@ with sources_tab:
         st.json(r['signal'])
         st.write(f"NVIDIA Q2 FY2027 filing {EVIDENCE['url']} published {EVIDENCE['published']}; excerpt period {EVIDENCE['period']}. September 1 unadjusted close and Treasury yield are in corporate/sources/register.json. Cedar adjusted prices/CPI retain original vintages in data/raw.")
         st.write(f"Fund-only annual arithmetic mean estimate {r['cedar_annual_mean_estimate']:.2%}; annual volatility {r['cedar_annual_volatility']:.2%}; last fund-price month {r['cedar_price_end']}. These exclude NVDA and differ from the one-time stress.")
-        st.write('OpenAI Codex assisted development. Purdue GenAI Studio filing interpretation awaits a real student call. The financial analysis and final decisions remain the student’s. Educational research, not investment advice.')
+        st.write('OpenAI Codex assisted development. The student reports Purdue GenAI Studio use through the manual route; a signed redacted review is in the repository, while independent Studio-session proof remains pending. The financial analysis and final decisions remain the student’s. Educational research, not investment advice.')
