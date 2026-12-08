@@ -1,15 +1,36 @@
 """Cedar committee capstone UI. Run: streamlit run app.py"""
 import json
+import html
 from pathlib import Path
 import streamlit as st
+import pandas as pd
 from src.integrated import evaluate
 from src.ai_review import prompt,call_purdue,validate,disposition,EVIDENCE
 
-st.set_page_config(page_title='Cedar × NVIDIA | Committee',layout='wide')
-st.title('Cedar committee | NVIDIA scenario sleeve')
-st.write('OpenAI Codex assisted development; Purdue GenAI Studio filing interpretation awaits a real student call.')
-st.write('The finance analysis and final decisions are the student’s. This is educational work, not investment advice.')
-st.caption('A dated NVIDIA DCF feeds a hypothetical sleeve funded from Cedar’s modeled BIL allocation. The sleeve is outside Cedar’s documented fund universe.')
+st.set_page_config(page_title='Cedar | Investment research',page_icon='◆',layout='wide')
+st.markdown('''<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+html,body,[class*="css"],[data-testid="stApp"]{font-family:'DM Sans',sans-serif}
+[data-testid="stApp"]{background:radial-gradient(circle at 75% -12%,#253127 0,transparent 35%),#101714;color:#e9efe8}
+[data-testid="stSidebar"]{background:#17201b;border-right:1px solid #334138}
+[data-testid="stHeader"]{background:rgba(16,23,20,.88)}
+.block-container{max-width:1380px;padding-top:2rem;padding-bottom:4rem}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em}
+.hero{padding:1.55rem 1.8rem;border:1px solid #3b5040;border-radius:20px;background:linear-gradient(115deg,#1e3023,#15211a 65%,#203327);margin-bottom:1rem}
+.hero h1{font-size:clamp(2rem,3.2vw,3.1rem);margin:.1rem 0 .35rem;color:#f4f6ee}
+.hero p{margin:0;color:#c3d1c1}
+.eyebrow,.sectionlabel{color:#a9c8a5;font-size:.76rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.sectionlabel{margin:1.2rem 0 .6rem}
+.status{display:flex;flex-wrap:wrap;gap:.7rem;padding:.85rem 1.1rem;border:1px solid #776a43;border-radius:14px;background:#29291e;margin:.8rem 0 1.3rem}
+.status strong{color:#efd49a;letter-spacing:.06em}.status span{color:#e1dfd0}
+.case{border:1px solid #3c4b3f;border-radius:13px;padding:.85rem 1rem;background:#1c2820;min-height:105px}
+.case.sel{border-color:#a8c677;background:#263723}.case .name{color:#a9b9a7;font-size:.77rem;text-transform:uppercase;letter-spacing:.1em}
+.case .value{color:#f3f6e9;font-family:'Space Grotesk';font-size:1.6rem;font-weight:700}.case .sub{color:#adbaac;font-size:.78rem}
+[data-testid="stMetric"]{background:#1c2820;border:1px solid #3b4c3e;border-radius:15px;padding:1rem 1.1rem}
+[data-testid="stMetricLabel"]{color:#bdcbbb}[data-testid="stMetricValue"]{color:#f3f6e9;font-family:'Space Grotesk'}
+[data-testid="stExpander"]{border-color:#3b4c3e;background:#18221b}
+div.stButton button,div.stDownloadButton button{border-radius:10px;border-color:#78996a;color:#eaf3de}
+</style>''',unsafe_allow_html=True)
 with st.sidebar:
     st.header('Scenario controls')
     sleeve=st.number_input('Illustrative NVDA sleeve (%)',0.0,5.0,2.0,.5)/100
@@ -23,7 +44,7 @@ with st.sidebar:
         try:st.session_state['raw_ai']=call_purdue()
         except Exception as exc:
             st.session_state['raw_ai']=''
-            st.error(f'Purdue unavailable: {type(exc).__name__}; manual route available. No scenario activated.')
+            st.caption(f'Purdue unavailable: {type(exc).__name__}; manual route available. No scenario activated.')
     mode=st.selectbox('Response provenance',['Pending / none','Purdue live','Purdue manual paste','Engineering fixture'])
     raw=st.text_area('3. Raw model JSON',st.session_state.get('raw_ai',''),height=140)
     provenance=st.text_input('4. Actual model ID and response date')
@@ -55,36 +76,52 @@ try:
     r=evaluate(sleeve_weight=sleeve,scenario=active,price_override=override,
                price_date_override=bad_date,funding_asset_scenario_return=bil_return)
 except Exception as exc:
-    st.error(f'INTEGRATION BLOCKED: {exc}')
+    st.markdown(f'<div class="status"><strong>INPUT BLOCKED</strong><span>{html.escape(str(exc))}</span></div>',unsafe_allow_html=True)
     st.stop()
 
-st.header('Committee screen | authorization blocked')
-st.error(r['authorization'])
-st.warning(r['date_limit'])
-st.write('**Student action:** [student decision and conditions pending]. **System use:** [student approve / revise / defer / reject judgment pending].')
-st.info(f"Selected calculation: **{active.upper()}**. "+('Low case activated after recorded human review.' if active=='low' else 'Base case remains selected; low case is only an illustrative preview pending a relevant reviewed mapping.'))
+st.markdown('''<div class="hero"><div class="eyebrow">FIN 439 · Integrated research desk</div>
+<h1>Cedar × NVIDIA</h1><p>From corporate value to portfolio consequence — with the decision gate in view.</p></div>''',unsafe_allow_html=True)
+st.markdown('<div class="status"><strong>ALLOCATION BLOCKED</strong><span>NVDA is outside Cedar’s documented fund universe; required approvals are missing. Research use remains available.</span></div>',unsafe_allow_html=True)
+st.markdown('<div class="sectionlabel">Committee snapshot · historical scenario</div>',unsafe_allow_html=True)
 a,b,c=st.columns(3)
 a.metric('NVDA frozen close | 2026-09-01',f"${r['corporate_price']:.2f}/share")
 b.metric(f'{active.title()} DCF | 2026-09-01',f"${r['signal']['value_usd_share']:.2f}/share")
 c.metric('Overlay minus no overlay | one-time',f"{r['overlay_minus_no_overlay']:.2%}")
-st.write('**DCF range:** '+', '.join(f"{name} ${r['valuations'][name]['per_share']:.2f}" for name in ('low','base','high'))+' per share. These are scenario values, not probabilities.')
-st.write(f"**Selected NVDA stock scenario return:** {r['nvda_scenario_return']:.2%}. **Direct NVDA sleeve contribution:** {r['nvda_sleeve_contribution']:.2%} = {sleeve:.2%} × stock return. **Displaced BIL contribution:** {r['displaced_bil_contribution']:.2%} = {sleeve:.2%} × BIL scenario return {bil_return:.2%}. **Overlay change versus keeping BIL:** {r['overlay_minus_no_overlay']:.2%} = NVDA contribution − displaced BIL contribution. Returns of VT/other holdings are not specified, so total portfolio scenario return is not claimed.")
-st.write('**Fund-only Cedar research weights:** '+', '.join(f'{k} {v:.2%}' for k,v in r['cedar_candidate_weights'].items()))
-st.write('**Illustrative overlay weights:** '+', '.join(f'{k} {v:.2%}' for k,v in r['overlay_weights'].items()))
-st.caption(f"Weights sum to {sum(r['overlay_weights'].values()):.2%}. Cedar research date {r['cedar_as_of']}; last fund-price month {r['cedar_price_end']}. Fund-only annual arithmetic mean estimate {r['cedar_annual_mean_estimate']:.2%}; annual volatility {r['cedar_annual_volatility']:.2%}. The one-time scenario above is separate from these annual statistics.")
-with st.expander('What changed, why, and authority to act'):
-    st.write('The low DCF assumes lower revenue and margins, slower receivable/inventory conversion, +2 percentage points WACC and $15bn added claims. A reviewed export-demand or inventory mapping selects that existing low case; correction to no mapping or rejection returns to base. BIL return changes the relative overlay result, not the NVDA contribution. None of these inputs changes Cedar’s fund universe or missing approvals. Reconsider eligibility with explicit issuer/universe authorization; reconsider funding after current aligned price/filings, holdings look-through, reserve/risk/cost evidence and committee approval.')
-with st.expander('Typed interface and source dates'):
+st.caption(f"Selected {active.upper()} case · NVIDIA valuation and close: 2026-09-01 · Cedar research: {r['cedar_as_of']}. No live execution price is implied.")
+st.markdown('<div class="sectionlabel">Valuation range · USD per share</div>',unsafe_allow_html=True)
+for col,name in zip(st.columns(3),('low','base','high')):
+    value=r['valuations'][name]['per_share']
+    selected=' sel' if name==active else ''
+    label='Selected for stress' if name==active else 'Sensitivity · not selected'
+    col.markdown(f'<div class="case{selected}"><div class="name">{name} case</div><div class="value">${value:,.2f}</div><div class="sub">{label}</div></div>',unsafe_allow_html=True)
+left,right=st.columns([1.2,1],gap='large')
+with left:
+    st.markdown('### Value → portfolio stress')
+    st.markdown(f"**{active.title()} DCF ${r['signal']['value_usd_share']:.2f}** versus frozen close **${r['corporate_price']:.2f}** gives an NVDA scenario return of **{r['nvda_scenario_return']:.2%}**.")
+    st.markdown(f"At a **{sleeve:.2%}** hypothetical sleeve, direct NVDA contribution is **{r['nvda_sleeve_contribution']:.2%}**. Displaced BIL contributes **{r['displaced_bil_contribution']:.2%}** at the entered **{bil_return:.2%}** one-time return. The overlay change versus keeping BIL is **{r['overlay_minus_no_overlay']:.2%}**.")
+    st.caption('Formula: sleeve weight × (NVDA scenario return − BIL scenario return). Other holdings’ scenario returns are unspecified; this is not a total portfolio return.')
+with right:
+    st.markdown('### Allocation · research weights')
+    weights=pd.DataFrame({'Fund-only':r['cedar_candidate_weights'],'Illustrative overlay':r['overlay_weights']}).fillna(0)
+    st.bar_chart(weights.T,stack=True,height=205)
+    st.caption(f"Overlay weights total {sum(r['overlay_weights'].values()):.2%}. The NVDA sleeve is funded from BIL, not added capital.")
+with st.expander('Decision logic and reversal conditions'):
+    st.write('Use the system for research and committee discussion; defer actual NVDA allocation. A reviewed relevant filing-risk mapping can select the existing low case but never changes issuer eligibility. Reconsider only after a refreshed date-aligned valuation, updated filings and controls, verified holdings and indirect exposure, funding/risk/cost review, and explicit Cedar issuer and committee approvals.')
+    st.write('The low DCF assumes lower revenue and margins, slower receivable/inventory conversion, +2 percentage points WACC and $15bn added claims. These are modeled assumptions, not measured losses from the filing.')
+with st.expander('Data vintage, calculation detail, and AI disclosure'):
     st.json(r['signal'])
     st.write(f"NVIDIA Q2 FY2027 filing {EVIDENCE['url']} published {EVIDENCE['published']}; excerpt period {EVIDENCE['period']}. September 1 unadjusted close and Treasury yield are in corporate/sources/register.json. Cedar adjusted prices/CPI retain original vintages in data/raw.")
-st.header('Filing-risk AI evidence')
-st.write(f"Source {EVIDENCE['source_id']} published {EVIDENCE['published']}: {EVIDENCE['url']}")
-st.text_area('Exact source excerpt',EVIDENCE['text'],height=125,disabled=True)
-if review_error:st.error(f'AI REVIEW BLOCKED: {review_error}')
+    st.write(f"Fund-only annual arithmetic mean estimate {r['cedar_annual_mean_estimate']:.2%}; annual volatility {r['cedar_annual_volatility']:.2%}; last fund-price month {r['cedar_price_end']}. These exclude NVDA and differ from the one-time stress.")
+    st.write('OpenAI Codex assisted development. Purdue GenAI Studio filing interpretation awaits a real student call. The financial analysis and final decisions remain the student’s. Educational research, not investment advice.')
+st.markdown('### Filing-risk evidence')
+st.caption(f"Source {EVIDENCE['source_id']} · published {EVIDENCE['published']} · {EVIDENCE['url']}")
+with st.expander('Read the exact filed passage before judging the AI response'):
+    st.write(EVIDENCE['text'])
+if review_error:st.markdown(f'<div class="status"><strong>AI REVIEW BLOCKED</strong><span>{html.escape(review_error)}</span></div>',unsafe_allow_html=True)
 elif raw:
-    st.success(f"Guard passed: proposed {proposal['channel']}. Exact quotation and metadata match; semantic relevance is a human judgment.")
+    st.caption(f"Quote and metadata guard passed · proposed channel: {proposal['channel']}. You still decide whether the interpretation is financially relevant.")
     if review:
         st.json(review)
         if mode!='Engineering fixture':st.download_button('Save actual review record',json.dumps(review,indent=2),'ai-review-record.json')
-        else:st.warning('Engineering fixture only. This cannot serve as a live Purdue response or student challenge.')
-else:st.info('No response or human disposition. Base scenario remains selected; Purdue/manual review pending.')
+        else:st.caption('Engineering fixture only. This cannot serve as a live Purdue response or student challenge.')
+else:st.caption('No reviewed AI response yet. BASE remains selected; no trade authorization follows from the model.')

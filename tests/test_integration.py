@@ -86,27 +86,27 @@ def test_streamlit_ai_scenario_and_fail_closed():
     assert not a.exception
     assert a.metric[1].value=='$54.05/share'
     assert a.metric[2].value=='-1.50%'
-    assert any('Engineering fixture only' in w.value for w in a.warning)
-    assert any('BLOCKED: Cedar fund universe' in e.value for e in a.error)
+    assert any('Engineering fixture only' in x.value for x in a.get('caption'))
+    assert any('ALLOCATION BLOCKED' in x.value for x in a.markdown)
     a.sidebar.selectbox[0].set_value('Purdue manual paste').run()
     assert a.metric[1].value=='$133.97/share'
-    assert any('Known engineering fixture' in e.value for e in a.error)
+    assert any('Known engineering fixture' in x.value for x in a.markdown)
     a.sidebar.selectbox[0].set_value('Engineering fixture').run()
     a.sidebar.selectbox[1].set_value('reject').run()
     assert a.metric[1].value=='$133.97/share'
-    assert any('BLOCKED: Cedar fund universe' in e.value for e in a.error)
+    assert any('ALLOCATION BLOCKED' in x.value for x in a.markdown)
     a.sidebar.selectbox[1].set_value('correct').run()
     a.sidebar.selectbox[2].set_value('no_mapping').run()
     assert a.metric[1].value=='$133.97/share'
     a.sidebar.selectbox[2].set_value('export_demand').run()
     assert a.metric[1].value=='$54.05/share'
-    assert any('BLOCKED: Cedar fund universe' in e.value for e in a.error)
+    assert any('ALLOCATION BLOCKED' in x.value for x in a.markdown)
     a.sidebar.text_area[0].set_value(fixture.replace('Reduced demand','Invented demand')).run()
     assert a.metric[1].value=='$133.97/share'
-    assert any('AI REVIEW BLOCKED' in e.value for e in a.error)
-    assert any('BLOCKED: Cedar fund universe' in e.value for e in a.error)
+    assert any('AI REVIEW BLOCKED' in x.value for x in a.markdown)
+    assert any('ALLOCATION BLOCKED' in x.value for x in a.markdown)
     a.sidebar.text_area[0].set_value('').run()
     assert a.metric[1].value=='$133.97/share'
     a.sidebar.text_input[0].set_value('21744').run()
     assert len(a.metric)==0
-    assert any('INTEGRATION BLOCKED' in e.value for e in a.error)
+    assert any('INPUT BLOCKED' in x.value for x in a.markdown)
