@@ -50,15 +50,15 @@ Top failure risks: (1) treating dated September value as a current November trad
 
 ### Part A — fill in, then commit and push before the changed run
 
-- Prediction date and time: [ ]
-- Analysis as-of date: [ ]
-- Input name and unit: [ ]
-- Original value: [ ]
-- New value: [ ]
-- My financial reason for this change: [ ]
-- My predicted direction for corporate valuation and why: [ ]
-- My predicted direction for Cedar portfolio stress and why: [ ]
-- My predicted effect on the investment action and why: [ ]
+- Prediction date and time: [December 8, 2026 at 8:30pm]
+- Analysis as-of date: [9/1/26]
+- Input name and unit: [NVIDIA Allocation (%)]
+- Original value: [2%]
+- New value: [1%]
+- My financial reason for this change: [NVIDIA's August 2026 SEC filing stated  that export rules could hurt demand and earnings. Cutting the NVIDIA position from 2% to 1% lowers our risk from this uncertainty.]
+- My predicted direction for corporate valuation and why: [No Change; NVIDIA's value depends on the company's own cash flows and risk and not how much stock the Cedar fund decides to model in the portfolio.]
+- My predicted direction for Cedar portfolio stress and why: [Becomes less negative; The portfolio stress depends directly on the size of the NVIDIA position, cutting the weight in half reduces the negative impact on the fund by half.]
+- My predicted effect on the investment action and why: [No Change; Lowering the position size reduces the risk but it doesn't change the fund's rules.]
 - Prediction commit SHA and GitHub link (add after pushing): [ ]
 
 ### Part B — fill in only after Part A is committed and pushed
