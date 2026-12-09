@@ -31,6 +31,6 @@
 
 ## 4:45 — Lesson and close
 
-**SHOW:** [validation notes](../docs/validation-and-ai-use.md), including the saved AI response and limitations. **SAY:** “My main lesson is that AI can identify a relevant filed risk, but it cannot infer an exact revenue loss from qualitative text. I kept the source quote, the raw response, my review, and the code guard so the committee can see each step. I would revisit the stress after the delayed filing and investigation clarify the actual business effect.”
+**SHOW:** [independent AI comparison](../docs/independent-ai-comparison.md), then [validation notes](../docs/validation-and-ai-use.md). **SAY:** "I gave the same Q27 question to Gemini. It returned `human_review` because the passage mentions inventory charges as well as demand. I retained `export_demand` because reduced demand is the direct effect described and inventory is a possible consequence. This is my judgment, not a second shock estimate. AI helped identify a competing reading, but neither system measured the loss. I preserved the prompts, responses, my review, and the code guard."
 
 **After recording:** Save the actual video URL and an actual transcript. This file is a script, not evidence that the video was recorded.
