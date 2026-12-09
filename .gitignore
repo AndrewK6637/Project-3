@@ -10,3 +10,5 @@ outputs/local-baseline.json
 tests/tmp_*/
 
 HANDOFF.md
+data/raw/*_monthly.json
+data/processed/prices.csv

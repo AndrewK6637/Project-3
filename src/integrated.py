@@ -2,7 +2,7 @@
 from dataclasses import dataclass, asdict
 from datetime import date
 from pathlib import Path
-import json, math, subprocess
+import json, math, os, subprocess
 from .data import ROOT
 from .workflow import run, load_config
 
@@ -56,15 +56,28 @@ def evaluate(inputs=None, sleeve_weight=0.02, scenario='base', price_override=No
     v=valuations[scenario]
     signal=ValuationSignal('NVDA',scenario,v['per_share'],price,DCF_DATE,pdate,'USD/share',FILINGS+(PRICE_SOURCE,),
                            'Project1 model.mjs @ 9156ffa, bridge v1',True)
-    cedar=run()
-    if cedar['as_of']!='2026-11-02':raise ValueError('Cedar baseline date changed')
+    # Published mode uses only previously calculated aggregate research results.
+    # A local analyst with rights to the underlying prices can recompute the full workflow.
+    if os.getenv('FIN439_RECOMPUTE_CEDAR')=='1':
+        cedar=run()
+        if cedar['as_of']!='2026-11-02':raise ValueError('Cedar baseline date changed')
+        candidate=cedar['portfolios'].get('Constrained')
+        if candidate is None:raise ValueError('Cedar constrained candidate unavailable')
+        no_overlay=candidate['weights']
+        price_end=cedar['price_end']
+        mean=candidate['expected_return'];vol=candidate['volatility']
+        decision=cedar['decision'];warnings=cedar['warnings']
+    else:
+        snap=json.loads((ROOT/'data/processed/cedar_research_snapshot.json').read_text(encoding='utf-8'))
+        if snap['cedar_as_of']!='2026-11-02':raise ValueError('Cedar snapshot date changed')
+        no_overlay=[snap['cedar_candidate_weights'][fund] for fund in cfg['funds']]
+        price_end=snap['cedar_price_end']
+        mean=snap['cedar_annual_mean_estimate'];vol=snap['cedar_annual_volatility']
+        decision=snap['cedar_decision'];warnings=snap['cedar_warnings']
     # The candidate is a modeled mix. Funding from BIL is an illustrative proposal.
-    candidate=cedar['portfolios'].get('Constrained')
-    if candidate is None:raise ValueError('Cedar constrained candidate unavailable')
-    bil=candidate['weights'][0]
+    bil=no_overlay[0]
     if sleeve_weight>bil:raise ValueError('Insufficient BIL funding weight')
     downside=signal.value_usd_share/price-1
-    no_overlay=candidate['weights']
     overlay=[bil-sleeve_weight,*no_overlay[1:],sleeve_weight]
     # BIL scenario return is held at zero: scenario-only comparison, not an annual mean.
     contribution=sleeve_weight*downside
@@ -72,15 +85,15 @@ def evaluate(inputs=None, sleeve_weight=0.02, scenario='base', price_override=No
     difference=contribution-funding_displaced
     if abs(sum(overlay)-1)>1e-9:raise ValueError('Overlay weights do not sum to one')
     return {'signal':asdict(signal),'valuations':valuations,'corporate_price':price,
-            'cedar_as_of':cedar['as_of'],'cedar_price_end':cedar['price_end'],
+            'cedar_as_of':cfg['decision_date'],'cedar_price_end':price_end,
             'cedar_candidate_weights':dict(zip(cfg['funds'],no_overlay)),
             'overlay_weights':dict(zip(cfg['funds']+['NVDA'],overlay)),
             'sleeve_weight':sleeve_weight,'funding_asset':'BIL','funding_asset_scenario_return':funding_asset_scenario_return,
             'nvda_scenario_return':downside,'nvda_sleeve_contribution':contribution,
             'displaced_bil_contribution':funding_displaced,'overlay_minus_no_overlay':difference,
-            'cedar_annual_mean_estimate':candidate['expected_return'],
-            'cedar_annual_volatility':candidate['volatility'],
-            'cedar_decision':cedar['decision'],'cedar_warnings':cedar['warnings'],
+            'cedar_annual_mean_estimate':mean,
+            'cedar_annual_volatility':vol,
+            'cedar_decision':decision,'cedar_warnings':warnings,
             'mechanical_status':'Research stress only; no authorization',
             'authorization':'BLOCKED: Cedar fund universe excludes NVDA; issuer, holdings, reserve, signal, benchmark, risk and cost approvals unresolved',
             'date_limit':'9/1 NVDA valuation/price is historical relative to 11/2 Cedar research. Reprice and refresh both before any live action.'}

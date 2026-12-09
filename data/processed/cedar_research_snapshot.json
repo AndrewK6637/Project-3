@@ -1,0 +1,33 @@
+{
+  "cedar_as_of": "2026-11-02",
+  "cedar_price_end": "2026-09-30",
+  "cedar_candidate_weights": {
+    "BIL": 0.770420687009088,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.22957931299091328
+  },
+  "cedar_annual_mean_estimate": 0.05500000000000005,
+  "cedar_annual_volatility": 0.035269883704842346,
+  "cedar_decision": {
+    "status": "Not Known",
+    "failed": [],
+    "unknown": [
+      "Cedar numeric risk limit not documented",
+      "Actual holdings/trades unavailable; turnover and transition costs unverified",
+      "BIL reserve-proxy acceptance not confirmed",
+      "CPI fallback selected for coursework and spot-checked by student; Cedar policy approval remains unconfirmed",
+      "Cedar benchmark approval not recovered",
+      "Forward CPI and cost assumptions not client-confirmed",
+      "Realized rolling-five-year real objective is not established by an arithmetic estimate"
+    ],
+    "recommendation": "Reject",
+    "committee_ask": "Reject deployment pending resolution of the listed failures and unknowns; retain the app for analytical review.",
+    "new_process_allocation_range": "0%-0% pending evidence clearance"
+  },
+  "cedar_warnings": [],
+  "source": "Derived Cedar analytical output from outputs/baseline.json; original Yahoo monthly observations are not redistributed in the current tree",
+  "data_retrieved_utc": "2026-10-20T20:39:35Z to 2026-10-20T20:39:36Z",
+  "calculated_on": "2026-11-30",
+  "limitations": "Historical analytical snapshot only; not a fresh optimization, current price, client holdings, or authorized allocation"
+}

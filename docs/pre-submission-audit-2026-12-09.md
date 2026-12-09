@@ -31,3 +31,7 @@ An earlier clean environment and Streamlit health check are documented in `docs/
 ## Audit interaction record
 
 Actual user prompt: “FIN 439 Project 3: Comprehensive Final Pre-Submission Audit” with ten phases and the instruction to preserve locked historical evidence. Exposed system: OpenAI Codex; an underlying model identifier was not exposed in the saved project record. Interaction date: December 9, 2026. Codex produced this audit, ran the integration suite and controlled reserve tests, and clarified open evidence gaps. These findings require my personal review; this record does not claim that I independently performed Codex's checks or accepted every suggested threshold.
+
+## Later December 9 remediation
+
+After I confirmed that I have no separate Yahoo redistribution permission, Codex removed the four raw Yahoo response files and adjusted-price table from the current tracked tree, added a compact aggregate Cedar snapshot as the default app input, and retained an optional local-price recomputation route. See [data rights and reproduction](data-rights-and-reproduction.md). The original audit paragraph above describes the state found **before** remediation. The old public Git history remains unresolved and was not rewritten.

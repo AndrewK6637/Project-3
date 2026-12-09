@@ -3,13 +3,13 @@ I own the financial analysis and final decisions. This is educational work, not 
 
 # Cedar × NVIDIA | FIN 439 capstone
 
-**Submission status, December 9:** The app and written evidence are under final review. Three videos and their actual transcripts have not been made. The Purdue model attribution, independent human cold run, Brightspace-only details, and public market-data redistribution permissions remain open. See the [pre-submission audit](docs/pre-submission-audit-2026-12-09.md) before recording.
+**Submission status, December 9:** The app and written evidence are under final review. The default app uses a compact historical Cedar calculation snapshot, not redistributed Yahoo observations. The existing public Git history still contains earlier market-data files and is not cleared by the current-tree removal. Three videos and their actual transcripts have not been made. The Purdue model attribution, independent human cold run, Brightspace-only details, and public market-data history issue remain open. See the [pre-submission audit](docs/pre-submission-audit-2026-12-09.md) before recording.
 
 The Cedar committee is considering a **hypothetical** 2% NVDA sleeve funded from BIL. This integrates my NVIDIA DCF with Cedar's investment workflow. NVDA is outside Cedar's documented four-fund universe, so the system blocks authorization. The two research dates differ: NVIDIA valuation and close are September 1, 2026; Cedar's research decision is November 2, 2026. This is a historical scenario comparison, not a current executable trade.
 
 ## Clone to app
 
-Requires Python 3.13, Node.js 20+, internet for installation only. No key is needed for deterministic analysis.
+Requires Python 3.13, Node.js 20+, internet for installation only. No key is needed for the deterministic published snapshot mode.
 
 PowerShell:
 
@@ -44,11 +44,15 @@ The Valuation tab also displays the **separate December provisional research cas
 ## Code and provenance
 
 - `corporate/model.mjs`, `inputs.json`, and `bridge.mjs`: Project 1 DCF, executed via Node from Python. Project 1 public commit `9156ffa230c7578cd0555a5f0baf5e61abfabbec`; `sources/register.json` recovered from preserved local Project 1 because absent from public tree. `src/integrated.py` validates the typed USD/share/date interface and calculates the one-time sleeve effect.
-- `src/{data,engine,signal,workflow}.py`, `config/mandate.json`, `data/`: Project 2 Cedar logic and snapshots from commit `17e4551ab66b618ecaec89239494e8fbe42d7205`. The candidate remains 77.04% BIL / 22.96% VT before the illustrative sleeve. Original adjusted-price download occurred October 20; September 2026 is the last price month. The historical holdout in Cedar is a later-download diagnostic, not a point-in-time backtest.
+- `src/{data,engine,signal,workflow}.py`, `config/mandate.json`, `data/`: Project 2 Cedar logic and snapshots from commit `17e4551ab66b618ecaec89239494e8fbe42d7205`. The candidate remains 77.04% BIL / 22.96% VT before the illustrative sleeve. The original adjusted-price download occurred October 20; September 2026 is the last price month. The raw Yahoo chart responses and monthly adjusted-price table are excluded from the current tracked tree. The default app reads only data/processed/cedar_research_snapshot.json, which preserves aggregate calculated weights, mean, volatility and decision gates. Full Cedar re-optimization requires a locally obtained adjusted-price CSV and the environment settings below. The historical holdout in Cedar is a later-download diagnostic, not a point-in-time backtest.
 - `src/ai_review.py`, `corporate/filing_excerpt.json`: Purdue API prompt, call, exact-quote/source/fingerprint/date guard, and human disposition. An accepted or corrected relevant mapping selects the existing low case in the **actual portfolio calculation**; rejection, no mapping, invalid output or unavailable API leaves base selected. The Q2 FY2027 filing language cannot set shocks or approve trades. `tests/engineering_ai_fixture.json` is labeled development evidence only and cannot be downloaded from the app as a live response.
 - `runner.py`: AI-free single-input runner; `app.py`: committee interface. `tests/`: integration/guard engineering tests. `docs/`: memo, validation, video outlines, manifest and locked-record instructions.
 
 The source register names NVIDIA [SEC annual filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm), [quarterly filing](https://www.sec.gov/Archives/edgar/data/1045810/000104581026000075/nvda-20260726.htm), [management guidance](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2027/), September 1 close and Treasury yield. The $217.44 unadjusted close is preserved in Project 1 `inputs.json` and `sources/register.json` and independently corroborated in [Yahoo's historical row](https://finance.yahoo.com/quote/NVDA/history/) and [FinanceCharts](https://www.financecharts.com/stocks/NVDA/stock/price). Yahoo's later-adjusted close can change with subsequent dividends; the model uses the September 1 unadjusted close $217.44. Cedar's source URLs and retrieval timestamps remain in `data/raw`. Assumed policy settings are labeled in `config/mandate.json`; none is a newly approved Cedar mandate. The 62 days between September 1 and November 2 equal Cedar's analyst price-age limit; a historical comparison remains informative but does not establish a live November trade price.
+
+## Optional full Cedar recomputation with locally obtained prices
+
+The default app and runner are usable without market-data files because they use the frozen aggregate Cedar research snapshot. This reproduces the historical committee view but **does not independently re-estimate** Cedar from monthly prices. If you have lawful access to adjusted monthly prices for BIL, IEF, LQD and VT, create a private CSV with columns Date,BIL,IEF,LQD,VT, one positive adjusted price per month from September 2021 through September 2026. Do not commit the CSV. Set FIN439_LOCAL_PRICES_CSV to its path and FIN439_RECOMPUTE_CEDAR=1, then run python runner.py. The full workflow checks dates, missing values and price metadata. A changed source or adjustment convention may change the optimizer output; label those results as a new research version. The original locked exercise is historical evidence and remains unchanged. See [data-rights note](docs/data-rights-and-reproduction.md).
 
 ## AI and manual route
 

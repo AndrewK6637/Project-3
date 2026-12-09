@@ -1,12 +1,16 @@
 """Strict monthly adjusted-price handling; no forward filling."""
 import json
+import os
 from pathlib import Path
 import numpy as np
 import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 
 def load_prices(path=None):
-    frame=pd.read_csv(path or ROOT/'data/processed/prices.csv',parse_dates=['Date']).set_index('Date')
+    source=path or os.getenv('FIN439_LOCAL_PRICES_CSV') or ROOT/'data/processed/prices.csv'
+    if not Path(source).exists():
+        raise FileNotFoundError('Local adjusted-price CSV required for full Cedar recomputation. See README data route.')
+    frame=pd.read_csv(source,parse_dates=['Date']).set_index('Date')
     if frame.index.isna().any():raise ValueError('Missing price date.')
     if frame.index.has_duplicates or not frame.index.is_monotonic_increasing:
         raise ValueError('Prices require unique increasing dates.')

@@ -86,3 +86,7 @@ The [redacted app record](../evidence/ai-review-record-redacted-2026-12-08.json)
 ## December 9 supplemental audit
 
 Codex reran the 10 integration tests, checked Streamlit health from a fresh process, compared the CPI reserve rule on and off under identical inputs, and tested a 4% BIL positive control. The methods, numeric results, data-rights gap, and unresolved Purdue attribution are in [the dated audit](pre-submission-audit-2026-12-09.md). These supplemental checks do not alter my frozen prediction or locked outputs. I must personally assess the recommendations before submission.
+
+## December 9 market-data publication route
+
+After I reported having no separate Yahoo redistribution permission, Codex removed the monthly Yahoo response files and adjusted-price table from the current tracked tree. The default app now replays aggregate Cedar optimizer outputs in data/processed/cedar_research_snapshot.json, while DCF, sleeve arithmetic, AI guards, and mandate block still execute. A lawful local-price CSV can trigger full Cedar recomputation. Codex tested both routes and found the default runner output identical to the preserved baseline and the local-price recomputation identical on weights, mean, and volatility. The beta output now publishes aggregate regression statistics without the 264 weekly return pairs; the original paired data are retained privately. This does not clear the old public Git history. See [data rights and reproduction](data-rights-and-reproduction.md).

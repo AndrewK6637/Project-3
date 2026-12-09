@@ -83,7 +83,8 @@ def main():
               "retrieved_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
               "source_urls": {"NVDA": nvda_url, "SPY": spy_url},
               "method": "OLS: beta = sum((SPY return - mean SPY)*(NVDA return - mean NVDA))/sum((SPY return - mean SPY)^2); Friday-ending adjusted-close simple returns",
-              "estimates": estimates, "weekly_returns": rows}
+              "estimates": estimates,
+              "public_output_note": "Aggregate regression statistics only; do not publish paired market-return observations"}
     OUT.parent.mkdir(exist_ok=True)
     OUT.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"output": str(OUT), "estimates": estimates}, indent=2))
