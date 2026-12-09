@@ -8,7 +8,10 @@ import altair as alt
 from src.integrated import evaluate
 from src.ai_review import prompt,call_purdue,validate,disposition,EVIDENCE
 
+REVIEW_DEFAULT=json.loads((Path(__file__).parent/'evidence/purdue-review-app-default-2026-12-08.json').read_text(encoding='utf-8'))
+
 st.set_page_config(page_title='Cedar | Investment research',page_icon='◆',layout='wide')
+st.session_state.setdefault('raw_ai',json.dumps(REVIEW_DEFAULT['proposal'],indent=2))
 st.markdown('''<style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
 html,body,[class*="css"],[data-testid="stApp"]{font-family:'DM Sans',sans-serif}
@@ -45,19 +48,20 @@ with st.sidebar:
     st.caption('A different price or date blocks the historical stress; it does not create a current valuation.')
     st.caption('The 5% control maximum is an engineering bound, not Cedar issuer approval.')
     st.header('Filing-risk review')
+    st.caption('Loaded from Andrew Klaich’s previously completed Purdue GenAI Studio manual review (2026-12-08). Editable research record; no new AI response was generated at launch.')
     st.download_button('1. Export exact Purdue prompt',prompt(),'filing-risk-prompt.txt')
     if st.button('2. Call Purdue GenAI Studio'):
         try:st.session_state['raw_ai']=call_purdue()
         except Exception as exc:
             st.session_state['raw_ai']=''
             st.caption(f'Purdue unavailable: {type(exc).__name__}; manual route available. No scenario activated.')
-    mode=st.selectbox('Response provenance',['Pending / none','Purdue live','Purdue manual paste','Engineering fixture'])
+    mode=st.selectbox('Response provenance',['Pending / none','Purdue live','Purdue manual paste','Engineering fixture'],index=2)
     raw=st.text_area('3. Raw model JSON',st.session_state.get('raw_ai',''),height=140)
-    provenance=st.text_input('4. Actual model ID and response date')
-    choice=st.selectbox('5. Your disposition',['pending','accept','correct','reject'])
+    provenance=st.text_input('4. Actual model ID and response date',REVIEW_DEFAULT['model_and_date'])
+    choice=st.selectbox('5. Your disposition',['pending','accept','correct','reject'],index=1)
     correction=st.selectbox('Corrected channel',['no_mapping','export_demand','inventory_charge','human_review']) if choice=='correct' else None
-    note=st.text_area('6. Why this mapping is or is not relevant; what changed',height=90)
-    reviewer=st.text_input('7. Reviewer name / initials')
+    note=st.text_area('6. Why this mapping is or is not relevant; what changed',REVIEW_DEFAULT['review_note'],height=90)
+    reviewer=st.text_input('7. Reviewer name / initials',REVIEW_DEFAULT['reviewer'])
 
 review=None;review_error=None
 if raw:

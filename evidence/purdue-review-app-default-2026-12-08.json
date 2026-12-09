@@ -1,0 +1,18 @@
+{
+  "proposal": {
+    "fingerprint": "b49b95898e7b02b0082a49cff803157f323f9c51b265583e61ad1880f9cb01fb",
+    "source_id": "Q27",
+    "channel": "export_demand",
+    "quote": "The possibility of additional export controls has negatively impacted and may in the future negatively impact demand for our products, benefiting competitors that offer alternatives less likely to be restricted by further controls.",
+    "rationale": "The evidence explicitly states that export controls have and could negatively impact demand for products, which supports the activation of an existing export demand stress."
+  },
+  "disposition": "accept",
+  "reviewer": "Andrew Klaich (AK)",
+  "corrected_channel": null,
+  "review_note": "The filing confirms that export restrictions have negatively affected demand and could continue to impact NVIDIA's financial results. I agree with the AI's interpretation, but the filing does not specify how large the future impact could be. Because of this, I think using our existing LOW scenario is appropriate rather than creating new financial assumptions.",
+  "selected_channel": "export_demand",
+  "activated_scenario": "low",
+  "status": "REVIEWED",
+  "provenance": "Purdue manual paste",
+  "model_and_date": "gpt-oss:120b | 2026-12-08"
+}

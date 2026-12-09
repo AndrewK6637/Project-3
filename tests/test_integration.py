@@ -74,6 +74,7 @@ def test_ai_free_runner_comparable_engineering_input():
 def test_streamlit_ai_scenario_and_fail_closed():
     root=Path(__file__).resolve().parents[1]
     fixture=(root/'tests/engineering_ai_fixture.json').read_text()
+    completed=json.loads((root/'evidence/purdue-review-app-default-2026-12-08.json').read_text())
     a=AppTest.from_file(str(root/'app.py'),default_timeout=30).run()
     assert not a.exception
     assert [tab.label for tab in a.tabs]==['Overview','Valuation','Portfolio impact','AI review','Sources & methods']
@@ -82,7 +83,19 @@ def test_streamlit_ai_scenario_and_fail_closed():
     assert any('Defer the NVDA sleeve' in x.value for x in a.markdown)
     assert any('50/25/15/10/5%' in x.value and '$132.19/share' in x.value for x in a.markdown)
     assert not a.error
-    assert a.metric[1].value=='$133.97/share'
+    assert a.sidebar.selectbox[0].value==completed['provenance']
+    assert json.loads(a.sidebar.text_area[0].value)==completed['proposal']
+    assert a.sidebar.text_input[2].value==completed['model_and_date']
+    assert a.sidebar.selectbox[1].value==completed['disposition']
+    assert a.sidebar.text_area[1].value==completed['review_note']
+    assert a.sidebar.text_input[3].value==completed['reviewer']
+    assert a.metric[1].value=='$54.05/share'
+    assert any('ALLOCATION BLOCKED' in x.value for x in a.markdown)
+    assert any('previously completed Purdue GenAI Studio' in x.value for x in a.get('caption'))
+    a.sidebar.text_area[1].set_value('My edited review note').run()
+    assert a.sidebar.text_area[1].value=='My edited review note'
+    a.run()
+    assert a.sidebar.text_area[1].value=='My edited review note'
     a.sidebar.selectbox[0].set_value('Engineering fixture')
     a.sidebar.text_area[0].set_value(fixture)
     a.sidebar.selectbox[1].set_value('accept')
