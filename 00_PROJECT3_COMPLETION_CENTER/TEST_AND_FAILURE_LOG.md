@@ -1,5 +1,7 @@
 # Test and failure log
 
+**December 8 student locked-record verification (read-only):** Inspected commits [6780ad1](https://github.com/AndrewK6637/Project-3/commit/6780ad1) and [71155c4](https://github.com/AndrewK6637/Project-3/commit/71155c4), plus `locked-input.json` and `outputs/locked-before.json`/`locked-after.json`. The first commit precedes the result commit. The input changes only `sleeve_weight` to 0.01. Both runner outputs use BASE $133.972736/share; weights change from 2% NVDA/75.0421% BIL to 1% NVDA/76.0421% BIL; overlay effect changes from -0.7677 to -0.3839 percentage points; authorization remains blocked. This was an inspection of the student's existing outputs, not a rerun of the graded experiment. No new automated tests were run for this documentation-only status update.
+
 ## December 8 guidance-aligned revision checks
 
 `node scripts/guidance_aligned_september.mjs` produced a separate **$117.449821/share** research case while recalculating the unchanged original BASE **$133.972736/share**. `./.venv/Scripts/python.exe scripts/verify_guidance_aligned.py` independently reconstructed the revised DCF and matched to less than $0.00000001/share. After the final app copy and research panel, `./.venv/Scripts/python.exe -m pytest tests -q -p no:cacheprovider` returned **10 passed in 8.09 seconds on the final rerun**. The student graded locked experiment was not selected, predicted or run.

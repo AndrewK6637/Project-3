@@ -46,9 +46,9 @@ Top failure risks: (1) treating dated September value as a current November trad
 
 ## Locked Changed-Input Record — student fills this in with AI closed
 
-**Status: INCOMPLETE.** [Read the AI-closed procedure](locked-record-powershell.md) first. Close Codex and other generative AI before choosing an input or writing the prediction. Do not run the changed input until your prediction is committed and pushed to GitHub. The Week 15 formative fresh case is separate.
+**Status: completed student record.** The [prediction commit](https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93) precedes the [result commit](https://github.com/AndrewK6637/Project-3/commit/71155c4). The [AI-closed procedure](locked-record-powershell.md) and Week 15 formative case are separate. Commit order and output contents are verifiable; the AI-off condition is the student's attestation.
 
-### Part A — fill in, then commit and push before the changed run
+### Part A — frozen student prediction (committed before the changed run)
 
 - Prediction date and time: [December 8, 2026 at 8:30pm]
 - Analysis as-of date: [9/1/26]
@@ -59,9 +59,9 @@ Top failure risks: (1) treating dated September value as a current November trad
 - My predicted direction for corporate valuation and why: [No Change; NVIDIA's value depends on the company's own cash flows and risk and not how much stock the Cedar fund decides to model in the portfolio.]
 - My predicted direction for Cedar portfolio stress and why: [Becomes less negative; The portfolio stress depends directly on the size of the NVIDIA position, cutting the weight in half reduces the negative impact on the fund by half.]
 - My predicted effect on the investment action and why: [No Change; Lowering the position size reduces the risk but it doesn't change the fund's rules.]
-- Prediction commit SHA and GitHub link (add after pushing): [- Prediction commit SHA and GitHub link (add after pushing): 6780ad10139f2ddb524d0bba9614610e465e7a93 — https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93]
+- Prediction commit SHA and GitHub link: [6780ad10139f2ddb524d0bba9614610e465e7a93 — https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93]
 
-### Part B — fill in only after Part A is committed and pushed
+### Part B — student-observed result and independent analysis
 
 - Baseline output file and changed-run output file: [outputs/locked-before.json (baseline at 2%) and outputs/locked-after.json (changed run at 1%)]
 - Actual corporate valuation result: [It did not change at all. NVIDIA stayed at $133.97 per share in the base case, with a -38.39% return. Low and high cases stayed the same.]
@@ -70,10 +70,12 @@ Top failure risks: (1) treating dated September value as a current November trad
 - Where my prediction matched or differed: [I got all the directions right. Valuation stayed the same, portfolio stress was cut in half, and the action stayed blocked. The only difference was the starting numbers: I used the LOW scenario numbers from the app (-1.50 to -0.75 percentage points), while the PowerShell script used the base scenario numbers (-0.77 to -0.38 percentage points)]
 - My own diagnosis of any difference: [The website app switched to the low case because I had accepted the AI risk warning on the site, whereas the PowerShell runner automatically runs in the BASE case by default. Since the base case drop is about half as bad as the low case drop, the stress numbers in PowerShell were half as big, even though cutting the weight from 2% to 1% still cut the stress in half just like I predicted.]
 - My independent calculation or evidence check: [Before the change, taking the 2% weight times the -38.39% return gives -0.77%, which matches the overlay_minus_no_overlay in locked-before.json. After lowering the weight to 1%, taking 1% times -38.39% gives -0.38%, which matches overlay_minus_no_overlay in locked-after.json and proves the stress was cut in half.] 
-- Screenshot or other evidence path: [outputs/locked-before.json, outputs/locked-after.json, and locked-input.json]
+- Screenshot or other evidence path: [../evidence/locked-experiment/baseline_2pct.png, ../outputs/locked-before.json, ../outputs/locked-after.json, and ../locked-input.json]
 - My name or initials and completion date: [Andrew Klaich (AK), December 8, 2026]
 
-No graded change has been selected, run, predicted or interpreted in the development work recorded above.
+Evidence: [2% baseline screenshot](../evidence/locked-experiment/baseline_2pct.png) · [single changed input](../locked-input.json) · [runner before](../outputs/locked-before.json) · [runner after](../outputs/locked-after.json).
+
+The student's Part A prediction and Part B interpretation above are preserved in their own words. The baseline screenshot shows the reviewed LOW app view; the two runner outputs use the unreviewed BASE case, as the student's diagnosis explains. No changed-screen screenshot is currently in the repository.
 
 ## December 8 student AI review and DCF audit
 
