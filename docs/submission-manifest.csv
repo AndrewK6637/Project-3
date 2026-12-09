@@ -2,7 +2,7 @@ item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_che
 Research evolution,no,,Not applicable,,,,,Capstone Editions A/B retained by student; not submitted
 Repository,yes,https://github.com/AndrewK6637/Project-3,Cedar x NVIDIA capstone,,,,,Public repository accessible without sign-in; current tree updated; historical Yahoo data and final freeze remain open
 Visible executed output,yes,https://github.com/AndrewK6637/Project-3/blob/main/outputs/baseline.md,Executed baseline,2026-11-30,,,,Public GitHub link available; final revision check after videos pending
-Decision memo,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/decision-memo.md,Conditional committee memo,,,,,Decision wording requires final personal review; final personal review pending
+Decision memo,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/decision-memo.md,Conditional committee memo,,,,,Final student-adopted DEFER allocation and REVISE-before-live-use recommendation
 Validation and AI use,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/validation-and-ai-use.md,Validation and AI use,,,,,Locked record preserved in commits 6780ad1 and 71155c4; audit gaps remain
 Video 1,yes,,,,,,,YouTube Unlisted/Public URL actual title duration captions timestamps and access pending; cap 6:00
 Transcript Video 1,yes,,Corrected spoken transcript 1,,,,,Pending actual recording and GitHub link

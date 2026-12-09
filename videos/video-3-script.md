@@ -2,7 +2,7 @@
 
 **Rehearsal script, not an actual transcript. Maximum 8:00; aim for about 6:45.** **The first video frame must show the running app**, with your face on camera. Read only quoted speech. Keep the sidebar at its saved default review and 2% sleeve. Do not perform the locked changed-input experiment again.
 
-**Before recording:** From the repository run `.\.venv\Scripts\python.exe -m streamlit run app.py`. Wait for the **Overview** tab to finish loading before pressing Record. Check that the saved reviewed **LOW** scenario, 2% illustrative sleeve, and **BLOCKED** authorization are visible. Have the [decision memo](../docs/decision-memo.md) open for your own reference. Resolve the Purdue model-name discrepancy separately; this presentation need not identify the model by name.
+**Before recording:** From the repository run `.\.venv\Scripts\python.exe -m streamlit run app.py`. Wait for the **Overview** tab to finish loading before pressing Record. Check that the saved reviewed **LOW** scenario, 2% illustrative sleeve, and **BLOCKED** authorization are visible. Have the [decision memo](../docs/decision-memo.md) open for your own reference. The corrected Purdue attribution and independent Gemini comparison are documented; describe them accurately if you discuss AI.
 
 ## 0:00 — Live app and committee decision
 
@@ -32,6 +32,6 @@
 
 **CLICK:** **Sources and methods**, then return to **Overview** for the close. **SAY:** “The valuation is dated September 1 and Cedar's research date is November 2. A 62-day-old price may satisfy the analyst age limit, but it is not a live trading price. I want the delayed 10-Q, investigation and control findings, updated shares and balance-sheet evidence, and a fresh price before treating any provisional value as a current margin of safety.”
 
-**POINT:** Final system and investment statuses. **SAY:** “My committee ask is to allow research use and challenge the assumptions, while withholding approval for a live NVIDIA allocation. I would return with a date-aligned valuation range, verified holdings and VT exposure, the proposed BIL funding and trading costs, and an explicit mandate exception and risk review. If the revised value offers an adequate margin of safety and Cedar approves the security and implementation, we can reconsider a pilot. If those conditions fail, I keep the allocation deferred. That is my decision today.”
+**POINT:** Final system and investment statuses. **SAY:** “My committee ask is to allow research use and challenge the assumptions, while withholding approval for a live NVIDIA allocation. I would return with a date-aligned valuation range, verified holdings and VT exposure, the proposed BIL funding and trading costs, and an explicit mandate exception and risk review. Only if a current, date-aligned price is below a refreshed defensible value after estimated costs, and Cedar explicitly approves eligibility, a numeric risk limit, and implementation, would I reconsider a pilot. If those conditions fail, I keep the allocation deferred. That is my decision today.”
 
 **After recording:** Check duration, YouTube Unlisted/Public access, captions, and the actual transcript. Enter the real URL in the submission manifest. This script is not a transcript or proof of a completed video.
