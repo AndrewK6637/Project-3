@@ -7,7 +7,7 @@
 - [ ] Corporate inputs, Cedar data, source register, scripts, outputs, tests, docs and reuse provenance all included.
 - [ ] DCF, reference close, weight math, dates, scenario labels and authorization status agree across app, baseline, memo, validation, launch and videos.
 - [ ] Student's two decisions, conditions, limitations, reversal triggers and committee ask are final; no bracketed draft text.
-- [ ] Real Purdue output, model/date, exact quote, independent challenge, disposition and guarded app effect recorded; no fixture mislabeled live.
+- [ ] Real Purdue output, model/date, exact quote, independent challenge, disposition and guarded app effect recorded; reconcile Studio screenshot `gemma4:26b-a4b` with saved review `gpt-oss:120b` before submission. No fixture mislabeled live.
 - [x] Student AI-off prediction committed **and pushed before** graded changed run; SHA/link, before/after inputs/results and diagnosis retained. AI-off condition is student-attested; no repeat run needed.
 - [ ] Video 1 ≤6:00, Video 2 ≤10:00, Video 3 ≤8:00; each face-on-camera, both opening disclosures, captions/transcripts corrected; Video 3 opens on running app.
 - [ ] Three YouTube links Unlisted/Public and accessible logged out; real transcripts attached or linked.

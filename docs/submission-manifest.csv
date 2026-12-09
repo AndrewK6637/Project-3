@@ -12,4 +12,4 @@ Video 3,yes,,,,,,,Start on live app; YouTube URL actual title duration captions 
 Transcript Video 3,yes,,Corrected spoken transcript 3,,,,,Pending actual recording and GitHub link
 Optional deployed output,no,,Local Streamlit app,,,,,Optional; no deployment planned
 Launch-post draft,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/launch-post.md,Launch-post draft,,,,,Local docs/launch-post.md; GitHub link pending push
-AI component and evidence,yes,https://github.com/AndrewK6637/Project-3/blob/main/src/ai_review.py,src/ai_review.py call_purdue validate disposition,,,,,GitHub code/function and validation links pending push; real response and challenge pending
+AI component and evidence,yes,https://github.com/AndrewK6637/Project-3/blob/main/src/ai_review.py,src/ai_review.py call_purdue validate disposition,,,,,Purdue screenshot and signed review present; model attribution mismatch must be resolved before submission

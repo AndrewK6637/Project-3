@@ -1,4 +1,4 @@
-OpenAI Codex assisted development and draft preparation; The student reports Purdue GenAI Studio use on 2026-12-08 via the manual-paste route; independent Studio session proof remains to be retained.
+OpenAI Codex assisted development and draft preparation; the student reports Purdue GenAI Studio use on 2026-12-08 via the manual-paste route. A Studio screenshot is retained, but its visible model name conflicts with the signed app record and requires student reconciliation.
 The financial analysis and final decisions belong to the student. This is educational work, not investment advice.
 
 # Validation and AI use | working record
@@ -41,8 +41,10 @@ Top failure risks: (1) treating dated September value as a current November trad
 | Tool | Model/version | Date | Actual use and disposition |
 |---|---|---|---|
 | OpenAI Codex | Model/version not exposed | 2026-11-30 | Development, engineering checks and draft prose; independent arithmetic and execution recorded here. Student final review pending. |
-| Purdue GenAI Studio | gpt-oss:120b | 2026-12-08 | Student-reported manual-paste response and signed review; independent Studio session proof pending. |
+| Purdue GenAI Studio | `gpt-oss:120b` in app record; `gemma4:26b-a4b` in screenshot | 2026-12-08 | Student-reported manual-paste response and signed review; model/session attribution unresolved. |
 | Engineering JSON fixture | No model | Engineering test | Guard and app-flow evidence only; explicitly excluded from live AI evidence. |
+
+**Purdue Studio screenshot provenance check (December 8):** The unedited [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png), copied from `Purdue GEN_AI Proof.png`, shows the Q27 prompt, the matching fingerprint/source/channel in a generated JSON response, and a visible December 8, 4:52 p.m. conversation timestamp. It identifies the responding model as **`gemma4:26b-a4b`**. The downloaded [app review record](../evidence/purdue-review-app-default-2026-12-08.json) says **`gpt-oss:120b | 2026-12-08`**. This model attribution conflict is unresolved; the screenshot cannot verify the recorded model ID or prove that it is the exact response pasted into the app. The original screenshot and review record have not been edited. The student must locate matching session evidence or personally correct and explain the attribution before submission.
 
 ## Locked Changed-Input Record — student fills this in with AI closed
 

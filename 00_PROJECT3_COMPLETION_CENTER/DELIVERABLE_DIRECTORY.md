@@ -1,5 +1,7 @@
 # Deliverable directory
 
+**Purdue evidence:** [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) is included unchanged. Its visible model name conflicts with the [signed review](../evidence/purdue-review-app-default-2026-12-08.json); student reconciliation is pending.
+
 **Latest evidence:** The signed Purdue review is [loaded in the app](../evidence/purdue-review-app-default-2026-12-08.json), and the student's [locked record](../docs/validation-and-ai-use.md) has been completed with [before](../outputs/locked-before.json) and [after](../outputs/locked-after.json) outputs. Independent Studio session provenance, final memo review, videos and submission remain open. Older row wording below is superseded where it says the locked record is pending.
 
 Local capstone [brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/capstone-integrated-financial-analysis-system.md) and [checklist](https://github.com/CinderZhang/FIN43900-Fall2026/blob/main/projects/major-project-student-checklist.md) govern. GitHub URLs and videos remain pending.
@@ -11,7 +13,7 @@ Local capstone [brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/mai
 | Financial inputs/source register | [inputs](../corporate/inputs.json), [register](../corporate/sources/register.json), [mandate](../config/mandate.json) | Present; analyst judgments need student support. |
 | Visible executed output | [baseline](../outputs/baseline.md), [JSON](../outputs/baseline.json) | Present locally; GitHub link pending. |
 | Decision memo | [docs/decision-memo.md](../docs/decision-memo.md) | Draft; student selects/defends two decisions. |
-| Validation/AI-use and locked record | [docs/validation-and-ai-use.md](../docs/validation-and-ai-use.md), [input](../locked-input.json), [before](../outputs/locked-before.json), [after](../outputs/locked-after.json), [baseline screenshot](../evidence/locked-experiment/baseline_2pct.png) | Student locked record complete; private Studio session provenance and final document review remain. |
+| Validation/AI-use and locked record | [docs/validation-and-ai-use.md](../docs/validation-and-ai-use.md), [input](../locked-input.json), [before](../outputs/locked-before.json), [after](../outputs/locked-after.json), [baseline screenshot](../evidence/locked-experiment/baseline_2pct.png), [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) | Student locked record complete; Studio model attribution conflict and final document review remain. |
 | Launch-post draft (~800 words) | [docs/launch-post.md](../docs/launch-post.md) | Draft; student final review. Publication optional. |
 | Manifest | [docs/submission-manifest.csv](../docs/submission-manifest.csv) | 14 rows drafted; all external URLs/access metadata pending. |
 | Video 1, AI build/challenge, ≤6:00 | YouTube URL to be entered in manifest | Student recording, transcript and access pending. |
