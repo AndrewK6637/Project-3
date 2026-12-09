@@ -4,6 +4,7 @@ import html
 from pathlib import Path
 import streamlit as st
 import pandas as pd
+import altair as alt
 from src.integrated import evaluate
 from src.ai_review import prompt,call_purdue,validate,disposition,EVIDENCE
 
@@ -154,7 +155,32 @@ with portfolio_tab:
     with right:
         st.markdown('### Allocation · research weights')
         weights=pd.DataFrame({'Fund-only':r['cedar_candidate_weights'],'Illustrative overlay':r['overlay_weights']}).fillna(0)
-        st.bar_chart(weights.T,stack=True,height=205)
+        asset_colors={'BIL':'#8fbb83','IEF':'#9e8cc9','LQD':'#d2a36f','VT':'#70b9c5','NVDA':'#e5c66d'}
+        asset_order=[asset for asset in asset_colors if asset in weights.index and (weights.loc[asset]>0).any()]
+        allocation_rows=[{'Portfolio':portfolio,'Asset':asset,'Weight':float(weights.loc[asset,portfolio]),'Order':asset_order.index(asset)}
+                         for portfolio in ('Fund-only','Illustrative overlay') for asset in asset_order
+                         if weights.loc[asset,portfolio]>0]
+        allocation_data=pd.DataFrame(allocation_rows)
+        allocation_y=alt.Y('Portfolio:N',sort=['Fund-only','Illustrative overlay'],title=None,
+                           axis=alt.Axis(labelColor='#e9efe8',labelFontSize=12,labelLimit=160,ticks=False,domain=False))
+        allocation_x=alt.X('sum(Weight):Q',stack='zero',scale=alt.Scale(domain=[0,1],nice=False),
+                           axis=alt.Axis(title=None,format='.0%',values=[0,.25,.5,.75,1],
+                                         labelColor='#b8c6b8',gridColor='#35443a',tickColor='#64776a',domain=False))
+        allocation_color=alt.Color('Asset:N',sort=asset_order,
+                                   scale=alt.Scale(domain=asset_order,range=[asset_colors[a] for a in asset_order]),
+                                   legend=alt.Legend(orient='top',direction='horizontal',title=None,
+                                                     labelColor='#dce8d8',symbolType='square',symbolSize=110))
+        allocation_base=alt.Chart(allocation_data).encode(
+            x=allocation_x,y=allocation_y,color=allocation_color,
+            order=alt.Order('Order:Q'),
+            tooltip=[alt.Tooltip('Portfolio:N'),alt.Tooltip('Asset:N'),
+                     alt.Tooltip('Weight:Q',format='.2%',title='Allocation')])
+        allocation_bars=allocation_base.mark_bar(size=31,cornerRadius=3)
+        allocation_labels=allocation_base.transform_filter(alt.datum.Weight>=.06).mark_text(
+            align='center',baseline='middle',fontSize=11,fontWeight='bold',color='#101714'
+        ).encode(text=alt.Text('Weight:Q',format='.1%'))
+        allocation_chart=(allocation_bars+allocation_labels).properties(height=105,padding={'top':2,'bottom':0,'left':0,'right':4}).configure_view(stroke=None)
+        st.altair_chart(allocation_chart,width='stretch',theme=None)
         st.table(weights.map(lambda weight:f'{weight:.2%}'))
         st.caption(f"Overlay weights total {sum(r['overlay_weights'].values()):.2%}. The NVDA sleeve is funded from BIL, not added capital.")
 with ai_tab:
