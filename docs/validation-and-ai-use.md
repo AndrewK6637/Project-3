@@ -93,5 +93,5 @@ After I reported having no separate Yahoo redistribution permission, Codex remov
 
 ## Independent AI comparison status
 
-The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, SEC verification criteria and the exact remaining second-system evidence. It remains incomplete until I capture and personally assess a separate system's actual response. Codex arithmetic checks do not count as an independent AI system.
+The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, SEC verification criteria and the exact remaining second-system evidence. I supplied Gemini's actual response on December 9, reported the displayed label `Hydrogen`, and chose to retain `export_demand` after comparing the causal sequence. The native Gemini screenshot/export remains to be preserved. Codex arithmetic checks do not count as an independent AI system.
 
