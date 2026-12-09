@@ -1,4 +1,4 @@
-OpenAI Codex assisted development and draft preparation. I used Purdue GenAI Studio on December 8, 2026 through the manual-paste route. A Studio screenshot is retained, but its visible model name conflicts with the signed app record and requires student reconciliation.
+OpenAI Codex assisted development and draft preparation. I used Purdue GenAI Studio on December 8, 2026 through the manual-paste route. The Studio screenshot identifies `gemma4:26b-a4b`; I confirmed the pictured response was the one I pasted. A dated corrected app record fixes the original record's mistaken model label while preserving the original evidence.
 I own the financial analysis and final decisions. This is educational work, not investment advice.
 
 # Validation and AI use | dated record
@@ -21,10 +21,10 @@ At 2% weight, low-case NVDA return is `$54.054478 / $217.44 − 1 = −75.1405%`
 
 | Claim | Input → computation → evidence | Decision limit / owner |
 |---|---|---|
-| DCF range | K26/Q27/guidance and analyst inputs → JS `value` → independent Python audit | Student updates forecasts; no case probabilities |
-| One-time direct sleeve effect | Same-date PX close, typed signal, 2% funding from BIL → `evaluate` → baseline/engineering low preview | Student reviews funding; committee approves eligibility |
+| DCF range | K26/Q27/guidance and analyst inputs → JS `value` → independent Python audit | I own forecast choices; I did not assign case probabilities |
+| One-time direct sleeve effect | Same-date PX close, typed signal, 2% funding from BIL → `evaluate` → baseline/engineering low preview | I review funding assumptions; the committee must approve eligibility |
 | Authorization blocked | Cedar four-fund JSON plus inherited `stop_decision` unknown approvals → app committee screen | Cedar committee alone can approve policy/mandate |
-| AI-selected risk channel | Q27 excerpt → bounded Purdue JSON → exact guard → human disposition → selected low/base DCF and overlay | Student challenges semantic relevance; no AI authority |
+| AI-selected risk channel | Q27 excerpt → bounded Purdue JSON → exact guard → human disposition → selected low/base DCF and overlay | I challenge semantic relevance; AI has no approval authority |
 
 ## Engineering tests and cold run
 
@@ -34,17 +34,17 @@ Purdue engineering fixture `tests/engineering_ai_fixture.json` is labeled **NOT 
 
 On 2026-11-30, a fresh Windows Python 3.13 environment at a sibling path was created with `python -m venv ../capstone_clean_venv`; `pip install -r requirements.txt` succeeded. The README's `runner.py --output outputs/cold-readme-baseline.json` reproduced the checked-in base baseline byte-for-byte as parsed JSON. `python -m pytest tests -q -p no:cacheprovider --basetemp tests/tmp_cold` returned **10 passed** in that clean environment. The fresh Streamlit server started on local port 8766; `/_stcore/health` returned `ok`. Streamlit AppTest in the suite exercised the committee screen, accepted/corrected/rejected fixture, unsupported quote, unavailable response and wrong-scale price with no stale finance metrics. A separate human browser/classmate review is pending: [reviewer/date/environment/first failure/repair or pass]. Earlier install conflict between Streamlit 1.52.2 and pandas 3.1.1 was repaired by aligning to the inherited compatible Project 2 lock. Inherited Project 2 `test_engine.py` passed **29** tests. Isolated Project 1 run with the recovered register passed **19/19**, resolving the public package's sole missing-file test. The current rubric and official manifest template were not found in the local course checkout; the capstone brief/checklist/architecture require Markdown and 14 manifest rows. Brightspace deadline, tier rules and grading access remain for student confirmation.
 
-Top failure risks: (1) treating dated September value as a current November trade signal; (2) mistaking a mathematical sleeve for Cedar issuer permission/actual exposure; (3) treating an exact AI quote as proof that a particular shock magnitude is justified. Remedies are the date/age gate and visible warning, hard authorization block, and human mapping review with fixed model parameters. Owners: student for valuation/AI, Cedar committee for policy, reviewer for cold-run challenge.
+Top failure risks: (1) treating dated September value as a current November trade signal; (2) mistaking a mathematical sleeve for Cedar issuer permission/actual exposure; (3) treating an exact AI quote as proof that a particular shock magnitude is justified. Remedies are the date/age gate and visible warning, hard authorization block, and human mapping review with fixed model parameters. Owners: me for valuation and AI review, the Cedar committee for policy, and an outside reviewer for a cold-run challenge.
 
 ## AI-use disclosure and locked record
 
 | Tool | Model/version | Date | Actual use and disposition |
 |---|---|---|---|
-| OpenAI Codex | Model/version not exposed | 2026-11-30 | Development, engineering checks and draft prose; independent arithmetic and execution recorded here. Student final review pending. |
+| OpenAI Codex | Model/version not exposed | 2026-11-30 and 2026-12-09 | Development, engineering checks, audit and draft prose. I accepted the final memo wording after review; Codex-run arithmetic remains a technical check, not an independent AI comparison. |
 | Purdue GenAI Studio | `gemma4:26b-a4b` in screenshot and corrected app record; original app record mistakenly says `gpt-oss:120b` | 2026-12-08; correction 2026-12-09 | Manual-paste Q27 response and signed review. I confirmed the pictured response was pasted into the app; Codex prepared a dated corrected derivative. |
 | Engineering JSON fixture | No model | Engineering test | Guard and app-flow evidence only; explicitly excluded from live AI evidence. |
 
-**Purdue Studio attribution correction (December 9):** The unedited [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the Q27 prompt, matching fingerprint/source/channel and response, a December 8, 4:52 p.m. conversation timestamp, and the responding model **`gemma4:26b-a4b`**. The [original app review record](../evidence/purdue-review-app-default-2026-12-08.json) incorrectly says **`gpt-oss:120b | 2026-12-08`**. On December 9, I confirmed in this project conversation that the screenshot shows the response I pasted into the app. Codex prepared a [dated corrected derivative](../evidence/purdue-review-corrected-model-2026-12-09.json), which the app now loads by default. The original screenshot, signed record, and redacted derivative were not altered. The screenshot's cropped view alone does not prove the entire pasted response; my confirmation supplies the exact-response link. This correction settles the model attribution for this review, but the independent two-system comparison still needs its own documented comparable output and analysis.
+**Purdue Studio attribution correction (December 9):** The unedited [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the Q27 prompt, matching fingerprint/source/channel and response, a December 8, 4:52 p.m. conversation timestamp, and the responding model **`gemma4:26b-a4b`**. The [original app review record](../evidence/purdue-review-app-default-2026-12-08.json) incorrectly says **`gpt-oss:120b | 2026-12-08`**. On December 9, I confirmed in this project conversation that the screenshot shows the response I pasted into the app. Codex prepared a [dated corrected derivative](../evidence/purdue-review-corrected-model-2026-12-09.json), which the app now loads by default. The original screenshot, signed record, and redacted derivative were not altered. The screenshot's cropped view alone does not prove the entire pasted response; my confirmation supplies the exact-response link. This correction settles the model attribution for this review. The later [independent two-system comparison](independent-ai-comparison.md) documents the comparable Gemini response, my different classification, and the remaining native-evidence limitation.
 
 ## Locked Changed-Input Record — completed with AI closed
 
@@ -85,7 +85,7 @@ The [redacted app record](../evidence/ai-review-record-redacted-2026-12-08.json)
 
 ## December 9 supplemental audit
 
-Codex reran the 10 integration tests, checked Streamlit health from a fresh process, compared the CPI reserve rule on and off under identical inputs, and tested a 4% BIL positive control. The methods, numeric results, data-rights gap, and the original Purdue attribution discrepancy are in [the dated audit](pre-submission-audit-2026-12-09.md). These supplemental checks do not alter my frozen prediction or locked outputs. I must personally assess the recommendations before submission.
+Codex reran the 10 integration tests, checked Streamlit health from a fresh process, compared the CPI reserve rule on and off under identical inputs, and tested a 4% BIL positive control. The methods, numeric results, data-rights gap, and the original Purdue attribution discrepancy are in [the dated audit](pre-submission-audit-2026-12-09.md). These supplemental checks do not alter my frozen prediction or locked outputs. I accepted the final memo wording; the Codex-run checks are labeled as such and do not become my independent actions.
 
 ## December 9 market-data publication route
 
@@ -93,9 +93,15 @@ After I reported having no separate Yahoo redistribution permission, Codex remov
 
 ## Independent AI comparison status
 
-The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, SEC verification criteria and the exact remaining second-system evidence. I supplied Gemini's actual response on December 9, reported the displayed label `Hydrogen`, and chose to retain `export_demand` after comparing the causal sequence. The native Gemini screenshot/export remains to be preserved. Codex arithmetic checks do not count as an independent AI system.
+The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, the Gemini response I supplied, SEC verification criteria, and my disposition. I supplied Gemini's actual response on December 9, reported the displayed label `Hydrogen`, and chose to retain `export_demand` after comparing the causal sequence. The native Gemini screenshot/export remains to be preserved. Codex arithmetic checks do not count as an independent AI system.
 
 
 ## December 9 public-repository cold run
 
 Codex cloned the public repository URL with `git clone --depth 1 https://github.com/AndrewK6637/Project-3.git` after the audit and data-rights commits were pushed. The clone resolved to **`04ad7c3ab974e93bc6682070cb303adbb67c23c2`**. Using the separate Windows Python 3.13 clean environment, `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 14.11 seconds**; `python runner.py --output outputs/public-cold-baseline.json` produced parsed JSON exactly equal to the checked-in `outputs/baseline.json`. No failure was observed. The generated output was removed from the audit clone after comparison. This verifies the published revision's test and command-line reproduction, but it is a Codex-run check, not a separate person's browser review. The subsequent documentation-only commit does not change the tested app code or data.
+
+## What AI contributed and what I checked
+
+Codex helped connect the DCF to the Cedar stress calculation, test input guards, and organize the documentation. Purdue GenAI identified export demand as a relevant risk channel and returned a quote I could trace to Q27. Gemini identified the competing inventory interpretation. Those outputs made the disagreement visible and gave me a specific classification to decide.
+
+The AI work also exposed limits: the original Purdue app record mislabeled the model, a qualitative filing passage did not measure a LOW-case shock, and old status language persisted after the review was completed. I challenged the demand-versus-inventory mapping and retained `export_demand` for the causal reason in the [comparison](independent-ai-comparison.md). Codex checked formulas and app behavior; I do not present its checks as a second independent AI opinion or as a separate human cold run. My investment judgment remains to defer an NVDA allocation under Cedar's four-fund mandate.

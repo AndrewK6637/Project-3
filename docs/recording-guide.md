@@ -1,5 +1,4 @@
-OpenAI Codex assisted development; Purdue GenAI Studio's actual role must be stated from the student's verified review.
-The financial analysis and final decisions are the student's. This is educational work, not investment advice.
+OpenAI Codex assisted development, and I used Purdue GenAI Studio for the saved Q27 review. I own the financial analysis and final decisions. This is educational work, not investment advice.
 
 # One-page recording guide | outlines, not transcripts
 

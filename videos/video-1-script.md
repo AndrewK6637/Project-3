@@ -20,9 +20,8 @@
 
 **CLICK:** App **AI review** tab. Show the preloaded raw JSON, model/date field, quote check, and your signed disposition. **SAY:** “This is my previously completed Purdue manual-paste review, loaded from the saved record; the app did not generate it on launch. The response mapped Q27 to export demand. I checked that its quoted sentence appears in the source and that the fingerprint and source ID match. I accepted the qualitative mapping because the filing says export controls have hurt demand and could do so again.”
 
-**POINT:** Your financial reasoning in the saved review. **SAY:** “My challenge was the size of the implication. The filing does not quantify the future loss. Accepting this mapping activates an existing LOW stress for analyst review; it does not prove that $54.05 is the right forecast or that a 75% stock decline is likely.”
+**POINT:** Your financial reasoning in the saved review. Explain that the screenshot identifies `gemma4:26b-a4b`, the original app record mislabeled the model, and the dated corrected record preserves both pieces of evidence. **SAY:** “My challenge was the size of the implication. The filing does not quantify the future loss. Accepting this mapping activates an existing LOW stress for analyst review; it does not prove that $54.05 is the right forecast or that a 75% stock decline is likely.”
 
-**IF THE MODEL CONFLICT IS STILL UNRESOLVED, SAY:** “My Studio screenshot and signed app record disagree on the model name. I preserve both and do not claim that the screenshot verifies that field. I need to reconcile the session evidence before final submission.”
 
 ## 3:30 — Guardrails and effect
 

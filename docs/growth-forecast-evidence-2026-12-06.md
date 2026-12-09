@@ -2,7 +2,7 @@
 
 **December 6 source recheck:** Codex independently reopened the NVIDIA Q2 transcript and Q3 release, the SEC late-filing notice, and Alphabet, Meta and Microsoft investor materials. The primary-source claims below are verified as statements by those issuers; none verifies the exact 50/25/15/10/5% forecast. See the [claim-by-claim record](source-verification-2026-12-06.md). The student has since adopted and explained the 50/25/15/10/5% path in the final [decision memo](decision-memo.md). That judgment remains an assumption rather than an independently verified forecast.
 
-OpenAI Codex researched the primary sources linked below. The student has not yet independently checked these sources or adopted a forecast. USD billions unless stated. This note supports source review; it does not change either DCF or the graded locked experiment.
+OpenAI Codex researched the primary sources linked below. I adopted the 50/25/15/10/5% research path in my final decision memo. Codex checked the linked sources; I have not claimed a separate personal source audit. USD billions unless stated. This note supports source review; it does not change either DCF or the graded locked experiment.
 
 ## Evidence available by the September 1 historical valuation
 
