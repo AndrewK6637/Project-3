@@ -12,9 +12,9 @@ Local capstone [brief](https://github.com/CinderZhang/FIN43900-Fall2026/blob/mai
 | README and dependency/setup instructions | [README.md](../README.md), [requirements.txt](../requirements.txt), [.env.example](../.env.example) | Present; placeholder clone URL and external cold-run pending. |
 | Financial inputs/source register | [inputs](../corporate/inputs.json), [register](../corporate/sources/register.json), [mandate](../config/mandate.json) | Present; analyst judgments need student support. |
 | Visible executed output | [baseline](../outputs/baseline.md), [JSON](../outputs/baseline.json) | Present locally; GitHub link pending. |
-| Decision memo | [docs/decision-memo.md](../docs/decision-memo.md) | Draft; student selects/defends two decisions. |
+| Decision memo | [docs/decision-memo.md](../docs/decision-memo.md) | Student reviewed the written two-part recommendation; defend it in Video 3 and reconcile final AI model attribution. |
 | Validation/AI-use and locked record | [docs/validation-and-ai-use.md](../docs/validation-and-ai-use.md), [input](../locked-input.json), [before](../outputs/locked-before.json), [after](../outputs/locked-after.json), [baseline screenshot](../evidence/locked-experiment/baseline_2pct.png), [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) | Student locked record complete; Studio model attribution conflict and final document review remain. |
-| Launch-post draft (~800 words) | [docs/launch-post.md](../docs/launch-post.md) | Draft; student final review. Publication optional. |
+| Launch-post draft (~800 words) | [docs/launch-post.md](../docs/launch-post.md) | Student-reviewed 786-word draft; model attribution disclosure may need final reconciliation. Publishing is optional. |
 | Manifest | [docs/submission-manifest.csv](../docs/submission-manifest.csv) | 14 rows drafted; all external URLs/access metadata pending. |
 | Video 1, AI build/challenge, ≤6:00 | YouTube URL to be entered in manifest | Student recording, transcript and access pending. |
 | Video 2, technical overview, ≤10:00 | YouTube URL to be entered in manifest | Student recording, transcript and access pending. |

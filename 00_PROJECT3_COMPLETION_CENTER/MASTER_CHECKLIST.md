@@ -12,7 +12,7 @@
 - [x] Student-reported Purdue output, guard, challenge of shock magnitude and disposition documented.
 - [ ] Studio screenshot retained; student resolves its model-ID conflict with the signed app record and confirms exact-session provenance.
 - [x] Student AI-off locked prediction committed and pushed before changed run; actual result reconciled (AI-off condition student-attested).
-- [ ] Student-owned two-part recommendation with limitations, conditions and reversal triggers.
+- [x] Student-reviewed two-part written recommendation with limitations, conditions and reversal triggers; personal oral defense remains for Video 3.
 - [ ] Truthful opening disclosures in all written and recorded artifacts.
 - [ ] Three valid YouTube videos and genuine transcripts.
 - [ ] Stable GitHub repository/manifest links and Brightspace attachments/receipt.
@@ -29,7 +29,7 @@
 - [ ] Check pushed tree for source files, data, baseline, secrets, links and manifest.
 
 ## Documentation and student actions
-- [ ] Resolve every bracketed draft field in memo, validation and launch post with student judgment.
+- [ ] Resolve remaining bracketed/draft fields across final artifacts; the launch post's decision placeholders are complete and student reviewed.
 - [ ] Obtain Brightspace header, deadline, tier announcement and detailed rubric; update [audit](RUBRIC_AUDIT.md).
 - [ ] Obtain original Project 1 professor feedback if available; update [matrix](PROJECT1_FEEDBACK_REMEDIATION.md).
 - [ ] Complete [student actions](STUDENT_ACTIONS.md) and [final checks](FINAL_SUBMISSION_CHECKLIST.md).
