@@ -1,3 +1,5 @@
+> Archived working checklist. Several states below are obsolete. Use [the December 9 audit](pre-submission-audit-2026-12-09.md) and the current manifest for submission status.
+
 # Final pre-submission check | draft versus missing evidence
 
 | Item | Current state | Required student verification |
