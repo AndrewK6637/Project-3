@@ -44,7 +44,36 @@ Top failure risks: (1) treating dated September value as a current November trad
 | Purdue GenAI Studio | gpt-oss:120b | 2026-12-08 | Student-reported manual-paste response and signed review; independent Studio session proof pending. |
 | Engineering JSON fixture | No model | Engineering test | Guard and app-flow evidence only; explicitly excluded from live AI evidence. |
 
-**Locked Changed-Input Record — student only, empty.** Follow [AI-closed checklist](locked-record-powershell.md). Prediction timestamp/SHA/link: [ ]; old/new input and units: [ ]; as-of: [ ]; rationale: [ ]; predicted corporate direction: [ ]; predicted Cedar/overlay direction: [ ]; predicted action effect: [ ]; preserved before/after paths: [ ]; observed result and decision effect: [ ]; independent reconciliation: [ ]. No graded change was selected, run, predicted or interpreted in this development pass. Week 15's formative fresh case is separate.
+## Locked Changed-Input Record — student fills this in with AI closed
+
+**Status: INCOMPLETE.** [Read the AI-closed procedure](locked-record-powershell.md) first. Close Codex and other generative AI before choosing an input or writing the prediction. Do not run the changed input until your prediction is committed and pushed to GitHub. The Week 15 formative fresh case is separate.
+
+### Part A — fill in, then commit and push before the changed run
+
+- Prediction date and time: [ ]
+- Analysis as-of date: [ ]
+- Input name and unit: [ ]
+- Original value: [ ]
+- New value: [ ]
+- My financial reason for this change: [ ]
+- My predicted direction for corporate valuation and why: [ ]
+- My predicted direction for Cedar portfolio stress and why: [ ]
+- My predicted effect on the investment action and why: [ ]
+- Prediction commit SHA and GitHub link (add after pushing): [ ]
+
+### Part B — fill in only after Part A is committed and pushed
+
+- Baseline output file and changed-run output file: [ ]
+- Actual corporate valuation result: [ ]
+- Actual Cedar stress result: [ ]
+- Actual action or block result: [ ]
+- Where my prediction matched or differed: [ ]
+- My own diagnosis of any difference: [ ]
+- My independent calculation or evidence check: [ ]
+- Screenshot or other evidence path: [ ]
+- My name or initials and completion date: [ ]
+
+No graded change has been selected, run, predicted or interpreted in the development work recorded above.
 
 ## December 8 student AI review and DCF audit
 
