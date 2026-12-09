@@ -35,3 +35,7 @@ Actual user prompt: “FIN 439 Project 3: Comprehensive Final Pre-Submission Aud
 ## Later December 9 remediation
 
 After I confirmed that I have no separate Yahoo redistribution permission, Codex removed the four raw Yahoo response files and adjusted-price table from the current tracked tree, added a compact aggregate Cedar snapshot as the default app input, and retained an optional local-price recomputation route. See [data rights and reproduction](data-rights-and-reproduction.md). The original audit paragraph above describes the state found **before** remediation. The old public Git history remains unresolved and was not rewritten.
+
+## Later December 9 Purdue attribution correction
+
+I confirmed that the preserved Purdue screenshot shows the exact response pasted into the app. It names `gemma4:26b-a4b` on December 8. Codex prepared [a corrected derivative](../evidence/purdue-review-corrected-model-2026-12-09.json) and updated the app default; the original signed record with `gpt-oss:120b` remains unchanged as historical evidence. The earlier finding above reflects the state before my confirmation. The independent two-system comparison remains open.

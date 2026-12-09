@@ -74,7 +74,7 @@ def test_ai_free_runner_comparable_engineering_input():
 def test_streamlit_ai_scenario_and_fail_closed():
     root=Path(__file__).resolve().parents[1]
     fixture=(root/'tests/engineering_ai_fixture.json').read_text()
-    completed=json.loads((root/'evidence/purdue-review-app-default-2026-12-08.json').read_text())
+    completed=json.loads((root/'evidence/purdue-review-corrected-model-2026-12-09.json').read_text())
     a=AppTest.from_file(str(root/'app.py'),default_timeout=30).run()
     assert not a.exception
     assert [tab.label for tab in a.tabs]==['Overview','Valuation','Portfolio impact','AI review','Sources & methods']

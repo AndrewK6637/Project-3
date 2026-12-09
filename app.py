@@ -8,7 +8,7 @@ import altair as alt
 from src.integrated import evaluate
 from src.ai_review import prompt,call_purdue,validate,disposition,EVIDENCE
 
-REVIEW_DEFAULT=json.loads((Path(__file__).parent/'evidence/purdue-review-app-default-2026-12-08.json').read_text(encoding='utf-8'))
+REVIEW_DEFAULT=json.loads((Path(__file__).parent/'evidence/purdue-review-corrected-model-2026-12-09.json').read_text(encoding='utf-8'))
 
 st.set_page_config(page_title='Cedar | Investment research',page_icon='◆',layout='wide')
 st.session_state.setdefault('raw_ai',json.dumps(REVIEW_DEFAULT['proposal'],indent=2))

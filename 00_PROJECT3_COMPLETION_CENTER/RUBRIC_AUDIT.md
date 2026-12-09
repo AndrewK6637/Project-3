@@ -1,3 +1,5 @@
+**December 9 attribution update:** I confirmed that the [Purdue screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the response pasted into the app. It identifies `gemma4:26b-a4b`. The [corrected app record](../evidence/purdue-review-corrected-model-2026-12-09.json) uses that model ID; the original `gpt-oss:120b` record remains preserved. Older discrepancy instructions below describe the prior state and are superseded by this update. The independent two-system comparison remains a separate requirement.
+
 # Requirement audit
 
 **Latest student wording review:** The student said the [memo](../docs/decision-memo.md) and [launch-post draft](../docs/launch-post.md) look good. The launch post now contains the student's previously stated two decisions, the completed locked-record result, and no `student to complete` placeholders; it is about 786 words. Requirement 6 and Submit 4 are **VERIFIED COMPLETE as written artifacts**, while model attribution and final link/submission checks remain open. Seven-base-requirement counts: **4 VERIFIED COMPLETE, 1 COMPLETE BUT NOT VERIFIED, 2 PARTIALLY COMPLETE**.

@@ -36,6 +36,6 @@
 
 **SHOW:** [README](../README.md) exact setup commands and [validation record](../docs/validation-and-ai-use.md). **SAY:** “The repository includes inputs, source register, build and run commands, baseline outputs, tests, and the locked changed-input record. A fresh Windows environment reproduced the saved base JSON and passed the tests. The saved app review activates LOW on a new session; the AI-free runner reproduces the unreviewed BASE baseline. Those are different states, and the documentation says so.”
 
-**SAY:** “The model still cannot measure indirect NVIDIA ownership inside VT, actual transition costs, or the probability of each DCF case. The Purdue session screenshot and app record disagree on the model ID, so that attribution needs reconciliation. I would use this app for research and committee discussion, then refresh date-aligned evidence and approvals before any live allocation decision.”
+**SAY:** “The model still cannot measure indirect NVIDIA ownership inside VT, actual transition costs, or the probability of each DCF case. I confirmed the pictured Purdue response was pasted into the app, and the corrected record identifies `gemma4:26b-a4b`; the original mistaken model entry is preserved. I would use this app for research and committee discussion, then refresh date-aligned evidence and approvals before any live allocation decision.”
 
 **After recording:** Attach a transcript of actual speech and note any demonstration that differed from this rehearsal script.

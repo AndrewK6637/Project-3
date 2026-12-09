@@ -1,4 +1,4 @@
-OpenAI Codex assisted development; I used Purdue GenAI Studio through the manual-paste route on December 8 and signed a review of its export-demand mapping; the Studio screenshot's model attribution still requires reconciliation.
+OpenAI Codex assisted development; I used Purdue GenAI Studio through the manual-paste route on December 8 and signed a review of its export-demand mapping; I confirmed on December 9 that the screenshot identifying `gemma4:26b-a4b` shows the response pasted into the app. The corrected record and original conflicting record are preserved.
 The financial analysis and final decisions are mine to complete. This is educational work, not investment advice.
 
 # Cedar committee memo

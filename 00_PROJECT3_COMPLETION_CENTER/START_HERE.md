@@ -1,3 +1,5 @@
+**December 9 attribution update:** I confirmed that the [Purdue screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the response pasted into the app. It identifies `gemma4:26b-a4b`. The [corrected app record](../evidence/purdue-review-corrected-model-2026-12-09.json) uses that model ID; the original `gpt-oss:120b` record remains preserved. Older discrepancy instructions below describe the prior state and are superseded by this update. The independent two-system comparison remains a separate requirement.
+
 # Start here
 
 **New evidence issue:** The [Purdue Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) is now in GitHub, but it labels the model `gemma4:26b-a4b`; the saved review labels it `gpt-oss:120b`. Ask the student to reconcile that attribution before final submission. Then obtain the Brightspace-only rubric/deadline and finish the memo, videos, transcripts and manifest.

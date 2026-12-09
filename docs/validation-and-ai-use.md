@@ -41,10 +41,10 @@ Top failure risks: (1) treating dated September value as a current November trad
 | Tool | Model/version | Date | Actual use and disposition |
 |---|---|---|---|
 | OpenAI Codex | Model/version not exposed | 2026-11-30 | Development, engineering checks and draft prose; independent arithmetic and execution recorded here. Student final review pending. |
-| Purdue GenAI Studio | `gpt-oss:120b` in app record; `gemma4:26b-a4b` in screenshot | 2026-12-08 | Student-reported manual-paste response and signed review; model/session attribution unresolved. |
+| Purdue GenAI Studio | `gemma4:26b-a4b` in screenshot and corrected app record; original app record mistakenly says `gpt-oss:120b` | 2026-12-08; correction 2026-12-09 | Manual-paste Q27 response and signed review. I confirmed the pictured response was pasted into the app; Codex prepared a dated corrected derivative. |
 | Engineering JSON fixture | No model | Engineering test | Guard and app-flow evidence only; explicitly excluded from live AI evidence. |
 
-**Purdue Studio screenshot provenance check (December 8):** The unedited [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png), copied from `Purdue GEN_AI Proof.png`, shows the Q27 prompt, the matching fingerprint/source/channel in a generated JSON response, and a visible December 8, 4:52 p.m. conversation timestamp. It identifies the responding model as **`gemma4:26b-a4b`**. The downloaded [app review record](../evidence/purdue-review-app-default-2026-12-08.json) says **`gpt-oss:120b | 2026-12-08`**. This model attribution conflict is unresolved; the screenshot cannot verify the recorded model ID or prove that it is the exact response pasted into the app. The original screenshot and review record have not been edited. I must locate matching session evidence or personally correct and explain the attribution before submission.
+**Purdue Studio attribution correction (December 9):** The unedited [Studio screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the Q27 prompt, matching fingerprint/source/channel and response, a December 8, 4:52 p.m. conversation timestamp, and the responding model **`gemma4:26b-a4b`**. The [original app review record](../evidence/purdue-review-app-default-2026-12-08.json) incorrectly says **`gpt-oss:120b | 2026-12-08`**. On December 9, I confirmed in this project conversation that the screenshot shows the response I pasted into the app. Codex prepared a [dated corrected derivative](../evidence/purdue-review-corrected-model-2026-12-09.json), which the app now loads by default. The original screenshot, signed record, and redacted derivative were not altered. The screenshot's cropped view alone does not prove the entire pasted response; my confirmation supplies the exact-response link. This correction settles the model attribution for this review, but the independent two-system comparison still needs its own documented comparable output and analysis.
 
 ## Locked Changed-Input Record — completed with AI closed
 
@@ -85,7 +85,7 @@ The [redacted app record](../evidence/ai-review-record-redacted-2026-12-08.json)
 
 ## December 9 supplemental audit
 
-Codex reran the 10 integration tests, checked Streamlit health from a fresh process, compared the CPI reserve rule on and off under identical inputs, and tested a 4% BIL positive control. The methods, numeric results, data-rights gap, and unresolved Purdue attribution are in [the dated audit](pre-submission-audit-2026-12-09.md). These supplemental checks do not alter my frozen prediction or locked outputs. I must personally assess the recommendations before submission.
+Codex reran the 10 integration tests, checked Streamlit health from a fresh process, compared the CPI reserve rule on and off under identical inputs, and tested a 4% BIL positive control. The methods, numeric results, data-rights gap, and the original Purdue attribution discrepancy are in [the dated audit](pre-submission-audit-2026-12-09.md). These supplemental checks do not alter my frozen prediction or locked outputs. I must personally assess the recommendations before submission.
 
 ## December 9 market-data publication route
 

@@ -1,3 +1,5 @@
+**December 9 attribution update:** I confirmed that the [Purdue screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the response pasted into the app. It identifies `gemma4:26b-a4b`. The [corrected app record](../evidence/purdue-review-corrected-model-2026-12-09.json) uses that model ID; the original `gpt-oss:120b` record remains preserved. Older discrepancy instructions below describe the prior state and are superseded by this update. The independent two-system comparison remains a separate requirement.
+
 # AI control and verification
 
 **Studio screenshot added:** [Unedited screenshot](../evidence/purdue-genai-studio-screenshot-2026-12-08.png) shows the Q27 prompt and `export_demand` response in Purdue GenAI Studio. It visibly names **`gemma4:26b-a4b`**, while the downloaded app review records **`gpt-oss:120b`**. The original files remain unchanged. Treat the model ID and exact-session match as **unresolved** until the student checks Studio history or provides the matching original-session capture. Do not present the screenshot as proof of the `gpt-oss:120b` attribution.
