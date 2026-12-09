@@ -63,15 +63,15 @@ Top failure risks: (1) treating dated September value as a current November trad
 
 ### Part B — fill in only after Part A is committed and pushed
 
-- Baseline output file and changed-run output file: [ ]
-- Actual corporate valuation result: [ ]
-- Actual Cedar stress result: [ ]
-- Actual action or block result: [ ]
-- Where my prediction matched or differed: [ ]
-- My own diagnosis of any difference: [ ]
-- My independent calculation or evidence check: [ ]
-- Screenshot or other evidence path: [ ]
-- My name or initials and completion date: [ ]
+- Baseline output file and changed-run output file: [outputs/locked-before.json (baseline at 2%) and outputs/locked-after.json (changed run at 1%)]
+- Actual corporate valuation result: [It did not change at all. NVIDIA stayed at $133.97 per share in the base case, with a -38.39% return. Low and high cases stayed the same.]
+- Actual Cedar stress result: [The stress improved and the loss was cut in half, going from -0.77 percentage points down to -0.38 percentage points. The 1% I took out of NVIDIA went right back into safe BIL cash (moving BIL from 75.04% to 76.04%)]
+- Actual action or block result: [Nothing Changed. The investment is still blocked (Reject, 0% allowed) because NVIDIA is not on the Cedar fund's approved list.]
+- Where my prediction matched or differed: [I got all the directions right. Valuation stayed the same, portfolio stress was cut in half, and the action stayed blocked. The only difference was the starting numbers: I used the LOW scenario numbers from the app (-1.50 to -0.75 percentage points), while the PowerShell script used the base scenario numbers (-0.77 to -0.38 percentage points)]
+- My own diagnosis of any difference: [The website app switched to the low case because I had accepted the AI risk warning on the site, whereas the PowerShell runner automatically runs in the BASE case by default. Since the base case drop is about half as bad as the low case drop, the stress numbers in PowerShell were half as big, even though cutting the weight from 2% to 1% still cut the stress in half just like I predicted.]
+- My independent calculation or evidence check: [Before the change, taking the 2% weight times the -38.39% return gives -0.77%, which matches the overlay_minus_no_overlay in locked-before.json. After lowering the weight to 1%, taking 1% times -38.39% gives -0.38%, which matches overlay_minus_no_overlay in locked-after.json and proves the stress was cut in half.] 
+- Screenshot or other evidence path: [outputs/locked-before.json, outputs/locked-after.json, and locked-input.json]
+- My name or initials and completion date: [Andrew Klaich (AK), December 8, 2026]
 
 No graded change has been selected, run, predicted or interpreted in the development work recorded above.
 

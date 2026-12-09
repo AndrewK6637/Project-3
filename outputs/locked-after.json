@@ -1,0 +1,93 @@
+{
+  "signal": {
+    "ticker": "NVDA",
+    "scenario": "base",
+    "value_usd_share": 133.97273639515174,
+    "comparison_price_usd_share": 217.44,
+    "valuation_date": "2026-09-01",
+    "price_date": "2026-09-01",
+    "units": "USD/share",
+    "source_ids": [
+      "K26",
+      "Q27",
+      "GUIDE",
+      "PX"
+    ],
+    "version": "Project1 model.mjs @ 9156ffa, bridge v1",
+    "valid": true
+  },
+  "valuations": {
+    "low": {
+      "scenario": "low",
+      "per_share": 54.05447823962604,
+      "wacc": 0.15733157202896658,
+      "terminal_share": 0.6119215639015771,
+      "bridge": 55257.05,
+      "shares": 24268
+    },
+    "base": {
+      "scenario": "base",
+      "per_share": 133.97273639515174,
+      "wacc": 0.1373315720289666,
+      "terminal_share": 0.6881405213905002,
+      "bridge": 70257.05,
+      "shares": 24268
+    },
+    "high": {
+      "scenario": "high",
+      "per_share": 220.57652574796572,
+      "wacc": 0.12733157202896658,
+      "terminal_share": 0.7349014078222839,
+      "bridge": 70257.05,
+      "shares": 24268
+    }
+  },
+  "corporate_price": 217.44,
+  "cedar_as_of": "2026-11-02",
+  "cedar_price_end": "2026-09-30",
+  "cedar_candidate_weights": {
+    "BIL": 0.770420687009088,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.22957931299091328
+  },
+  "overlay_weights": {
+    "BIL": 0.7604206870090879,
+    "IEF": 0.0,
+    "LQD": 0.0,
+    "VT": 0.22957931299091328,
+    "NVDA": 0.01
+  },
+  "sleeve_weight": 0.01,
+  "funding_asset": "BIL",
+  "funding_asset_scenario_return": 0.0,
+  "nvda_scenario_return": -0.38386342717461486,
+  "nvda_sleeve_contribution": -0.0038386342717461486,
+  "displaced_bil_contribution": 0.0,
+  "overlay_minus_no_overlay": -0.0038386342717461486,
+  "cedar_annual_mean_estimate": 0.05500000000000005,
+  "cedar_annual_volatility": 0.035269883704842346,
+  "cedar_decision": {
+    "status": "Not Known",
+    "failed": [],
+    "unknown": [
+      "Cedar numeric risk limit not documented",
+      "Actual holdings/trades unavailable; turnover and transition costs unverified",
+      "BIL reserve-proxy acceptance not confirmed",
+      "CPI fallback selected for coursework and spot-checked by student; Cedar policy approval remains unconfirmed",
+      "Cedar benchmark approval not recovered",
+      "Forward CPI and cost assumptions not client-confirmed",
+      "Realized rolling-five-year real objective is not established by an arithmetic estimate"
+    ],
+    "recommendation": "Reject",
+    "committee_ask": "Reject deployment pending resolution of the listed failures and unknowns; retain the app for analytical review.",
+    "new_process_allocation_range": "0%-0% pending evidence clearance"
+  },
+  "cedar_warnings": [],
+  "mechanical_status": "Research stress only; no authorization",
+  "authorization": "BLOCKED: Cedar fund universe excludes NVDA; issuer, holdings, reserve, signal, benchmark, risk and cost approvals unresolved",
+  "date_limit": "9/1 NVDA valuation/price is historical relative to 11/2 Cedar research. Reprice and refresh both before any live action.",
+  "changed_input": {
+    "sleeve_weight": 0.01
+  }
+}
