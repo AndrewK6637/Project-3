@@ -90,3 +90,8 @@ Codex reran the 10 integration tests, checked Streamlit health from a fresh proc
 ## December 9 market-data publication route
 
 After I reported having no separate Yahoo redistribution permission, Codex removed the monthly Yahoo response files and adjusted-price table from the current tracked tree. The default app now replays aggregate Cedar optimizer outputs in data/processed/cedar_research_snapshot.json, while DCF, sleeve arithmetic, AI guards, and mandate block still execute. A lawful local-price CSV can trigger full Cedar recomputation. Codex tested both routes and found the default runner output identical to the preserved baseline and the local-price recomputation identical on weights, mean, and volatility. The beta output now publishes aggregate regression statistics without the 264 weekly return pairs; the original paired data are retained privately. This does not clear the old public Git history. See [data rights and reproduction](data-rights-and-reproduction.md).
+
+## Independent AI comparison status
+
+The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, SEC verification criteria and the exact remaining second-system evidence. It remains incomplete until I capture and personally assess a separate system's actual response. Codex arithmetic checks do not count as an independent AI system.
+
