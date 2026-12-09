@@ -3,6 +3,8 @@ The financial analysis and final decisions are the student's. This is educationa
 
 # One-page recording guide | outlines, not transcripts
 
+Detailed rehearsal scripts: [Video 1](../videos/video-1-script.md) · [Video 2](../videos/video-2-script.md) · [Video 3](../videos/video-3-script.md). Use these as speaking guides; transcripts must reflect the recordings.
+
 Face on camera in each video. Speak both opening statements in your own accurate words. Check actual titles, durations, timestamp indices and captions after upload. The required limits are Video 1 ≤6:00, Video 2 ≤10:00, Video 3 ≤8:00.
 
 | Video / rehearsal target | Exact navigation and evidence | Student-owned blank |

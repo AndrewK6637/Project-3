@@ -1,5 +1,7 @@
 # Video recording plan
 
+**Ready-to-rehearse scripts in the Project 2 format:** [Video 1 — AI build and challenge](../videos/video-1-script.md) · [Video 2 — technical and financial overview](../videos/video-2-script.md) · [Video 3 — committee recommendation](../videos/video-3-script.md). These are proposed spoken lines and screen cues, not actual transcripts. Review the wording before recording.
+
 The authoritative [one-page guide](../docs/recording-guide.md) supplies the planned timestamps. This expands its evidence checklist. These are outlines, never transcripts. Face on camera; say truthful AI-use and educational/human-decision disclosures at the start of **each**. YouTube Unlisted/Public, never Private; enable/correct transcripts and test links logged out.
 
 **Video 1 (≤6:00): AI build and challenge.** Open live app; show [README reuse](../README.md), [Purdue prompt/guard](../src/ai_review.py), [filing excerpt](../corporate/filing_excerpt.json), then your **real** raw Purdue output with model/date, quoted source and your independent challenge. Show accept/correct/reject behavior and explain why AI cannot approve a trade. Capture actual spoken evidence, not the engineering fixture.
