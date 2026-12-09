@@ -59,7 +59,7 @@ Top failure risks: (1) treating dated September value as a current November trad
 - My predicted direction for corporate valuation and why: [No Change; NVIDIA's value depends on the company's own cash flows and risk and not how much stock the Cedar fund decides to model in the portfolio.]
 - My predicted direction for Cedar portfolio stress and why: [Becomes less negative; The portfolio stress depends directly on the size of the NVIDIA position, cutting the weight in half reduces the negative impact on the fund by half.]
 - My predicted effect on the investment action and why: [No Change; Lowering the position size reduces the risk but it doesn't change the fund's rules.]
-- Prediction commit SHA and GitHub link (add after pushing): [ ]
+- Prediction commit SHA and GitHub link (add after pushing): [- Prediction commit SHA and GitHub link (add after pushing): 6780ad10139f2ddb524d0bba9614610e465e7a93 — https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93]
 
 ### Part B — fill in only after Part A is committed and pushed
 
