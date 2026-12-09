@@ -23,3 +23,7 @@ Codex opened the public sources below and checked the claims used in the decisio
 - Cedar's [mandate](../config/mandate.json) lists BIL, IEF, LQD and VT, so NVDA remains outside the documented universe. The research valuation cannot itself authorize the 2% illustrative sleeve. Actual committee policy, holdings and approvals have not been independently obtained.
 
 **Still unverified or judgmental:** The exact FY2028–FY2032 growth path, terminal ROIC and margin fade, September 1 market debt spread, period-end diluted share count, October balance-sheet carry-forward to December, and the Cedar mandate's real-world approval status. The student's own source challenge and final committee judgment remain separate course evidence.
+
+## December 9 chronology correction
+
+A later [NVIDIA November 23 announcement](https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/) says Huang was reinstated as president, CEO and director, while the independent investigation continued. The November 12 resignation and Kress interim appointment above remain historical events, but they do not describe the December leadership status. The decision memo now includes both events. The December 4 SEC control and late-filing disclosure remains a separate, later concern.
