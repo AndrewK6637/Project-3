@@ -95,3 +95,7 @@ After I reported having no separate Yahoo redistribution permission, Codex remov
 
 The [comparison worksheet](independent-ai-comparison.md) records the preserved Purdue response, SEC verification criteria and the exact remaining second-system evidence. I supplied Gemini's actual response on December 9, reported the displayed label `Hydrogen`, and chose to retain `export_demand` after comparing the causal sequence. The native Gemini screenshot/export remains to be preserved. Codex arithmetic checks do not count as an independent AI system.
 
+
+## December 9 public-repository cold run
+
+Codex cloned the public repository URL with `git clone --depth 1 https://github.com/AndrewK6637/Project-3.git` after the audit and data-rights commits were pushed. The clone resolved to **`04ad7c3ab974e93bc6682070cb303adbb67c23c2`**. Using the separate Windows Python 3.13 clean environment, `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 14.11 seconds**; `python runner.py --output outputs/public-cold-baseline.json` produced parsed JSON exactly equal to the checked-in `outputs/baseline.json`. No failure was observed. The generated output was removed from the audit clone after comparison. This verifies the published revision's test and command-line reproduction, but it is a Codex-run check, not a separate person's browser review. The subsequent documentation-only commit does not change the tested app code or data.
