@@ -40,6 +40,10 @@ def test_guard_and_disposition(monkeypatch):
     assert disposition(good,'accept','test reviewer',review_note=note)['activated_scenario']=='low'
     assert disposition(good,'reject','test reviewer')['activated_scenario'] is None
     assert disposition(good,'correct','test reviewer','no_mapping',note)['activated_scenario'] is None
+    gemini=json.loads((Path(__file__).resolve().parents[1]/'evidence/gemini-response-user-provided-2026-12-09.json').read_text(encoding='utf-8'))
+    assert validate(gemini)==gemini
+    assert gemini['channel']=='human_review'
+    assert disposition(gemini,'accept','test reviewer',review_note=note)['activated_scenario'] is None
     for change in [{'quote':'fabricated risk evidence about export controls'}, {'source_id':'UNKNOWN'},
                    {'fingerprint':'wrong'},{'channel':'invented_shock'}]:
         with pytest.raises(ValueError):validate({**good,**change})
