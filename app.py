@@ -38,6 +38,7 @@ h1,h2,h3{font-family:'Space Grotesk',sans-serif;letter-spacing:-.035em}
 [data-testid="stMetricLabel"]{color:#bdcbbb}[data-testid="stMetricValue"]{color:#f3f6e9;font-family:'Space Grotesk'}
 [data-testid="stExpander"]{border-color:#3b4c3e;background:#18221b}
 div.stButton button,div.stDownloadButton button{border-radius:10px;border-color:#78996a;color:#eaf3de}
+[data-testid="stElementContainer"]:has([data-testid="stVegaLiteChart"]) [data-testid="stElementToolbar"]{display:none!important}
 </style>''',unsafe_allow_html=True)
 with st.sidebar:
     st.header('Scenario controls')
@@ -161,13 +162,21 @@ with portfolio_tab:
         weights=pd.DataFrame({'Fund-only':r['cedar_candidate_weights'],'Illustrative overlay':r['overlay_weights']}).fillna(0)
         asset_colors={'BIL':'#8fbb83','IEF':'#9e8cc9','LQD':'#d2a36f','VT':'#70b9c5','NVDA':'#e5c66d'}
         asset_order=[asset for asset in asset_colors if asset in weights.index and (weights.loc[asset]>0).any()]
-        allocation_rows=[{'Portfolio':portfolio,'Asset':asset,'Weight':float(weights.loc[asset,portfolio]),'Order':asset_order.index(asset)}
-                         for portfolio in ('Fund-only','Illustrative overlay') for asset in asset_order
-                         if weights.loc[asset,portfolio]>0]
+        allocation_rows=[]
+        for portfolio in ('Fund-only','Illustrative overlay'):
+            start=0.0
+            for asset in asset_order:
+                weight=float(weights.loc[asset,portfolio])
+                if weight<=0:continue
+                allocation_rows.append({'Portfolio':portfolio,'Asset':asset,'Weight':weight,
+                                        'Start':start,'End':start+weight,'Center':start+weight/2,
+                                        'LabelColor':'#101714' if asset in ('BIL','VT','NVDA') else '#f5f7ef'})
+                start+=weight
         allocation_data=pd.DataFrame(allocation_rows)
         allocation_y=alt.Y('Portfolio:N',sort=['Fund-only','Illustrative overlay'],title=None,
+                           scale=alt.Scale(paddingInner=.5,paddingOuter=.25),
                            axis=alt.Axis(labelColor='#e9efe8',labelFontSize=12,labelLimit=160,ticks=False,domain=False))
-        allocation_x=alt.X('sum(Weight):Q',stack='zero',scale=alt.Scale(domain=[0,1],nice=False),
+        allocation_x=alt.X('Start:Q',scale=alt.Scale(domain=[0,1],nice=False),
                            axis=alt.Axis(title=None,format='.0%',values=[0,.25,.5,.75,1],
                                          labelColor='#b8c6b8',gridColor='#35443a',tickColor='#64776a',domain=False))
         allocation_color=alt.Color('Asset:N',sort=asset_order,
@@ -176,14 +185,15 @@ with portfolio_tab:
                                                      labelColor='#dce8d8',symbolType='square',symbolSize=110))
         allocation_base=alt.Chart(allocation_data).encode(
             x=allocation_x,y=allocation_y,color=allocation_color,
-            order=alt.Order('Order:Q'),
             tooltip=[alt.Tooltip('Portfolio:N'),alt.Tooltip('Asset:N'),
                      alt.Tooltip('Weight:Q',format='.2%',title='Allocation')])
-        allocation_bars=allocation_base.mark_bar(size=31,cornerRadius=3)
-        allocation_labels=allocation_base.transform_filter(alt.datum.Weight>=.06).mark_text(
-            align='center',baseline='middle',fontSize=11,fontWeight='bold',color='#101714'
-        ).encode(text=alt.Text('Weight:Q',format='.1%'))
-        allocation_chart=(allocation_bars+allocation_labels).properties(height=105,padding={'top':2,'bottom':0,'left':0,'right':4}).configure_view(stroke=None)
+        allocation_bars=allocation_base.mark_bar(size=30).encode(x2='End:Q')
+        allocation_labels=alt.Chart(allocation_data).transform_filter(alt.datum.Weight>=.15).mark_text(
+            align='center',baseline='middle',fontSize=11,fontWeight='bold'
+        ).encode(x=alt.X('Center:Q',scale=alt.Scale(domain=[0,1],nice=False)),y=allocation_y,
+                 text=alt.Text('Weight:Q',format='.1%'),
+                 color=alt.Color('LabelColor:N',scale=None,legend=None))
+        allocation_chart=(allocation_bars+allocation_labels).properties(height=130,padding={'top':2,'bottom':0,'left':0,'right':4}).configure_view(stroke=None)
         st.altair_chart(allocation_chart,width='stretch',theme=None)
         st.table(weights.map(lambda weight:f'{weight:.2%}'))
         st.caption(f"Overlay weights total {sum(r['overlay_weights'].values()):.2%}. The NVDA sleeve is funded from BIL, not added capital.")
