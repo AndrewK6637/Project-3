@@ -1,12 +1,12 @@
 # Video 1 — AI build and challenge
 
-**Maximum 6:00. Aim for 4–5 minutes.** This is a rehearsal guide, not a transcript. Keep your face on camera. Use your own words.
+**Maximum 6:00. Aim for about 5:00–5:30.** This is a rehearsal guide, not a transcript. Keep your face on camera. Use your own words. Practice once with a timer; shorten a sentence if you are approaching 6:00.
 
 ## Set up before pressing Record
 
 1. Start the app and wait until **Overview** is fully visible. Leave the saved Purdue review and 2% sleeve unchanged.
-2. In one other browser tab, open the [Purdue–Gemini comparison](../docs/independent-ai-comparison.md) and position it at the comparison table. You will switch to it once, near the end.
-3. Keep this script on a second device or printed page if possible. **On screen, you only need the app and that one comparison tab.**
+2. Open [AI review code](../src/ai_review.py) in a second tab, positioned at `prompt` and `validate`. Open the [Purdue–Gemini comparison](../docs/independent-ai-comparison.md) in a third tab, positioned at its comparison table. You will use both tabs only at the end.
+3. Keep this script on a second device or printed page if possible. **The route is app Overview → AI review → Portfolio impact → pre-opened code → pre-opened comparison.** No live searching or scrolling is needed.
 
 ## 1. Overview — no clicks yet
 
@@ -28,9 +28,15 @@
 
 **Click:** **Portfolio impact**. Point to LOW, the 2% sleeve, and **BLOCKED**.
 
-**Say:** “LOW is $54.05 against the frozen $217.44 price, about 75.14% downside for NVIDIA. A 2% direct sleeve contributes about negative 1.50 percentage points in this one-time stress. The app calculates that effect, but it does not claim Cedar currently owns the sleeve or that the other funds have the same return. NVIDIA is outside Cedar's four-fund universe, so the allocation remains blocked even if I change the DCF scenario.”
+**Say:** “LOW is $54.05 against the frozen $217.44 price, about 75.14% downside for NVIDIA. A 2% direct sleeve contributes about negative 1.50 percentage points in this one-time stress. The app calculates that effect, but it does not claim Cedar currently owns the sleeve or that the other funds have the same return. NVIDIA is outside Cedar's four-fund universe, so the allocation remains blocked even if I change the DCF scenario. My locked 2%-to-1% sleeve test confirmed this separation: standalone DCF stayed fixed, the direct stress was roughly halved, and authorization stayed blocked. A sensitivity can move a number without changing the committee decision.”
 
-## 4. Independent AI comparison — one browser-tab switch
+## 4. How AI was built in — one browser-tab switch
+
+**Switch:** To the pre-opened [AI review code](../src/ai_review.py). Point to `prompt`, `validate`, and `disposition`; do not scroll through every line.
+
+**Say:** “This is the AI component inside the submitted system. Codex helped implement it, but I had to decide the financial boundaries. The prompt asks for a classification, quote, and rationale from one dated filing passage. The validator rejects a changed source, wrong fingerprint, unsupported quote, or channel outside the approved list. The disposition function requires my written acceptance, correction, or rejection. Purdue's manual-paste route used this same prompt and guard; the app did not fabricate a live answer when it opened. The numerical DCF cases remain fixed analyst inputs. This design lets AI interpret language while keeping the arithmetic and investment approval under explicit controls.”
+
+## 5. Independent AI comparison — one browser-tab switch
 
 **Switch:** To the pre-positioned [comparison](../docs/independent-ai-comparison.md). Point to the two channels and your disposition.
 
