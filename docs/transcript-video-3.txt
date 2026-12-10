@@ -1,0 +1,115 @@
+FIN 439 Project 3 - Video 3 transcript
+Source: https://youtu.be/KhoJTcPN9zg
+DRAFT from uploaded audio. Student must review and correct against recording before submission.
+
+[00:00] So, OpenAI helped build and test the system and draft documentation.
+[00:04] I use Purdue's GenAI studio for the final risk review.
+[00:07] I checked the mapping and made the final decision.
+[00:10] This is educational work, [verify whether I said "not"] investment advice.
+[00:12] My committee recommendation is to use the app for research and discussion, revise it
+[00:15] and refresh evidence before live decision use, and defer the proposed direct NVIDIA
+[00:19] allocation.
+[00:20] Cedar's fund universe does not include NVIDIA.
+[00:23] I will explain that recommendation through three different outputs. The DCF estimates
+[00:30] value under stated assumptions.
+[00:32] The portfolio calculation illustrates the impact of a hypothetical sleeve.
+[00:35] The mandate decides whether Cedar may hold the asset.
+[00:39] A valuation that improves cannot by itself amend the fund universe.
+[00:41] The app makes those distinctions visible so a committee member can question each part
+[00:45] separately.
+[00:46] My decision is a deferral under today's evidence and mandate, not a claim that NVIDIA can
+[00:50] never be attractive, though.
+[00:52] For evaluation, the September 1 DCF is $54 for the low case, $134 approximately for
+[01:01] the base and $220 for high against a frozen $217 same day close.
+[01:06] The accepted Purdue export demand mapping selects the existing low stress.
+[01:11] The filing identifies a risk but does not measure the shock so low as a severe scenario
+[01:15] not a predicted fair price.
+[01:17] The later December case uses my 2 beta in 50, 25, 15, 10, 5% growth path and gives
+[01:24] $132.
+[01:25] Its first year 50% growth assumption is below management's earlier preliminary 70% expectation
+[01:31] but above my provisional 30% assumption.
+[01:34] The full growth path is more optimistic than that earlier provisional path while the
+[01:38] higher beta raises the discount rate offset some of the valuation increase.
+[01:42] This is a separate research case not an input to the September portfolio scenario.
+[01:46] Against the December 4 pre-filing close, [unclear figures in false start] excuse me, let me start
+[01:54] that over.
+[01:55] Against the December 4 pre-filing $138.81 close, $132.19 is $6.62, or 4.77%, lower. [Verify the spoken figures.]
+[02:02] A current post filing price has not been verified.
+[02:04] I cannot claim a current margin of safety from this aforementioned comparison.
+[02:09] Here's how I would use that range as a committee member.
+[02:12] The HIGH estimate is only slightly above the old $217 price, while BASE and LOW are well
+[02:16] below it.
+[02:17] Even the optimistic historical case does not give much room for forecasting error at
+[02:20] the reference price that makes the investment case sensitive to revenue growth margins to
+[02:24] discount rate and terminal value, I would want a team to debate those drivers rather
+[02:28] than vote on which current scenario box looks best.
+[02:31] None of the three values is a probability and the model does not tell us the odds
+[02:34] of a particular outcome.
+[02:35] The December $132 case is relevant because it reflects a later judgment but the December
+[02:40] 4th price was before the late filing disclosure.
+[02:43] It would be misleading to compare the new research value with that old price and call
+[02:47] the resulting gap today's expected return.
+[02:49] The current price, the company's subsequent filing and control information and the assumptions
+[02:53] all need to be aligned.
+[02:54] In the meantime, the downside cases show why I would demand evidence of a genuine cushion
+[02:58] before considering a purchase.
+[03:00] I cannot infer that cushion from a stale price or from the AI's qualitative risk
+[03:05] label.
+[03:10] The fund-only research mix is 77% BIL and about 23% VT.
+[03:16] The 2% hypothetical NVIDIA sleeve is funded from BIL so the illustrated weights are 75%
+[03:21] BIL and about 23% VT and 2% NVIDIA.
+[03:25] The weights total 100%.
+[03:27] At low, $54 divided by $217 minus one is about negative 75% for NVIDIA and at 2% direct
+[03:34] weight is one-time contribution is negative 1.5 percentage points that BIL assume to
+[03:38] return zero in that scenario.
+[03:39] The overlay difference is the same.
+[03:41] This is not a total portfolio forecast.
+[03:45] The block is decisive, very decisive.
+[03:48] Cedar's documented universe contains BIL, IEF, LQD, and VT, not direct NVIDIA.
+[03:53] We also need actual holdings and VT look through a numeric risk limit, reserve and
+[03:58] funding approval, transaction costs and a committee sign off.
+[04:01] A better DCF or AI answer [verify whether I said "cannot"] override the mandate. For the committee, the
+[04:06] negative 1.5 points is a way to size one downside, [verify whether I said "not"] a complete risk budget. At
+[04:11] 2% direct weight, a severe stock specific client still reaches the portfolio return.
+[04:15] The direct position would also replace BIL so its benefit or cost must be judged against
+[04:20] the funding asset.
+[04:21] If BIL did not return zero in the scenario, the net difference would change.
+[04:26] Cedar's 5.5% annual mean estimate and 3.53% annual volatility use a different time
+[04:34] horizon.
+[04:35] They cannot simply be added to this one time stress.
+[04:37] The system does not estimate how VT and NVIDIA would move together in the same event.
+[04:41] That missing interaction matters because Cedar already owns VT in the fund only mix.
+[04:45] I would also want to know whether the actual account already has a concentrated technology
+[04:48] exposure through VT or another holding.
+[04:51] A 2% direct position may appear small, but that percentage alone does not measure correlated
+[04:56] losses or the total exposure to one company's risk.
+[04:59] The displayed calculation isolates a direct contribution so that arithmetic is transparent
+[05:03] and does not replace a holdings level risk review.
+[05:05] That missing information is one reason I am asking for a research decision today rather
+[05:10] than presenting an implementation order.
+[05:14] If someone proposes cutting the sleeve to 1%, that would reduce the direct dollar exposure
+[05:19] but it would not solve the eligibility problem.
+[05:21] A smaller prohibited position is still outside the mandate.
+[05:24] It also would not make the company more valuable or repair a stale price comparison.
+[05:29] I would consider a smaller weight only if the committee first authorizes the security and
+[05:33] sets a risk limit.
+[05:35] That order keeps position sizing from being used as a substitute for an investment decision.
+[05:41] And then back to the overview.
+[05:44] To conclude, to reconsider, I need a current date-aligned price and refreshed value after the
+[05:48] delayed filing and control review.
+[05:50] At the old $138 reference price, my $132 research value would first need to rise about
+[05:56] $6.62 just to reach parity before costs or any positive cushion. [Verify the spoken amount.]
+[06:03] I will not invent a cushion or risk limit the committee has not chosen. Cedar must explicitly
+[06:08] permit NVIDIA and approve the risk, holdings, funding, and trading-cost plan.
+[06:13] Until then, I defer the allocation and keep the app in research use.
+[06:17] That is my committee ask.
+[06:18] If the committee asks what I would bring back, I would prepare a same-date price
+[06:22] and valuation after reviewing the new filing, a holdings-level exposure check, a proposed
+[06:28] numeric risk budget for committee approval, and an estimate of trading costs.
+[06:31] I would show how those inputs change the net return case and portfolio downside, only
+[06:35] then could the committee judge whether the expected upside pays for uncertainty and
+[06:39] whether the position fits cedar.
+[06:42] This project gives us a transparent starting point for that discussion.
+[06:46] It does not supply missing authority or turn a research weight into a purchase order.
+[06:53] My recommendation remains, use the app for research, improve the evidence before live
+[06:58] use, and defer direct NVIDIA under the current mandate.

@@ -1,0 +1,15 @@
+# Uploaded video check | December 9, 2026
+
+I supplied three YouTube links for review. Codex checked each without a YouTube sign-in through YouTube's public metadata and media endpoints, inspected frames sampled every 30 seconds from the uploaded streams, and transcribed their audio with a local speech model. These checks do not replace my own review of the complete videos and transcripts.
+
+| Video | Link | YouTube title matched | Duration / maximum | Observed screen evidence |
+|---|---|---|---|---|
+| 1, AI build and independent review | https://youtu.be/Skd1ewE80Vg | Yes | 4:58 / 6:00 | Opens on the app with my face visible. By 0:30, the comparison document is on screen and remains there in the subsequent 30-second samples. I discuss the AI review, portfolio impact, and code, but those app tabs and code are not visibly demonstrated in the sampled frames. |
+| 2, technical walkthrough | https://youtu.be/UBdWDpvpndc | Yes | 8:53 / 10:00 | Opens on the app with my face visible. By 0:30, a written document is on screen and remains there through the subsequent 30-second samples. I discuss valuation, portfolio, integration code, README, and locked test, but their intended screens are not visibly demonstrated in the sampled frames. |
+| 3, committee recommendation | https://youtu.be/KhoJTcPN9zg | Yes | 7:04 / 8:00 | Opens on the live app Overview with my face visible, as required. The 30-second samples remain on Overview through the end. I discuss valuation and portfolio impact, but their dedicated tabs are not visibly demonstrated in the sampled frames. |
+
+The spoken content generally follows the planned subjects, but the static screen capture weakens the evidence that I can operate and explain the app. The course's Video 2 technical overview specifically calls for the architecture, data flow, and key code to be shown; spoken descriptions over an unrelated document are insufficient evidence of that demonstration. Video 3's required live opening is present, but showing its Valuation and Portfolio impact tabs would make the committee evidence easier to verify. Video 1 likewise needs the saved AI review and code guard visible when I discuss them.
+
+At this check, YouTube exposed no subtitle or automatic-caption track for any of the three uploads. The [transcript 1](transcript-video-1.txt), [transcript 2](transcript-video-2.txt), and [transcript 3](transcript-video-3.txt) files are audio-based **drafts**, not corrected student-approved transcripts. The draft marks low-confidence wording for my review. I must compare each line with what I actually said and correct the finance terms, numbers, disclaimers, and any false starts. If I replace a video, I must regenerate its transcript, URL, duration, and timestamp index from the replacement recording.
+
+**Submission status:** The links, visibility, titles, and durations are verified. The visual demonstrations, captions, and personally corrected transcripts remain unresolved. The [manifest](submission-manifest.csv) records these exact uploaded videos without claiming that they are final.

@@ -1,0 +1,85 @@
+FIN 439 Project 3 - Video 1 transcript
+Source: https://youtu.be/Skd1ewE80Vg
+DRAFT from uploaded audio. Student must review and correct against recording before submission.
+
+[00:00] Okay, so OpenAI Codex helped me build and test this app and draft documentation.
+[00:04] I used Purdue GenAI Studio to review a filing-risk passage.
+[00:08] The analysis and final decisions are mine. This is educational work, [verify whether I said "not"] investment advice.
+[00:11] My NVIDIA DCF feeds a hypothetical cedar portfolio stress and cedar's mandate decides
+[00:16] whether the sleeve could be authorized.
+[00:18] Codex helped connect my earlier DCF and cedar models.
+[00:20] I kept valuation portfolio effect and authorization as separate steps because an attractive valuation
+[00:25] does not make a stock eligible for cedar.
+[00:27] Project 1 supplied a DCF, project 2 supplied cedar's allocation and mandate workflow,
+[00:31] project 3 connects them using a dollar-per-share value, price, dates, and scenario.
+[00:37] A DCF change can move the modeled loss; the mandate still needs its own check.
+[00:42] Going to the AI review, the prompt asks Purdue to classify the Q27 filing excerpt into a restricted
+[00:49] risk channel and return an exact quote, it cannot set a shock size or approve a trade.
+[00:55] Purdue returned export demand, I checked the quote source ID and fingerprint and accepted
+[01:00] that qualitative mapping.
+[01:01] The filing connects export controls to reduce demand, that is why this channel is financially
+[01:05] relevant.
+[01:06] AI did well at finding a checkable passage but cannot measure the revenue loss.
+[01:10] The screen identifies gemma4; the original app record had the wrong model label, so
+[01:14] I kept that original and dated corrections so the mistake remains visible.
+[01:19] Accepting the mapping selects the existing LOW stress for research, [verify whether I said "not"] a forecast that $54
+[01:24] is likely.
+[01:25] The passage also says reduced demand could cause inventory supply charges, I treated demand
+[01:29] as upstream effect.
+[01:31] That interpretation does not measure revenue decline or justify the exact low DCF assumptions,
+[01:36] low as a conditional stress.
+[01:38] The app checks the response structure, source ID, fingerprint, allowed channel, and exact
+[01:41] quote.
+[01:42] My decision to accept or reject is separate. A rejected, invalid, or unavailable response
+[01:47] leave base selected.
+[01:48] This matters because a made-up quote or a service failure should not silently change
+[01:53] the financial scenario.
+[01:55] And AI cannot override the mandate.
+[01:59] For portfolio impact, low is about $54 against the frozen approximate $217 price, but a 75%
+[02:07] downside for NVIDIA, a 2% direct sleeve contributes about negative 1.5 percentage points
+[02:12] in this one-time stress.
+[02:13] The app calculates that effect, but does not claim Cedar currently owns the sleeve or
+[02:17] that the other funds have the same return.
+[02:19] NVIDIA is outside Cedar's four-fund universe, so the allocation remains blocked even if
+[02:23] I change the DCF scenario.
+[02:24] My locked 2% to 1% sleeve test confirmed the separation. Standalone DCF stayed fixed,
+[02:30] the direct stress was halved, and authorization stayed blocked.
+[02:33] A sensitivity can move a number without changing the committee decision.
+[02:37] Unreviewed base is about $133 and about negative 0.77 point for the 2% sleeve.
+[02:52] When the review selects an existing scenario, it does not recalculate the DCF.
+[02:57] The displaced BIL return is assumed zero here, so Cedar's 5.5% annual mean is a separate
+[03:03] measure, not in addition to this one-time stress.
+[03:07] So to go on to the AI review code, this is the AI component inside the submitted
+[03:13] system.
+[03:14] Codex helped implement it.
+[03:15] I set the financial boundaries: the prompt asks for a classification, quote,
+[03:18] and rationale from one dated filing passage.
+[03:21] The validator rejects a changed source or wrong fingerprint, unsupported quote, or channel
+[03:25] outside the approved list.
+[03:26] The disposition function requires my written acceptance, correction, or rejection.
+[03:30] Purdue's manual-paste route
+[03:32] Used the same prompt and guard.
+[03:33] The app did not fabricate a live answer when open.
+[03:36] The numerical DCF cases remained fixed analyst inputs.
+[03:41] This design lets AI interpret language while keeping the arithmetic and investment approval
+[03:45] under explicit controls.
+[03:47] The fingerprint ties the response to the frozen Q27 excerpt and the date guard protects
+[03:52] its September cutoff.
+[03:54] Those checks cannot prove the economic interpretation is right.
+[03:58] That is why my signed review and explanation remain necessary.
+[04:02] For the independent AI comparison, I gave Gemini the same Q27 question. It returned human_review
+[04:07] because the passage also mentions inventory charges.
+[04:10] I retained export demand because reduced demand is the direct effect of export controls
+[04:14] while excess inventory is a possible consequence.
+[04:17] Gemini usefully exposed the competing reading.
+[04:20] I accepted that warning but chose the upstream demand trigger in this one-channel model.
+[04:24] Neither AI measured the size of the loss. A separate code check verified the arithmetic;
+[04:28] comparing Purdue and Gemini tested the interpretation.
+[04:31] I checked the filing and made the classification judgment myself.
+[04:34] The practical lesson is to use AI as a proposal to challenge with the source and
+[04:39] my own decision visible.
+[04:40] Both responses pass source and quote checks Gemini's human review alone would leave
+[04:44] base and about negative 0.77 point.
+[04:47] My accepted Purdue mapping selects LOW and about negative 1.5 points.
+[04:52] Authorization stays blocked either way. The disagreement changes the research stress,
+[04:55] not Cedar's permission.

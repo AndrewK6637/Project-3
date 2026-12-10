@@ -1,0 +1,186 @@
+FIN 439 Project 3 - Video 2 transcript
+Source: https://youtu.be/UBdWDpvpndc
+DRAFT from uploaded audio. Student must review and correct against recording before submission.
+
+[00:00] So, OpenAI Codex helped me integrate my earlier code, test the results, and draft documentation.
+[00:05] I used Purdue GenAI Studio for the filing-risk review. I own the financial analysis
+[00:08] and the final decisions.
+[00:10] This is educational work, [verify whether I said "not"] investment advice.
+[00:13] The flow is NVIDIA DCF value, then Cedar sleeve stress, then a mandate check.
+[00:17] The DCF can change the illustration, but it cannot authorize an out-of-universe asset.
+[00:21] The system answers two linked questions, what range of intrinsic values my NVIDIA cash
+[00:25] flow assumptions produce and what a small direct position would contribute to Cedar
+[00:29] under one scenario.
+[00:30] Valuation, portfolio impact, and authorization have separate roles. A stock can look attractive
+[00:34] under one assumption set and still be ineligible.
+[00:37] I will trace the displayed outputs through the model, integration code, source dates,
+[00:40] reproduction steps, and a locked input change test.
+[00:44] That trace is how a committee or grader can challenge the answer instead of relying on
+[00:47] one dashboard number.
+[00:51] Valuation: on September 1, the DCF projects free cash flow, discounts the
+[00:57] forecast and terminal value, adjusts for balance sheet items and divides by shares.
+[01:01] Low base and high are about $54, $133, and $220 per share.
+[01:06] These are analyst scenarios, not probabilities.
+[01:09] The $217 price is a frozen same-day comparison, not a live quote.
+[01:13] The later $132 December research case is separate and does not feed this historical
+[01:18] portfolio stress.
+[01:19] The cash flow arithmetic was independently recalculated in Python, but that does not
+[01:23] prove the growth, WACC, or terminal assumptions will occur.
+[01:27] I kept the alternative cases and documented those limits.
+[01:30] The app shows the base value of $133 and the frozen comparison price of $217.
+[01:36] Subtracting them gives an $83 gap, about 38% below that price.
+[01:41] The $83 is my arithmetic check.
+[01:43] It is not a separate figure on the screen, so low is about 75% below the price.
+[01:48] High is about $3 above, which is about 1.44%.
+[01:55] The wide spread makes assumption risk visible.
+[01:57] These values are not probability-weighted and do not tell the committee which
+[02:00] future path is most likely.
+[02:01] A DCF is also sensitive to terminal value and the discount rate, so I refresh both
+[02:06] the assumptions and price before using it for live trade.
+[02:08] Keeping a later December research case separate prevents me from combining a new
+[02:12] estimate with an old market date and calling that a current margin of safety.
+[02:17] Going to Portfolio impact.
+[02:20] Cedar's fund-only research mix is about 77% BIL and 23% VT.
+[02:26] The hypothetical 2% NVDA sleeve comes from BIL, leaving 75% BIL and still
+[02:31] about 23% VT and 2% NVDA.
+[02:34] Both allocations total 100% and they're reviewed low case.
+[02:37] $54 divided by $217 minus one is about negative 75%.
+[02:42] Multiplied by 2% gives negative 1.5 percentage points.
+[02:45] BIL is assumed to return zero for this one-time comparison, so the
+[02:49] overlay difference is also negative 1.5 points.
+[02:52] The 5.5% annual mean and 3.5% annual volatility are separate Cedar
+[02:56] estimates, not total returns for the stress.
+[03:00] Funding the sleeve from BIL matters.
+[03:02] If I added 2% NVDA without reducing their holding, the weights
+[03:05] would total 102%, which would misstate the decision.
+[03:08] If BIL had a non-zero scenario return, the overlay difference would
+[03:12] also affect the return foregone on the BIL sold.
+[03:15] Here, the zero-return assumption makes the direct NVIDIA contribution
+[03:18] and overlay difference equal.
+[03:20] The stress excludes a simultaneous reaction in VT and direct NVIDIA
+[03:24] exposure through VT in transaction costs.
+[03:26] The annual mean and volatility are on a different time basis, so I
+[03:30] do not add them to this one-time downside number.
+[03:32] The visible BLOCKED status is a mandate result, not a judgment that
+[03:35] negative 1.5 points is an approved risk budget.
+[03:38] Sources and methods.
+[03:41] The NVIDIA valuation and price are from September 1st.
+[03:45] Cedar's research date is November 2nd.
+[03:48] Cedar allows BIL, IEF, LQD, and VT, not direct NVIDIA.
+[03:53] The app also blocks the wrong price scale, date, basis, or weight
+[03:57] before stress.
+[03:58] The accepted AI mapping selects an existing lowcase, while an
+[04:01] invalid or rejected response leaves base.
+[04:04] Neither response changes eligibility. Current holdings,
+[04:06] indirect VT exposure, approved risk limits, and trading costs
+[04:09] are still unavailable.
+[04:11] The price is 62 days old at Cedar's research date.
+[04:14] The price is 62 days old at Cedar's research date, so I
+[04:18] cannot describe it as executable then or now.
+[04:21] The app guards against the common financial model error,
+[04:23] combining numbers that look compatible but use different
+[04:26] units, dates, or share price basis.
+[04:28] The Purdue review has a narrow role.
+[04:30] It classifies a qualitative filing passage as export
+[04:33] demand risk, which selects an existing stress case for
+[04:36] discussion.
+[04:36] Neither Purdue nor the filing quantified a future revenue loss.
+[04:40] A classification is not a forecast, and the response cannot
+[04:43] create a new eligible security or set Cedar's missing
+[04:45] approvals.
+[04:46] Now to go on to the actual integration code.
+[04:51] This is actual bridge.
+[04:52] Evaluate checks of value, price, units, dates, and allocation
+[04:55] before it passes the selected DCF scenario into Cedar stress.
+[04:59] Authorization is computed separately, so a change DCF
+[05:02] cannot erase the fund universe block.
+[05:04] The test also set an intentionally wrong price
+[05:06] scale through this path.
+[05:07] It blocks the calculation instead of showing a plausible-
+[05:09] looking stress.
+[05:10] This code is where the two earlier projects become one
+[05:12] testable financial question.
+[05:14] The input checks happen before the contributions calculated.
+[05:17] A sequence matters because an incorrect price scale
+[05:19] might otherwise create a believable percentage
+[05:21] and slip it into a memo.
+[05:22] The authorization check uses the mandate
+[05:25] rather than the DCF result.
+[05:27] I can therefore change scenario value or requested weight
+[05:29] and see a change illustration while the universe restriction
+[05:32] stays in force.
+[05:33] The test of a deliberately wrong scale
+[05:34] checks the failure mode, not just a successful baseline.
+[05:37] It establishes that this path refuses an invalid input.
+[05:41] It does not validate the future cash flow assumptions.
+[05:44] Now to go on to the README.
+[05:47] Here are the exact files: Project 1 DCF in corporate
+[05:51] model and inputs, Project 2 Cedar logic in src engine,
+[05:56] workflow and mandate, the cross-component
+[05:58] evaluate function in integrated, and validate
+[06:03] and disposition in AI review.
+[06:06] The README gives the clone, install, baseline,
+[06:08] and Streamlit commands and a fresh public clone.
+[06:11] The baseline matched the saved JSON, and all 10 tests passed.
+[06:15] The public snapshot reproduces the committee view.
+[06:17] Re-estimating Cedar from monthly prices
+[06:20] requires a lawful local CSV.
+[06:23] The code map identifies who owns each result.
+[06:26] The corporate model owns a DCF, Cedar's engine
+[06:27] and mandate own portfolio results.
+[06:30] The integrated function connects their inputs
+[06:31] and the AI review model validates the response
+[06:33] before it can select a research scenario.
+[06:36] The clone instructions give a reader a path
+[06:37] from repository to running app.
+[06:39] The clean check establishes that the saved baseline
+[06:41] and automated tests work in the public copy.
+[06:46] A saved snapshot lets the reader reproduce the committee view
+[06:48] without a private data file.
+[06:51] So then to go on to the locked record.
+[06:55] Before the locked run, I predicted
+[06:56] that cutting the requested NVIDIA sleeve from 2% to 1%
+[07:00] would leave standalone DCF unchanged,
+[07:02] halve the direct stress, and leave authorization blocked.
+[07:05] The saved BASE runner outputs show about $133 or $134 unchanged
+[07:12] in the contribution improving from about negative 0.77
+[07:17] to negative 0.38 percentage points.
+[07:19] The 2% app screenshot used reviewed low,
+[07:23] which explains why its starting stress was different.
+[07:25] The prediction was committed before the result.
+[07:27] This demonstrates the funding arithmetic
+[07:28] while the mandate still excludes NVIDIA.
+[07:30] The original prediction input before output
+[07:32] and chronology remain preserved.
+[07:37] The weight change is a useful control test
+[07:38] because the underlying valuation
+[07:40] and comparison price stays fixed.
+[07:42] The 2% app screenshot and the locked base runner
+[07:45] are different scenario states
+[07:46] so their starting contribution figures
+[07:48] should not be treated as a failed numerical match.
+[07:51] The experiment shows that halving a requested weight
+[07:53] roughly halves its direct contribution.
+[07:56] It also shows the important limitation.
+[07:58] Changing portfolio weight does not change the company's
+[08:00] standalone intrinsic cash flows.
+[08:02] Because direct NVIDIA remains outside Cedar's universe,
+[08:05] this test does not demonstrate an eligible trade
+[08:07] becoming approved, and I state exactly what it establishes
+[08:12] and what it cannot establish.
+[08:15] My technical conclusion is narrower than a claim
+[08:18] that the whole investment strategy has been validated.
+[08:20] The saved baseline arithmetic checks and test suite
+[08:23] support a reproducible calculation
+[08:26] from the documented inputs.
+[08:28] The wrong-scale test shows an important failure is caught.
+[08:31] The lock change shows that the expected output moves
+[08:33] when a meaningful input moves.
+[08:35] None of those checks proves that a future price
+[08:37] will follow a DCF scenario, that the Cedar mix is optimal,
+[08:40] or that the committee has approved a direct stock.
+[08:42] To use this for a live decision
+[08:43] I would refresh the source dates,
+[08:45] verify the current holdings and constraints
+[08:47] and get the missing approvals.
+[08:49] Thank you.
