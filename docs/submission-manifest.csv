@@ -1,6 +1,6 @@
 ﻿item,required,location_or_url,title,duration_or_as_of,timestamp_index,access_checked,frozen_or_commit_id,notes
 Research evolution,no,,Not applicable,,,,,Capstone Editions A/B retained by student; not submitted
-Repository,yes,https://github.com/AndrewK6637/Project-3,Cedar x NVIDIA capstone,,,Anonymous HTTP 200 on 2026-12-09,fin439-project3-uploaded-2026-12-10 tag,Public repository; submission snapshot tagged. Historical Yahoo-data in public Git history remains an open rights issue.
+Repository,yes,https://github.com/AndrewK6637/Project-3,Cedar x NVIDIA capstone,,,Anonymous HTTP 200 on 2026-12-09,fin439-project3-submission-2026-12-10 tag,Public repository; submission snapshot tagged. Historical Yahoo-data in public Git history remains an open rights issue.
 Visible executed output,yes,https://github.com/AndrewK6637/Project-3/blob/main/outputs/baseline.md,Executed baseline,2026-11-30,,Anonymous HTTP 200 on 2026-12-09,,Public GitHub link verified; included in tagged submission snapshot
 Decision memo,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/decision-memo.md,Conditional committee memo,,,Anonymous HTTP 200 on 2026-12-09,,Final student-adopted DEFER allocation and REVISE-before-live-use recommendation
 Validation and AI use,yes,https://github.com/AndrewK6637/Project-3/blob/main/docs/validation-and-ai-use.md,Validation and AI use,,,Anonymous HTTP 200 on 2026-12-09,,Locked record preserved in commits 6780ad1 and 71155c4; audit gaps remain
