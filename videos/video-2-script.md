@@ -24,7 +24,7 @@
 
 **Say:** “The cash-flow arithmetic was independently recalculated in Python, but that does not prove the growth, WACC, or terminal assumptions will occur. I kept the alternative cases and documented those limits.”
 
-**Say:** “As a quick arithmetic check, BASE is $83.47 below the historical comparison price, about 38.39%. LOW is about 75.14% below it. HIGH is just $3.14 above, about 1.44%. The wide spread makes assumption risk visible. These values are not probability-weighted and do not tell the committee which future path is most likely. A DCF is also sensitive to terminal value and the discount rate, so I would refresh both the assumptions and price before using it for a live trade. Keeping the later December research case separate prevents me from combining a new estimate with an old market date and calling that a current margin of safety.”
+**Say:** “The app shows the BASE value of $133.97 and the frozen comparison price of $217.44. Subtracting them gives an $83.47 gap, about 38.39% below that price. The $83.47 is my arithmetic check; it is not a separate figure on this screen. LOW is about 75.14% below the price. HIGH is just $3.14 above, about 1.44%. The wide spread makes assumption risk visible. These values are not probability-weighted and do not tell the committee which future path is most likely. A DCF is also sensitive to terminal value and the discount rate, so I would refresh both the assumptions and price before using it for a live trade. Keeping the later December research case separate prevents me from combining a new estimate with an old market date and calling that a current margin of safety.”
 
 ## 3. Portfolio impact — one app-tab click
 
