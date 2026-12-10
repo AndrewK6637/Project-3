@@ -1,6 +1,6 @@
 # Video 2 — How the integrated app reaches its answer
 
-**Maximum 10:00. Aim for about 8 minutes at your Video 1 pace.** This is a rehearsal guide, not a transcript. Keep your face on camera. Pause briefly at each screen so the viewer can see the number you are explaining.
+**Maximum 10:00. Aim for about 9 minutes at your measured Video 1 pace.** This is a rehearsal guide, not a transcript. Keep your face on camera. Pause briefly at each screen so the viewer can see the number you are explaining.
 
 ## Set up before pressing Record
 
@@ -65,5 +65,7 @@
 **Say:** “Before the locked run, I predicted that cutting the requested NVIDIA sleeve from 2% to 1% would leave standalone DCF unchanged, halve the direct stress, and leave authorization blocked. The saved BASE runner outputs show $133.97 unchanged and the contribution improving from about negative 0.77 to negative 0.38 percentage points. The 2% app screenshot used reviewed LOW, which explains why its starting stress was different. The prediction was committed before the result. This demonstrates the funding arithmetic, while the mandate still excludes NVIDIA.”
 
 **Say:** “The original prediction, input, before output, after output, and chronology remain preserved. The weight change is a useful controlled test because the underlying valuation and comparison price stay fixed. The 2% app screenshot and the locked BASE runner are different scenario states, so their starting contribution figures should not be treated as a failed numerical match. The experiment shows that halving a requested weight roughly halves its direct contribution. It also shows the important limitation: changing portfolio weight does not change the company's standalone intrinsic cash flows. Because direct NVDA remains outside Cedar's universe, this test does not demonstrate an eligible trade becoming approved. I state exactly what it establishes and what it cannot establish.”
+
+**Say:** “My technical conclusion is narrower than a claim that the whole investment strategy has been validated. The saved baseline, arithmetic checks, and test suite support a reproducible calculation from the documented inputs. The wrong-scale test shows an important failure is caught. The locked change shows that the expected output moves when a meaningful input moves. None of those checks proves that a future price will follow a DCF scenario, that the Cedar mix is optimal, or that the committee has approved a direct stock. To use this for a live decision, I would refresh the source dates, verify the current holdings and constraints, and get the missing approvals.”
 
 **After recording:** Save the real video link. Correct the transcript from your actual speech; note any demonstration that differed from this guide.
