@@ -1,4 +1,4 @@
-# Independent AI comparison | student judgment recorded; native evidence pending
+# Independent AI comparison | student judgment recorded
 
 ## Comparable question and provenance
 
