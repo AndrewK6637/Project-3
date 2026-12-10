@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-09-01",
+  "last_complete_week": "2026-08-28",
+  "retrieved_utc": "2026-12-06T22:05:31.659063+00:00",
+  "source_urls": {
+    "NVDA": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA?period1=1627776000&period2=1788307200&interval=1d&events=history&includeAdjustedClose=true",
+    "SPY": "https://query1.finance.yahoo.com/v8/finance/chart/SPY?period1=1627776000&period2=1788307200&interval=1d&events=history&includeAdjustedClose=true"
+  },
+  "method": "OLS: beta = sum((SPY return - mean SPY)*(NVDA return - mean NVDA))/sum((SPY return - mean SPY)^2); Friday-ending adjusted-close simple returns",
+  "estimates": {
+    "2y_weekly": {
+      "observations": 105,
+      "beta": 1.9753218498104685,
+      "weekly_alpha": -9.551038504099305e-05,
+      "r_squared": 0.5099366368533922,
+      "standard_error": 0.19080390805048283,
+      "approx_95pct_ci": [
+        1.6013461900315222,
+        2.349297509589415
+      ],
+      "market_weekly_mean": 0.003444614459740413,
+      "nvda_weekly_mean": 0.0067087118214573275,
+      "first_week": "2024-08-30",
+      "last_week": "2026-08-28"
+    },
+    "3y_weekly": {
+      "observations": 157,
+      "beta": 2.1750760714042263,
+      "weekly_alpha": 0.003097334149442658,
+      "r_squared": 0.504105485058147,
+      "standard_error": 0.17327764720374303,
+      "approx_95pct_ci": [
+        1.83545188288489,
+        2.5147002599235626
+      ],
+      "market_weekly_mean": 0.004004272884502614,
+      "nvda_weekly_mean": 0.011806932283897073,
+      "first_week": "2023-09-01",
+      "last_week": "2026-08-28"
+    },
+    "5y_weekly": {
+      "observations": 261,
+      "beta": 2.067999176116992,
+      "weekly_alpha": 0.005572389011086324,
+      "r_squared": 0.4934233894365866,
+      "standard_error": 0.13020065833812705,
+      "approx_95pct_ci": [
+        1.812805885774263,
+        2.323192466459721
+      ],
+      "market_weekly_mean": 0.0025680413117511796,
+      "nvda_weekly_mean": 0.010883096328022163,
+      "first_week": "2021-09-03",
+      "last_week": "2026-08-28"
+    }
+  },
+  "public_output_note": "Aggregate regression statistics only; paired market-return observations retained in private historical evidence"
+}

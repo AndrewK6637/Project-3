@@ -48,7 +48,7 @@ Top failure risks: (1) treating dated September value as a current November trad
 
 ## Locked Changed-Input Record — completed with AI closed
 
-**Status: completed student record.** The [prediction commit](https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93) precedes the [result commit](https://github.com/AndrewK6637/Project-3/commit/71155c4). The [AI-closed procedure](locked-record-powershell.md) and Week 15 formative case are separate. Commit order and output contents are verifiable; the AI-off condition is the student's attestation.
+**Status: completed student record.** The [prediction commit](https://github.com/AndrewK6637/Project-3/commit/1cbd895a5d31a4f06052852ef0e0e912900accbb) precedes the [result commit](https://github.com/AndrewK6637/Project-3/commit/dede4da). The [AI-closed procedure](locked-record-powershell.md) and Week 15 formative case are separate. Commit order and output contents are verifiable; the AI-off condition is the student's attestation.
 
 ### Part A — frozen student prediction (committed before the changed run)
 
@@ -61,7 +61,7 @@ Top failure risks: (1) treating dated September value as a current November trad
 - My predicted direction for corporate valuation and why: [No Change; NVIDIA's value depends on the company's own cash flows and risk and not how much stock the Cedar fund decides to model in the portfolio.]
 - My predicted direction for Cedar portfolio stress and why: [Becomes less negative; The portfolio stress depends directly on the size of the NVIDIA position, cutting the weight in half reduces the negative impact on the fund by half.]
 - My predicted effect on the investment action and why: [No Change; Lowering the position size reduces the risk but it doesn't change the fund's rules.]
-- Prediction commit SHA and GitHub link: [6780ad10139f2ddb524d0bba9614610e465e7a93 — https://github.com/AndrewK6637/Project-3/commit/6780ad10139f2ddb524d0bba9614610e465e7a93]
+- Prediction commit SHA and GitHub link: [1cbd895a5d31a4f06052852ef0e0e912900accbb — https://github.com/AndrewK6637/Project-3/commit/1cbd895a5d31a4f06052852ef0e0e912900accbb]
 
 ### Part B — student-observed result and independent analysis
 
@@ -98,7 +98,7 @@ The [comparison worksheet](independent-ai-comparison.md) records the preserved P
 
 ## December 9 public-repository cold run
 
-Codex cloned the public repository URL with `git clone --depth 1 https://github.com/AndrewK6637/Project-3.git` after the audit and data-rights commits were pushed. The clone resolved to **`04ad7c3ab974e93bc6682070cb303adbb67c23c2`**. Using the separate Windows Python 3.13 clean environment, `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 14.11 seconds**; `python runner.py --output outputs/public-cold-baseline.json` produced parsed JSON exactly equal to the checked-in `outputs/baseline.json`. No failure was observed. The generated output was removed from the audit clone after comparison. This verifies the published revision's test and command-line reproduction, but it is a Codex-run check, not a separate person's browser review. The subsequent documentation-only commit does not change the tested app code or data.
+Codex cloned the public repository URL with `git clone --depth 1 https://github.com/AndrewK6637/Project-3.git` after the audit and data-rights commits were pushed. The clone originally resolved to **`04ad7c3ab974e93bc6682070cb303adbb67c23c2`** (rewritten equivalent `1b5541a450eff6ba337513a1864dac55efb08736`). Using the separate Windows Python 3.13 clean environment, `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 14.11 seconds**; `python runner.py --output outputs/public-cold-baseline.json` produced parsed JSON exactly equal to the checked-in `outputs/baseline.json`. No failure was observed. The generated output was removed from the audit clone after comparison. This verifies the published revision's test and command-line reproduction, but it is a Codex-run check, not a separate person's browser review. The subsequent documentation-only commit does not change the tested app code or data.
 
 ## What AI contributed and what I checked
 
@@ -108,4 +108,4 @@ The AI work also exposed limits: the original Purdue app record mislabeled the m
 
 ## December 9 fresh public-clone check
 
-Codex cloned the public GitHub repository into a new sibling directory and tested published commit `baefa38215fe579bf89bd6a949e2ff2384cde996` on Windows with Python 3.13.15 and Node.js 24.19.0. Following the README, virtual-environment creation took 5.14 seconds and `pip install -r requirements.txt` completed in 42.22 seconds. `python runner.py --output outputs/local-baseline.json` completed in 2.00 seconds; parsed JSON matched `outputs/baseline.json` exactly. `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 15.26 seconds**. Streamlit started on port 8777, and `/_stcore/health` returned `200 ok`; the root page returned HTTP 200 with Streamlit HTML. No install, runner, test, or server-start failure was observed. Browser control was unavailable, so this check does not establish the time until a person sees and can use the first screen. It is a Codex-run clean-user reproduction, not a separate person's test. Later local documentation commits were not part of this published clone.
+Codex cloned the public GitHub repository into a new sibling directory and tested published pre-cleanup commit `baefa38215fe579bf89bd6a949e2ff2384cde996` (rewritten equivalent `d631bbd934eb127a8dd92ff3554f7d40e824b734`) on Windows with Python 3.13.15 and Node.js 24.19.0. Following the README, virtual-environment creation took 5.14 seconds and `pip install -r requirements.txt` completed in 42.22 seconds. `python runner.py --output outputs/local-baseline.json` completed in 2.00 seconds; parsed JSON matched `outputs/baseline.json` exactly. `python -m pytest tests -q -p no:cacheprovider` returned **10 passed in 15.26 seconds**. Streamlit started on port 8777, and `/_stcore/health` returned `200 ok`; the root page returned HTTP 200 with Streamlit HTML. No install, runner, test, or server-start failure was observed. Browser control was unavailable, so this check does not establish the time until a person sees and can use the first screen. It is a Codex-run clean-user reproduction, not a separate person's test. Later local documentation commits were not part of this published clone.
