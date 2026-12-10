@@ -1,37 +1,39 @@
 # Video 3 — Cedar committee recommendation
 
-**Rehearsal script, not an actual transcript. Maximum 8:00; aim for about 6:45.** **The first video frame must show the running app**, with your face on camera. Read only quoted speech. Keep the sidebar at its saved default review and 2% sleeve. Do not perform the locked changed-input experiment again.
+**Maximum 8:00. Aim for 5–7 minutes.** This is a rehearsal guide, not a transcript. **The first recorded frame must show the running app**, with your face on camera.
 
-**Before recording:** From the repository run `.\.venv\Scripts\python.exe -m streamlit run app.py`. Wait for the **Overview** tab to finish loading before pressing Record. Check that the saved reviewed **LOW** scenario, 2% illustrative sleeve, and **BLOCKED** authorization are visible. Have the [decision memo](../docs/decision-memo.md) open for your own reference. The corrected Purdue attribution and independent Gemini comparison are documented; describe them accurately if you discuss AI.
+## Set up before pressing Record
 
-## 0:00 — Live app and committee decision
+1. Start the app and wait until **Overview** is fully loaded. Check the saved reviewed **LOW** case, **2%** illustrative sleeve, and **BLOCKED** authorization.
+2. Keep this script on a second device or printed page if possible. **During the recording, stay in the app:** Overview → Valuation → Portfolio impact → Overview. No code or document scrolling is needed.
+3. Leave the sidebar inputs and signed AI review unchanged. Do not repeat the locked experiment.
 
-**SHOW:** Already running **Overview** screen. **SAY:** “OpenAI Codex helped build and test this integrated system and draft its documentation. I used Purdue GenAI Studio through a manual-paste filing review. I checked the proposed risk mapping and made the financial decision. This is educational work, not investment advice.”
+## 1. Overview — decision first
 
-**POINT:** Research status and blocked allocation. **SAY:** “My two recommendations are distinct. Use this system for research and committee discussion now, with revisions and fresh evidence before it supports a live allocation decision. Defer the proposed direct NVIDIA allocation. A useful research tool does not create permission to buy an out-of-mandate security.”
+**Show:** The already-running Overview.
 
-## 1:05 — Valuation evidence
+**Say:** “OpenAI Codex helped build and test this system and draft documentation. I used Purdue GenAI Studio for the filing-risk review. I checked the mapping and made the financial decision. This is educational work, not investment advice. My committee recommendation is to use the app for research and discussion, revise it and refresh evidence before live decision use, and defer the proposed direct NVIDIA allocation. Cedar's fund universe does not include NVDA.”
 
-**CLICK:** **Valuation**. Point to September scenario values and frozen price. **SAY:** “The historical September 1 DCF range is $54.05 low, $133.97 base, and $220.58 high, versus a same-day unadjusted close of $217.44. These values are assumption-driven and have no assigned probabilities. The accepted Purdue review maps a filed export-demand risk to the existing LOW stress. It does not calculate the size of the export loss, so I treat LOW as a severe scenario rather than a fair-price prediction.”
+## 2. Valuation — one app-tab click
 
-**POINT:** Dates or source note. **SAY:** “The later governance, reporting-control, and export questions increase uncertainty and make an updated valuation necessary. NVIDIA stated that the identified control weaknesses did not cause a misstatement of previously issued statements; the investigation does not prove revenue was falsified or chips were illegally diverted. A separate December provisional research case is $132.19 at my selected 2.00 beta and 50/25/15/10/5% growth fade. It is not mixed into this September portfolio scenario, and its growth path remains my judgment to defend.”
+**Click:** **Valuation**. Point to the September range and price, then the separate December research case.
 
-## 2:35 — Portfolio consequence
+**Say:** “The September 1 DCF is $54.05 LOW, $133.97 BASE, and $220.58 HIGH, against a frozen $217.44 same-day close. The accepted Purdue export-demand mapping selects the existing LOW stress. The filing identifies a risk but does not measure the shock, so LOW is a severe scenario, not a predicted fair price. The later December case uses my 2.00 beta and 50/25/15/10/5% growth path and gives $132.19. That growth fade is my judgment; it is slower than management's earlier 70% FY2028 expectation but more optimistic than my earlier 30% provisional case. It is a separate vintage, not silently mixed into the September portfolio scenario.”
 
-**CLICK:** **Portfolio impact**. Point to the two horizontal allocation bars and allocation table. **SAY:** “The fund-only research mix is 77.04% BIL and 22.96% VT. The hypothetical overlay takes 2 points from BIL, leaving 75.04% BIL, 22.96% VT, and 2% NVIDIA. The chart makes the funding source visible, and each portfolio adds to 100%.”
+**Say:** “Against the December 4 pre-filing $138.81 close, $132.19 is $6.62, or 4.77%, lower. A current post-filing price has not been verified. I cannot claim a current margin of safety from this comparison.”
 
-**POINT:** LOW downside and impact. **SAY:** “The LOW value divided by $217.44 minus one implies about negative 75.14% for NVIDIA in this one-time scenario. At a 2% direct weight, that contributes about negative 1.50 percentage points to portfolio value. The displaced BIL is assumed to return zero in this scenario, so the overlay difference is also negative 1.50 points. The other funds are not shocked here; this is not a total portfolio return or a probability-weighted forecast.”
+## 3. Portfolio impact — one app-tab click
 
-## 3:55 — AI and authorization
+**Click:** **Portfolio impact**. Point to the allocation bars, LOW stress, and **BLOCKED** status.
 
-**CLICK:** **AI review**. Point to the saved response, exact quote check, your disposition, and your written reason. **SAY:** “I accepted the filing-to-export-demand mapping after checking its quote and metadata. I did not let the AI set financial shocks or approve an allocation. If its response is invalid or I reject it, the app falls back to BASE; it still blocks the proposed investment.”
+**Say:** “The fund-only research mix is 77.04% BIL and 22.96% VT. The 2% hypothetical NVIDIA sleeve is funded from BIL, so the illustrated weights are 75.04% BIL, 22.96% VT, and 2% NVDA. The weights total 100%. At LOW, $54.05 divided by $217.44 minus one is about negative 75.14% for NVIDIA. At a 2% direct weight, its one-time contribution is negative 1.50 percentage points. With BIL assumed to return zero in that scenario, the overlay difference is the same. This is not a total portfolio forecast.”
 
-**POINT:** Authorization status on **Overview** or **Portfolio impact**. **SAY:** “The decisive authorization issue is Cedar's mandate. It lists BIL, IEF, LQD, and VT, not a direct NVIDIA sleeve. We also lack a documented issuer exception, current holdings, indirect VT look-through, risk and cost approval, and committee sign-off. A higher DCF result cannot override those controls.”
+**Say:** “The block is decisive: Cedar's documented universe contains BIL, IEF, LQD, and VT, not direct NVIDIA. We also need actual holdings and VT look-through, a numeric risk limit, reserve and funding approval, transaction costs, and committee sign-off. A better DCF or AI answer cannot override the mandate.”
 
-## 5:15 — Reversal conditions and ask
+## 4. Overview — one app-tab click and close
 
-**CLICK:** **Sources and methods**, then return to **Overview** for the close. **SAY:** “The valuation is dated September 1 and Cedar's research date is November 2. A 62-day-old price may satisfy the analyst age limit, but it is not a live trading price. I want the delayed 10-Q, investigation and control findings, updated shares and balance-sheet evidence, and a fresh price before treating any provisional value as a current margin of safety.”
+**Click:** **Overview**. Point to the two-part recommendation.
 
-**POINT:** Final system and investment statuses. **SAY:** “My committee ask is to allow research use and challenge the assumptions, while withholding approval for a live NVIDIA allocation. I would return with a date-aligned valuation range, verified holdings and VT exposure, the proposed BIL funding and trading costs, and an explicit mandate exception and risk review. Only if a current, date-aligned price is below a refreshed defensible value after estimated costs, and Cedar explicitly approves eligibility, a numeric risk limit, and implementation, would I reconsider a pilot. If those conditions fail, I keep the allocation deferred. That is my decision today.”
+**Say:** “To reconsider, I need a current, date-aligned price and refreshed value after the delayed filing and control review. At the old $138.81 reference price, my $132.19 research value would first need to rise $6.62 just to reach parity, before costs or any positive cushion. I will not invent a cushion or risk limit the committee has not chosen. Cedar must explicitly permit NVDA and approve the risk, holdings, funding, and trading-cost plan. Until then, I defer the allocation and keep the app in research use. That is my committee ask.”
 
-**After recording:** Check duration, YouTube Unlisted/Public access, captions, and the actual transcript. Enter the real URL in the submission manifest. This script is not a transcript or proof of a completed video.
+**After recording:** Check the duration, video access, captions, and actual transcript. Enter the real URL and timestamps in the manifest. This guide is not evidence that the video was recorded.

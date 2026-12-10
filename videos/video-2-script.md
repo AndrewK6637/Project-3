@@ -1,41 +1,49 @@
 # Video 2 — How the integrated app reaches its answer
 
-**Rehearsal script, not an actual transcript. Maximum 10:00; aim for about 8:45.** Webcam on. Read only quoted speech. Show code at a readable zoom. Do not claim a test was run during the recording unless you actually run it.
+**Maximum 10:00. Aim for 6–8 minutes.** This is a rehearsal guide, not a transcript. Keep your face on camera. Speak naturally; the short cues below are enough.
 
-**Before recording:** Open these tabs in VS Code: [corporate inputs](../corporate/inputs.json), [DCF model](../corporate/model.mjs), [independent audit](../outputs/engineering-finance-audit.json), [integration](../src/integrated.py), [mandate](../config/mandate.json), [test suite](../tests/test_integration.py), [validation record](../docs/validation-and-ai-use.md), and [README](../README.md). Have the live app open as well. Do not change the signed Purdue review or replay your graded locked experiment.
+## Set up before pressing Record
 
-## 0:00 — Architecture and disclosures
+1. Start the app and leave it on **Overview**. Do not rerun the locked experiment.
+2. Open the [README](../README.md) in one other browser tab, positioned at **Code and provenance**. Open the [locked record](../docs/validation-and-ai-use.md) in one more tab, positioned at **Locked Changed-Input Record**.
+3. During the video, use the app tabs, then make only **two browser-tab switches**. You do not need to open eight separate code files.
 
-**SHOW:** App **Overview**. **SAY:** “OpenAI Codex helped recover and integrate my earlier code, build engineering tests, and draft documentation. I used Purdue GenAI Studio for the filing-risk classification and signed my own review. I am responsible for the financial analysis and decision. This is educational work, not investment advice.”
+## 1. Overview — architecture
 
-**POINT:** The tabs. **SAY:** “This is one decision workflow: a NVIDIA DCF value goes into Cedar's portfolio stress, and the mandate check determines whether the illustration can become an authorized allocation. The live tabs are Overview, Valuation, Portfolio impact, AI review, and Sources and methods.”
+**Show:** The live Overview.
 
-## 0:55 — Corporate valuation
+**Say:** “OpenAI Codex helped integrate my earlier code, test the result, and draft documentation. I used Purdue GenAI Studio for the filing-risk review. I own the financial analysis and decision. This is educational work, not investment advice. The flow is NVIDIA DCF value, then Cedar sleeve stress, then a mandate check. The DCF can change the illustration, but it cannot authorize an out-of-universe asset.”
 
-**SHOW:** [corporate inputs](../corporate/inputs.json), then [DCF model](../corporate/model.mjs). Point to scenario growth, margins, WACC, terminal growth, projected cash flows, and equity bridge. **SAY:** “The September 1 NVIDIA model projects revenue and free cash flow, discounts the forecast and terminal value, adjusts enterprise value for balance-sheet items, and divides by shares. Low, base, and high are $54.05, $133.97, and $220.58 per share. They are analyst scenarios, not probabilities.”
+## 2. Valuation — one app-tab click
 
-**POINT:** WACC and growth inputs. **SAY:** “My Project 1 feedback challenged the 13.73% base WACC and 40/25/15/10 growth path. The calculation is reproducible, but reproducibility is not the same as independent support. The project documents a dated equity-risk-premium benchmark and company-specific beta checks near 2.00; the original beta was 1.80. Forecast growth and the debt spread still involve judgment. I keep those limits visible rather than tuning the DCF to the stock price.”
+**Click:** **Valuation**. Point to the dated LOW/BASE/HIGH values and $217.44 comparison price.
 
-**SHOW:** [independent arithmetic audit](../outputs/engineering-finance-audit.json). **SAY:** “A separate Python audit recomputes cash flows and present values without calling the production JavaScript valuation function. Its purpose is to catch an arithmetic or unit error, not to certify that every forecast assumption will occur.”
+**Say:** “The September 1 DCF projects free cash flow, discounts the forecast and terminal value, adjusts for balance-sheet items, and divides by shares. LOW, BASE, and HIGH are $54.05, $133.97, and $220.58 per share. These are analyst scenarios, not probabilities. The $217.44 price is a frozen same-day comparison, not a live quote. The later $132.19 December research case is separate and does not feed this historical portfolio stress.”
 
-## 3:05 — The material bridge to Cedar
+**Say:** “The cash-flow arithmetic was independently recalculated in Python, but that does not prove the growth, WACC, or terminal assumptions will occur. I kept the alternative cases and documented those limits.”
 
-**SHOW:** [integration code](../src/integrated.py), then app **Portfolio impact**. **SAY:** “The typed bridge carries the DCF value and frozen price in dollars per share, their dates and source IDs, and the chosen scenario. The app blocks a wrong price scale, mismatched basis, invalid date, or invalid weight before calculating stress.”
+## 3. Portfolio impact — one app-tab click
 
-**POINT:** 100% allocation chart and table. **SAY:** “Cedar's fund-only research weights are 77.04% BIL and 22.96% VT. The illustration moves 2 percentage points from BIL to NVIDIA: 75.04% BIL, 22.96% VT, and 2.00% NVDA. Both sets total 100%. The direct NVIDIA contribution equals its 2% weight times the scenario stock return. For the accepted LOW case, $54.05 divided by $217.44 minus one is about negative 75.14%; times 2% is negative 1.50 percentage points. Because BIL's one-time scenario return is assumed zero, the overlay difference is also negative 1.50 points. This is not a total portfolio forecast.”
+**Click:** **Portfolio impact**. Point to the allocation bars, stress, and **BLOCKED** label.
 
-**POINT:** Annual estimates separately. **SAY:** “The 5.50% fund-only annual mean estimate and 3.53% volatility come from Cedar's earlier research. They are different measures from this one-time NVIDIA stress.”
+**Say:** “Cedar's fund-only research mix is 77.04% BIL and 22.96% VT. The hypothetical 2% NVIDIA sleeve comes from BIL, leaving 75.04% BIL, 22.96% VT, and 2% NVDA. Both allocations total 100%. In the reviewed LOW case, $54.05 divided by $217.44 minus one is about negative 75.14%; multiplied by 2% gives negative 1.50 percentage points. BIL is assumed to return zero for this one-time comparison, so the overlay difference is also negative 1.50 points. The 5.50% annual mean and 3.53% annual volatility are separate Cedar estimates, not total returns for this stress.”
 
-## 5:30 — Dates, rules, and AI safety
+## 4. Sources & methods — one app-tab click
 
-**SHOW:** [mandate](../config/mandate.json), then app **Sources and methods** and authorization status. **SAY:** “The NVIDIA DCF and price are dated September 1; Cedar's research date is November 2. The December provisional valuation is another vintage and does not silently enter this historical overlay. No displayed price is a live execution quote. Cedar's documented universe contains BIL, IEF, LQD, and VT. NVDA is outside it, and required approvals and holdings evidence are missing, so authorization stays blocked regardless of the DCF value or AI output.”
+**Click:** **Sources & methods**. Point to dates and the universe restriction.
 
-**SHOW:** [test suite](../tests/test_integration.py). **SAY:** “The engineering tests cover the cross-component flow, malformed financial inputs, wrong price scale, unauthorized securities, AI response validation, and service failure. In the documented clean Windows environment, 10 tests passed. The wrong-scale fixture used a price of 21,744 instead of 217.44; the runner and app blocked stress and showed no stale metrics. That matters because a 100-times price error could otherwise make the downside look credible.”
+**Say:** “The NVIDIA valuation and price are from September 1; Cedar's research date is November 2. Cedar allows BIL, IEF, LQD, and VT, not direct NVDA. The app also blocks a wrong price scale, date, basis, or weight before stress. The accepted AI mapping selects an existing LOW case, while an invalid or rejected response leaves BASE. Neither response changes eligibility. Current holdings, indirect VT exposure, approved risk limits, and trading costs are still unavailable.”
 
-## 7:35 — Reproduction, limits, close
+## 5. README — one browser-tab switch
 
-**SHOW:** [README](../README.md) exact setup commands and [validation record](../docs/validation-and-ai-use.md). **SAY:** “The repository includes inputs, source register, build and run commands, baseline outputs, tests, and the locked changed-input record. A fresh Windows environment reproduced the saved base JSON and passed the tests. The saved app review activates LOW on a new session; the AI-free runner reproduces the unreviewed BASE baseline. Those are different states, and the documentation says so.”
+**Switch:** To the pre-opened [README](../README.md) at **Code and provenance**. Point to the four code groups. Scroll up once to **Clone to app**.
 
-**SAY:** “The model still cannot measure indirect NVIDIA ownership inside VT, actual transition costs, or the probability of each DCF case. I confirmed the pictured Purdue response was pasted into the app, and the corrected record identifies `gemma4:26b-a4b`; the original mistaken model entry is preserved. I would use this app for research and committee discussion, then refresh date-aligned evidence and approvals before any live allocation decision.”
+**Say:** “Here are the exact files: Project 1 DCF in `corporate/model.mjs` and `inputs.json`; Project 2 Cedar logic in `src/engine.py`, `src/workflow.py`, and `config/mandate.json`; the cross-component `evaluate` function in `src/integrated.py`; and `validate` and `disposition` in `src/ai_review.py`. The README gives the clone, install, baseline, and Streamlit commands. In a fresh public clone, the baseline matched the saved JSON and all 10 tests passed. That was a Codex-run check, not a separate person's review. The public snapshot reproduces the committee view; re-estimating Cedar from monthly prices requires a lawful local CSV.”
 
-**After recording:** Attach a transcript of actual speech and note any demonstration that differed from this rehearsal script.
+## 6. Locked record — one browser-tab switch
+
+**Switch:** To the pre-opened [locked changed-input record](../docs/validation-and-ai-use.md). Point to the prediction and observed-result headings; do not rerun it.
+
+**Say:** “Before the locked run, I predicted that cutting the requested NVIDIA sleeve from 2% to 1% would leave standalone DCF unchanged, halve the direct stress, and leave authorization blocked. The saved BASE runner outputs show $133.97 unchanged and the contribution improving from about negative 0.77 to negative 0.38 percentage points. The 2% app screenshot used reviewed LOW, which explains why its starting stress was different. The prediction was committed before the result. This demonstrates the funding arithmetic, while the mandate still excludes NVIDIA.”
+
+**After recording:** Save the real video link. Correct the transcript from your actual speech; note any demonstration that differed from this guide.
