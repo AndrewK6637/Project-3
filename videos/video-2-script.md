@@ -5,8 +5,8 @@
 ## Set up before pressing Record
 
 1. Start the app and leave it on **Overview**. Do not rerun the locked experiment.
-2. Open the [README](../README.md) in one other browser tab, positioned at **Code and provenance**. Open the [locked record](../docs/validation-and-ai-use.md) in one more tab, positioned at **Locked Changed-Input Record**.
-3. During the video, use the app tabs, then make only **two browser-tab switches**. You do not need to open eight separate code files.
+2. Open [src/integrated.py](../src/integrated.py) in one code tab, positioned at `evaluate`. Open the [README](../README.md) at **Code and provenance** and the [locked record](../docs/validation-and-ai-use.md) at **Locked Changed-Input Record** in two other tabs.
+3. During the video, use the app tabs, then switch to the one prepared code file, README, and locked record. No searching or live typing is needed.
 
 ## 1. Overview — architecture
 
@@ -34,13 +34,19 @@
 
 **Say:** “The NVIDIA valuation and price are from September 1; Cedar's research date is November 2. Cedar allows BIL, IEF, LQD, and VT, not direct NVDA. The app also blocks a wrong price scale, date, basis, or weight before stress. The accepted AI mapping selects an existing LOW case, while an invalid or rejected response leaves BASE. Neither response changes eligibility. Current holdings, indirect VT exposure, approved risk limits, and trading costs are still unavailable.”
 
-## 5. README — one browser-tab switch
+## 5. Actual integration code — one browser-tab switch
+
+**Switch:** To pre-opened [src/integrated.py](../src/integrated.py) at `evaluate`. Point to the input checks and the valuation-to-sleeve calculation. No scrolling is needed if you position this before recording.
+
+**Say:** “This is the actual bridge. `evaluate` checks the value, price, units, dates, and allocation before it passes the selected DCF scenario into Cedar stress. Authorization is computed separately, so a changed DCF cannot erase the fund-universe block. The tests also send an intentionally wrong price scale through this path; it blocks the calculation instead of showing a plausible-looking stress.”
+
+## 6. README — one browser-tab switch
 
 **Switch:** To the pre-opened [README](../README.md) at **Code and provenance**. Point to the four code groups. Scroll up once to **Clone to app**.
 
 **Say:** “Here are the exact files: Project 1 DCF in `corporate/model.mjs` and `inputs.json`; Project 2 Cedar logic in `src/engine.py`, `src/workflow.py`, and `config/mandate.json`; the cross-component `evaluate` function in `src/integrated.py`; and `validate` and `disposition` in `src/ai_review.py`. The README gives the clone, install, baseline, and Streamlit commands. In a fresh public clone, the baseline matched the saved JSON and all 10 tests passed. That was a Codex-run check, not a separate person's review. The public snapshot reproduces the committee view; re-estimating Cedar from monthly prices requires a lawful local CSV.”
 
-## 6. Locked record — one browser-tab switch
+## 7. Locked record — one browser-tab switch
 
 **Switch:** To the pre-opened [locked changed-input record](../docs/validation-and-ai-use.md). Point to the prediction and observed-result headings; do not rerun it.
 
