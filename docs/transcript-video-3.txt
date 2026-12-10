@@ -108,7 +108,7 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [06:28] numeric risk budget for committee approval, and an estimate of trading costs.
 [06:31] I would show how those inputs change the net return case and portfolio downside, only
 [06:35] then could the committee judge whether the expected upside pays for uncertainty and
-[06:39] whether the position fits cedar.
+[06:39] whether the position fits Cedar.
 [06:42] This project gives us a transparent starting point for that discussion.
 [06:46] It does not supply missing authority or turn a research weight into a purchase order.
 [06:53] My recommendation remains, use the app for research, improve the evidence before live

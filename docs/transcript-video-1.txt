@@ -5,12 +5,12 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [00:00] Okay, so OpenAI Codex helped me build and test this app and draft documentation.
 [00:04] I used Purdue GenAI Studio to review a filing-risk passage.
 [00:08] The analysis and final decisions are mine. This is educational work, [verify whether I said "not"] investment advice.
-[00:11] My NVIDIA DCF feeds a hypothetical cedar portfolio stress and cedar's mandate decides
+[00:11] My NVIDIA DCF feeds a hypothetical Cedar portfolio stress and Cedar's mandate decides
 [00:16] whether the sleeve could be authorized.
-[00:18] Codex helped connect my earlier DCF and cedar models.
+[00:18] Codex helped connect my earlier DCF and Cedar models.
 [00:20] I kept valuation portfolio effect and authorization as separate steps because an attractive valuation
-[00:25] does not make a stock eligible for cedar.
-[00:27] Project 1 supplied a DCF, project 2 supplied cedar's allocation and mandate workflow,
+[00:25] does not make a stock eligible for Cedar.
+[00:27] Project 1 supplied a DCF, project 2 supplied Cedar's allocation and mandate workflow,
 [00:31] project 3 connects them using a dollar-per-share value, price, dates, and scenario.
 [00:37] A DCF change can move the modeled loss; the mandate still needs its own check.
 [00:42] Going to the AI review, the prompt asks Purdue to classify the Q27 filing excerpt into a restricted

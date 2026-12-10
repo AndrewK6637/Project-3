@@ -69,7 +69,7 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [03:48] Cedar allows BIL, IEF, LQD, and VT, not direct NVIDIA.
 [03:53] The app also blocks the wrong price scale, date, basis, or weight
 [03:57] before stress.
-[03:58] The accepted AI mapping selects an existing lowcase, while an
+[03:58] The accepted AI mapping selects an existing LOW case, while an
 [04:01] invalid or rejected response leaves base.
 [04:04] Neither response changes eligibility. Current holdings,
 [04:06] indirect VT exposure, approved risk limits, and trading costs
@@ -155,7 +155,7 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [07:37] The weight change is a useful control test
 [07:38] because the underlying valuation
 [07:40] and comparison price stays fixed.
-[07:42] The 2% app screenshot and the locked base runner
+[07:42] The 2% app screenshot and the locked BASE runner
 [07:45] are different scenario states
 [07:46] so their starting contribution figures
 [07:48] should not be treated as a failed numerical match.
