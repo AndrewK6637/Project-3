@@ -39,3 +39,7 @@ After I confirmed that I have no separate Yahoo redistribution permission, Codex
 ## Later December 9 Purdue attribution correction
 
 I confirmed that the preserved Purdue screenshot shows the exact response pasted into the app. It names `gemma4:26b-a4b` on December 8. Codex prepared [a corrected derivative](../evidence/purdue-review-corrected-model-2026-12-09.json) and updated the app default; the original signed record with `gpt-oss:120b` remains unchanged as historical evidence. The earlier finding above reflects the state before my confirmation. The independent two-system comparison remains open.
+
+## December 10 follow-up
+
+The data-rights paragraph above records the December 9 state. I later authorized a targeted history cleanup. Codex rewrote the published branch and tags, but a prior GitHub commit URL still served a raw Yahoo file on December 10. The [cleanup record](history-cleanup-2026-12-10.md) gives the new status and preserves the original audit chronology.
