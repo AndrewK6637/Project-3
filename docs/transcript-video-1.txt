@@ -1,10 +1,10 @@
 FIN 439 Project 3 - Video 1 transcript
 Source: https://youtu.be/Skd1ewE80Vg
-DRAFT from uploaded audio. Student must review and correct against recording before submission.
+Transcript from uploaded audio; student reviewed and accepted December 10, 2026.
 
 [00:00] Okay, so OpenAI Codex helped me build and test this app and draft documentation.
 [00:04] I used Purdue GenAI Studio to review a filing-risk passage.
-[00:08] The analysis and final decisions are mine. This is educational work, [verify whether I said "not"] investment advice.
+[00:08] The analysis and final decisions are mine. This is educational work, not investment advice.
 [00:11] My NVIDIA DCF feeds a hypothetical Cedar portfolio stress and Cedar's mandate decides
 [00:16] whether the sleeve could be authorized.
 [00:18] Codex helped connect my earlier DCF and Cedar models.
@@ -22,7 +22,7 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [01:06] AI did well at finding a checkable passage but cannot measure the revenue loss.
 [01:10] The screen identifies gemma4; the original app record had the wrong model label, so
 [01:14] I kept that original and dated corrections so the mistake remains visible.
-[01:19] Accepting the mapping selects the existing LOW stress for research, [verify whether I said "not"] a forecast that $54
+[01:19] Accepting the mapping selects the existing LOW stress for research, not a forecast that $54
 [01:24] is likely.
 [01:25] The passage also says reduced demand could cause inventory supply charges, I treated demand
 [01:29] as upstream effect.

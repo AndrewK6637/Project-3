@@ -1,11 +1,11 @@
 FIN 439 Project 3 - Video 2 transcript
 Source: https://youtu.be/UBdWDpvpndc
-DRAFT from uploaded audio. Student must review and correct against recording before submission.
+Transcript from uploaded audio; student reviewed and accepted December 10, 2026.
 
 [00:00] So, OpenAI Codex helped me integrate my earlier code, test the results, and draft documentation.
 [00:05] I used Purdue GenAI Studio for the filing-risk review. I own the financial analysis
 [00:08] and the final decisions.
-[00:10] This is educational work, [verify whether I said "not"] investment advice.
+[00:10] This is educational work, not investment advice.
 [00:13] The flow is NVIDIA DCF value, then Cedar sleeve stress, then a mandate check.
 [00:17] The DCF can change the illustration, but it cannot authorize an out-of-universe asset.
 [00:21] The system answers two linked questions, what range of intrinsic values my NVIDIA cash

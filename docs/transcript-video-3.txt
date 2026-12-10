@@ -1,11 +1,11 @@
 FIN 439 Project 3 - Video 3 transcript
 Source: https://youtu.be/KhoJTcPN9zg
-DRAFT from uploaded audio. Student must review and correct against recording before submission.
+Transcript from uploaded audio; student reviewed and accepted December 10, 2026.
 
 [00:00] So, OpenAI helped build and test the system and draft documentation.
 [00:04] I use Purdue's GenAI studio for the final risk review.
 [00:07] I checked the mapping and made the final decision.
-[00:10] This is educational work, [verify whether I said "not"] investment advice.
+[00:10] This is educational work, not investment advice.
 [00:12] My committee recommendation is to use the app for research and discussion, revise it
 [00:15] and refresh evidence before live decision use, and defer the proposed direct NVIDIA
 [00:19] allocation.
@@ -31,9 +31,9 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [01:34] The full growth path is more optimistic than that earlier provisional path while the
 [01:38] higher beta raises the discount rate offset some of the valuation increase.
 [01:42] This is a separate research case not an input to the September portfolio scenario.
-[01:46] Against the December 4 pre-filing close, [unclear figures in false start] excuse me, let me start
+[01:46] Against the December 4 pre-filing close, excuse me, let me start
 [01:54] that over.
-[01:55] Against the December 4 pre-filing $138.81 close, $132.19 is $6.62, or 4.77%, lower. [Verify the spoken figures.]
+[01:55] Against the December 4 pre-filing $138.81 close, $132.19 is $6.62, or 4.77%, lower.
 [02:02] A current post filing price has not been verified.
 [02:04] I cannot claim a current margin of safety from this aforementioned comparison.
 [02:09] Here's how I would use that range as a committee member.
@@ -68,8 +68,8 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [03:48] Cedar's documented universe contains BIL, IEF, LQD, and VT, not direct NVIDIA.
 [03:53] We also need actual holdings and VT look through a numeric risk limit, reserve and
 [03:58] funding approval, transaction costs and a committee sign off.
-[04:01] A better DCF or AI answer [verify whether I said "cannot"] override the mandate. For the committee, the
-[04:06] negative 1.5 points is a way to size one downside, [verify whether I said "not"] a complete risk budget. At
+[04:01] A better DCF or AI answer cannot override the mandate. For the committee, the
+[04:06] negative 1.5 points is a way to size one downside, not a complete risk budget. At
 [04:11] 2% direct weight, a severe stock specific client still reaches the portfolio return.
 [04:15] The direct position would also replace BIL so its benefit or cost must be judged against
 [04:20] the funding asset.
@@ -98,7 +98,7 @@ DRAFT from uploaded audio. Student must review and correct against recording bef
 [05:44] To conclude, to reconsider, I need a current date-aligned price and refreshed value after the
 [05:48] delayed filing and control review.
 [05:50] At the old $138 reference price, my $132 research value would first need to rise about
-[05:56] $6.62 just to reach parity before costs or any positive cushion. [Verify the spoken amount.]
+[05:56] $6.62 just to reach parity before costs or any positive cushion.
 [06:03] I will not invent a cushion or risk limit the committee has not chosen. Cedar must explicitly
 [06:08] permit NVIDIA and approve the risk, holdings, funding, and trading-cost plan.
 [06:13] Until then, I defer the allocation and keep the app in research use.
